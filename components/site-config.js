@@ -1,12 +1,16 @@
 (function () {
   const footer = {
-    title: "Ready to build your domain data platform?",
+    title: "Platform engineering in your cloud.",
     description:
-      'We work with organizations that need domain-specific data platforms, trusted data products, cloud infrastructure, and hands-on engineering support.<br/><br/>We take operational burden from your data stewards and domain facilitators so they can stay close to end users while the control plane runs in your cloud.<br/><br/>Former <a href="https://www.sciencepark.at/de/p/versioneer/">ESA BIC incubatee</a> via Science Park Graz.',
+      'We design, build, and operate data platforms with your team, using open source tools and your existing infrastructure.<br/><br/>Former participant in <a href="https://www.sciencepark.at/de/p/versioneer/">ESA BIC</a> at Science Park Graz.',
   };
 
   const footerItems = [
     [
+      {
+        href: "knowledge.html",
+        title: "Knowledge",
+      },
       {
         href: "https://research.versioneer.at",
         title: "Research",
@@ -40,28 +44,38 @@
     ],
   ];
 
-  function createMenuItems(baseHref = "") {
+  function createMenuItems(baseHref = "index.html") {
     return [
       {
-        href: `${baseHref}#building-blocks`,
-        title: "How We Facilitate",
+        href: "sandboxes.html",
+        title: "Sandboxes",
       },
       {
-        href: `${baseHref}#datalab`,
-        title: "DataLab Foundation",
+        href: "benchmarks.html",
+        title: "Benchmarks",
       },
       {
-        href: `${baseHref}#private-saas`,
-        title: "Our Offering",
+        href: "knowledge.html",
+        title: "Knowledge",
       },
       {
-        href: `${baseHref}#architecture`,
-        title: "Capability Map",
+        href: `${baseHref}#about`,
+        title: "About",
       },
-    ];
+    ].map((item) => {
+      const target = new URL(item.href, window.location.href);
+      const currentPath = window.location.pathname.replace(/index\.html$/, "");
+      const targetPath = target.pathname.replace(/index\.html$/, "");
+      return {
+        ...item,
+        current:
+          currentPath === targetPath &&
+          (!target.hash || window.location.hash === target.hash),
+      };
+    });
   }
 
-  function applyVersioneerSiteConfig({ menuBase = "" } = {}) {
+  function applyVersioneerSiteConfig({ menuBase = "index.html" } = {}) {
     const menuItems = createMenuItems(menuBase);
     const navbar = document.querySelector("versioneer-navbar");
     const menu = document.querySelector("versioneer-menu");

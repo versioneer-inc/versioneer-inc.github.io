@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Benchmark methods and agent workflows | Versioneer</title>
+    <meta
+      name="description"
+      content="Compare method quality, agent development effort, and execution reliability with fixed data snapshots, versioned source, and independent evaluation."
+    />
+    <link rel="canonical" href="https://versioneer.at/benchmarks.html" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Benchmark methods and agent workflows | Versioneer"
+    />
+    <meta
+      property="og:description"
+      content="Compare method quality, agent development effort, and execution reliability with fixed data snapshots, versioned source, and independent evaluation."
+    />
+    <meta property="og:url" content="https://versioneer.at/benchmarks.html" />
+    <meta
+      property="og:image"
+      content="https://versioneer.at/logo_versioneer_green.png"
+    />
+    <script src="./components/site-config.js"></script>
+    <script src="./components/header.js" type="module"></script>
+    <script src="./components/navbar.js" type="module"></script>
+    <script src="./components/footer.js" type="module"></script>
+    <script src="./components/menu.js" type="module"></script>
+    <link rel="stylesheet" href="./css/main.css" />
+    <link rel="stylesheet" href="./css/exploration.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <versioneer-menu></versioneer-menu>
+    <versioneer-header></versioneer-header>
+    <versioneer-navbar brand-title="Versioneer"></versioneer-navbar>
+    <div class="l-wrapper homepage explore-page">
+      <main id="main-content">
+        <section class="page-intro">
+          <div class="l-container">
+            <p class="t-overline">Benchmarking</p>
+            <h1>Which approach works<br />for your task?</h1>
+            <p class="page-intro__lead">
+              Compare methods or agent workflows on your task. Agree on the
+              inputs, output checks, and resource limits first. Get a report
+              showing what improved, what failed, and what each approach cost.
+            </p>
+            <div class="homepage-actions">
+              <a
+                class="c-button c-button--primary"
+                href="mailto:info@versioneer.at?subject=Plan%20a%20benchmark"
+                >Plan a benchmark</a
+              ><a
+                class="c-button c-button--secondary c-button--negative"
+                href="guide-benchmarks.html"
+                >Read the method</a
+              >
+            </div>
+          </div>
+        </section>
+        <section class="home-section">
+          <div class="l-container">
+            <div class="home-section__header">
+              <p class="t-overline">Three questions</p>
+              <h2>Decide what you want to measure.</h2>
+            </div>
+            <div
+              class="table-scroll"
+              tabindex="0"
+              role="region"
+              aria-label="Scrollable comparison table"
+            >
+              <table class="comparison-table">
+                <caption>
+                  Choose the comparison that answers your question
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Comparison</th>
+                    <th scope="col">Question</th>
+                    <th scope="col">Evidence</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Methods</th>
+                    <td>Which method meets the task requirements?</td>
+                    <td>
+                      Output quality, cases the method cannot handle, processing
+                      time, memory, and data requirements.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Agent development</th>
+                    <td>
+                      Does using an agent improve the result or reduce
+                      development effort?
+                    </td>
+                    <td>
+                      Accepted improvements, development time, compute and model
+                      use, trial count, and failed attempts.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Execution service</th>
+                    <td>
+                      Can the service handle the number and size of tasks you
+                      need to run?
+                    </td>
+                    <td>
+                      Waiting time, startup time with and without cached
+                      resources, completion rate, tasks completed per hour,
+                      recovery, cleanup, and cost.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+        <section class="home-section home-section--muted">
+          <div class="l-container">
+            <div class="home-section__header">
+              <p class="t-overline">Before you start</p>
+              <h2>Agree on the comparison conditions.</h2>
+            </div>
+            <div class="topic-grid topic-grid--three">
+              <article class="topic-card">
+                <p class="home-card__eyebrow">Inputs</p>
+                <h3>Fix the inputs and baseline</h3>
+                <p>
+                  Choose a reference method as the baseline. Save its code and
+                  configuration, the input data version or snapshot, and the
+                  data selection and preparation steps.
+                </p>
+              </article>
+              <article class="topic-card">
+                <p class="home-card__eyebrow">Budget</p>
+                <h3>Count the resources used</h3>
+                <p>
+                  Record elapsed time, compute use, model calls, and the number
+                  of parallel trials. Include failed attempts in the cost.
+                </p>
+              </article>
+              <article class="topic-card">
+                <p class="home-card__eyebrow">Evaluation</p>
+                <h3>Check the selected result independently</h3>
+                <p>
+                  Save the selected code before the final check. Use a separate
+                  evaluator, the code that checks the outputs, and keep any
+                  withheld test answers outside the agent’s access.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+        <section class="home-section">
+          <div class="l-container">
+            <div class="home-section__header">
+              <p class="t-overline">Example benchmark design</p>
+              <h2>
+                Reduce processing cost.<br />Preserve the accepted output.
+              </h2>
+            </div>
+            <div class="example-panel">
+              <p class="example-label">
+                Illustrative design · no measured results
+              </p>
+              <p class="section-lead">
+                Suppose a workflow reads a large image one small piece at a
+                time. Compare it with two alternatives: a reader that groups
+                requests into batches, and one that reads only the image regions
+                needed for the task. An agent can develop these alternatives.
+              </p>
+              <dl class="definition-list">
+                <div>
+                  <dt>Hold fixed</dt>
+                  <dd>
+                    Input snapshot, output requirements, hardware class, and
+                    evaluation checks.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Version</dt>
+                  <dd>
+                    Each candidate’s code, configuration, environment, and data
+                    manifest.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Measure</dt>
+                  <dd>
+                    Output checks, processing time, peak memory, transferred
+                    bytes, and development cost.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Repeat</dt>
+                  <dd>
+                    Rerun the selected source and input snapshot in a fresh
+                    execution environment. Report variation and failed runs.
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </section>
+        <section class="home-section home-section--muted">
+          <div class="l-container">
+            <div class="home-section__header">
+              <p class="t-overline">What you receive</p>
+              <h2>A comparison you can inspect and repeat.</h2>
+            </div>
+            <div class="split-copy">
+              <div>
+                <p class="section-lead">
+                  The report explains the question, baseline, conditions,
+                  results, and limits. It recommends an approach based on the
+                  measured results.
+                </p>
+              </div>
+              <div>
+                <ul class="plain-list">
+                  <li>Results for the baseline and each valid candidate.</li>
+                  <li>Failed attempts and reasons for invalid runs.</li>
+                  <li>
+                    Quality, time, resource use, and cost under the stated
+                    conditions.
+                  </li>
+                  <li>
+                    Instructions and retained inputs needed to repeat the
+                    selected run.
+                  </li>
+                </ul>
+                <a class="home-text-link" href="guide-repeatable-runs.html"
+                  >See what a run record needs</a
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+      <versioneer-footer logo-kit></versioneer-footer>
+    </div>
+    <script>
+      window.applyVersioneerSiteConfig();
+    </script>
+  </body>
+</html>

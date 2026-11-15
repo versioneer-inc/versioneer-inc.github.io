@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guides for remote execution and repeatable runs | Versioneer</title>
+    <meta
+      name="description"
+      content="Learn how to run code remotely, use Git worktrees, compare methods, and repeat a run with recorded code and data versions."
+    />
+    <link rel="canonical" href="https://versioneer.at/knowledge.html" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Guides for remote execution and repeatable runs | Versioneer"
+    />
+    <meta
+      property="og:description"
+      content="Learn how to run code remotely, use Git worktrees, compare methods, and repeat a run with recorded code and data versions."
+    />
+    <meta property="og:url" content="https://versioneer.at/knowledge.html" />
+    <meta
+      property="og:image"
+      content="https://versioneer.at/logo_versioneer_green.png"
+    />
+    <script src="./components/site-config.js"></script>
+    <script src="./components/header.js" type="module"></script>
+    <script src="./components/navbar.js" type="module"></script>
+    <script src="./components/footer.js" type="module"></script>
+    <script src="./components/menu.js" type="module"></script>
+    <link rel="stylesheet" href="./css/main.css" />
+    <link rel="stylesheet" href="./css/exploration.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <versioneer-menu></versioneer-menu>
+    <versioneer-header></versioneer-header>
+    <versioneer-navbar brand-title="Versioneer"></versioneer-navbar>
+    <div class="l-wrapper homepage explore-page">
+      <main id="main-content">
+        <section class="page-intro">
+          <div class="l-container">
+            <p class="t-overline">Knowledge</p>
+            <h1>From a remote command<br />to a repeatable result.</h1>
+            <p class="page-intro__lead">
+              Learn how to run code remotely, try separate approaches, compare
+              results, and repeat a run. Each guide explains one part of the
+              workflow.
+            </p>
+          </div>
+        </section>
+        <section class="home-section">
+          <div class="l-container">
+            <div class="home-section__header">
+              <p class="t-overline">Learning path</p>
+              <h2>Four connected guides.</h2>
+            </div>
+            <div class="topic-grid">
+              <article class="topic-card">
+                <p class="home-card__eyebrow">01 / Execute</p>
+                <h3>Run an agent’s code remotely</h3>
+                <p>
+                  Keep your agent on your computer or server. Send code to a
+                  remote environment and inspect the returned results.
+                </p>
+                <a class="home-text-link" href="guide-remote-execution.html"
+                  >Start with remote execution</a
+                >
+              </article>
+              <article class="topic-card">
+                <p class="home-card__eyebrow">02 / Source</p>
+                <h3>Keep separate approaches with worktrees</h3>
+                <p>
+                  Give each approach its own working directory. Save and review
+                  changes to code and configuration.
+                </p>
+                <a class="home-text-link" href="guide-worktrees.html"
+                  >Read about worktrees</a
+                >
+              </article>
+              <article class="topic-card">
+                <p class="home-card__eyebrow">03 / Compare</p>
+                <h3>Design a useful benchmark</h3>
+                <p>
+                  Choose a reference method, set resource limits, and decide how
+                  to check results before testing alternatives.
+                </p>
+                <a class="home-text-link" href="guide-benchmarks.html"
+                  >Design the comparison</a
+                >
+              </article>
+              <article class="topic-card">
+                <p class="home-card__eyebrow">04 / Repeat</p>
+                <h3>Repeat a recorded run</h3>
+                <p>
+                  Record the code revision, input data, environment, outputs,
+                  and checks needed for another run.
+                </p>
+                <a class="home-text-link" href="guide-repeatable-runs.html"
+                  >Build a repeatable run</a
+                >
+              </article>
+            </div>
+          </div>
+        </section>
+        <section class="home-section home-section--muted">
+          <div class="l-container">
+            <div class="home-section__header">
+              <p class="t-overline">Background</p>
+              <h2>Data versions, access, and platform operation.</h2>
+            </div>
+            <div class="reading-list">
+              <a
+                href="blog.html?post=2026-05-19-from-object-uploads-to-product-transactions-in-eo-data"
+                ><span>Data orchestration</span>
+                <h3>From Object Uploads to Product Transactions in EO Data</h3>
+                <p>
+                  How to keep data files and catalogue records consistent
+                  through validation and publication.
+                </p></a
+              ><a href="blog.html?post=2026-11-08-on-your-behalf"
+                ><span>Delegated access</span>
+                <h3>A five-minute token for a STAC export</h3>
+                <p>
+                  A worked example of restricted Kubernetes access and separate
+                  data-service permissions.
+                </p></a
+              ><a href="blog.html?post=2026-09-03-platform-operations"
+                ><span>Operation</span>
+                <h3>Platform operations</h3>
+                <p>How to secure, maintain, and recover a data platform.</p></a
+              >
+            </div>
+            <a class="home-text-link" href="blog.html"
+              >Browse articles and project notes</a
+            >
+          </div>
+        </section>
+        <section class="home-section">
+          <div class="l-container">
+            <div class="home-section__header">
+              <p class="t-overline">Source and references</p>
+              <h2>Inspect the building blocks.</h2>
+            </div>
+            <div class="split-copy">
+              <div>
+                <h3>Platform source</h3>
+                <ul class="plain-list">
+                  <li>
+                    <a
+                      href="https://github.com/versioneer-tech/provider-datalab"
+                      >Provider Datalab</a
+                    >: team resources, services, virtual clusters, and session
+                    storage.
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <h3>Further reading</h3>
+                <ul class="plain-list">
+                  <li>
+                    <a
+                      href="https://agent-sandbox.sigs.k8s.io/docs/api/runtime/"
+                      >Agent Sandbox Runtime API</a
+                    >: reference for process execution, file operations, and
+                    compatible runtimes.
+                  </li>
+                  <li>
+                    <a
+                      href="https://github.com/kubernetes-sigs/agent-sandbox/blob/main/docs/keps/539.2-runtime-standardization/README.md"
+                      >Sandbox runtime design (KEP-539.2)</a
+                    >: design proposal for shared process and file interfaces.
+                  </li>
+                  <li>
+                    <a
+                      href="https://www.langchain.com/blog/the-two-patterns-by-which-agents-connect-sandboxes"
+                      >Two agent and sandbox connection patterns</a
+                    >: running an agent inside a sandbox or using execution as a
+                    remote tool.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+      <versioneer-footer logo-kit></versioneer-footer>
+    </div>
+    <script>
+      window.applyVersioneerSiteConfig();
+    </script>
+  </body>
+</html>

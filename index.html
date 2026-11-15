@@ -1,12 +1,27 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <title>Versioneer | Domain Data Platform Engineering</title>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Platform engineering in your cloud | Versioneer</title>
     <meta
       name="description"
-      content="Versioneer implements domain-specific data platforms with open building blocks, expert engineering, and a control plane operated in the customer's cloud."
+      content="We build and operate data platforms in your cloud, with remote code execution, versioned code and data, and repeatable workflows for people and AI agents."
+    />
+    <link rel="canonical" href="https://versioneer.at/" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Platform engineering in your cloud | Versioneer"
+    />
+    <meta
+      property="og:description"
+      content="We build and operate data platforms in your cloud, with remote code execution, versioned code and data, and repeatable workflows for people and AI agents."
+    />
+    <meta property="og:url" content="https://versioneer.at/" />
+    <meta
+      property="og:image"
+      content="https://versioneer.at/logo_versioneer_green.png"
     />
     <script src="./components/site-config.js"></script>
     <script src="./components/header.js" type="module"></script>
@@ -14,700 +29,361 @@
     <script src="./components/footer.js" type="module"></script>
     <script src="./components/menu.js" type="module"></script>
     <link rel="stylesheet" href="./css/main.css" />
-    <style>
-      html,
-      body {
-        margin: 0;
-        padding: 0;
-        min-height: 100%;
-        width: 100%;
-        background: #10201f;
-      }
-    </style>
+    <link rel="stylesheet" href="./css/exploration.css" />
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <versioneer-menu></versioneer-menu>
     <versioneer-header></versioneer-header>
-    <versioneer-navbar
-      brand-title="Data Platform Engineering"
-    ></versioneer-navbar>
-
-    <div class="l-wrapper homepage">
-      <section class="homepage-hero" id="top">
-        <div class="l-container homepage-hero__content">
-          <div class="l-row">
-            <div class="l-col-12 l-col-md-8 l-col-lg-7">
-              <p class="t-overline">Versioneer</p>
-              <h1>Data platforms built for your domain, in your cloud.</h1>
-              <p class="homepage-hero__lead">
-                Versioneer helps organizations turn domain expertise, existing
-                storage, and pipelines into governed data products people can
-                trust and reuse. We implement the platform model around how your
-                users really work, from Earth Observation profiles for EO data
-                products to lifecycle automation for other data-intensive
-                domains.
-                <br /><br />
-                Data platforms should be operated by facilitators close to the
-                end users: data stewards, domain leads, and platform teams who
-                understand the work. Versioneer supports them with open-source
-                building blocks, hands-on engineering, and a control plane
-                operated in the customer's cloud.
+    <versioneer-navbar brand-title="Versioneer"></versioneer-navbar>
+    <div class="l-wrapper homepage explore-page">
+      <main id="main-content">
+        <section class="explore-hero">
+          <div class="l-container hero-content">
+            <div>
+              <p class="t-overline">Platform engineering · In your cloud</p>
+              <h1>
+                Explore ideas.<br />Compare results.<br /><span
+                  >Run what works.</span
+                >
+              </h1>
+              <p class="page-intro__lead">
+                We help you build and operate data platforms in your cloud. Your
+                team and its AI agents can test ideas, compare results, and run
+                code near the data.
+              </p>
+              <p class="hero-footnote">
+                Versioned code, configuration, and data. Built with open source
+                tools.
               </p>
               <div class="homepage-actions">
                 <a
                   class="c-button c-button--primary"
-                  href="mailto:info@versioneer.at"
-                >
-                  Talk to us
-                </a>
-                <a
+                  href="mailto:info@versioneer.at?subject=Platform%20engineering"
+                  >Discuss your platform</a
+                ><a
                   class="c-button c-button--secondary c-button--negative"
-                  href="#private-saas"
+                  href="#workflow"
+                  >See the workflow</a
                 >
-                  See the operating model
-                </a>
               </div>
             </div>
           </div>
-        </div>
-        <figure class="homepage-hero__background" aria-hidden="true">
-          <img src="./connected-earth.png" alt="" />
-        </figure>
-      </section>
-
-      <main>
-        <section class="home-section home-section--intro" id="data-mesh">
-          <div class="l-container">
-            <div class="l-row">
-              <div class="l-col-12 l-col-md-5">
-                <p class="t-overline">Domain Platform Engineering</p>
-                <h2>Turn domain knowledge into platform capabilities.</h2>
-              </div>
-              <div class="l-col-12 l-col-md-6 l-offset-md-1">
-                <p class="home-section__lead">
-                  A useful data platform is not a generic place where every file
-                  is copied. It is a set of domain-aware workflows that let
-                  teams register, check, version, approve, and publish data
-                  products while keeping ownership close to the people who
-                  understand them.
-                </p>
-                <p>
-                  Versioneer gives those workflows a technical foundation:
-                  storage connections, snapshots, access rules, lifecycle
-                  states, metadata profiles, workflow definitions, and live
-                  status. In Earth Observation this becomes an EO profile with
-                  STAC, product states, publication gates, and long-term
-                  archival handover. For other domains, the same pattern
-                  captures their own product rules. Publication becomes a
-                  governed transition, not a late file move.
-                </p>
-              </div>
-            </div>
-          </div>
+          <figure class="homepage-hero__background" aria-hidden="true">
+            <img src="./connected-earth.png" alt="" />
+          </figure>
         </section>
-
-        <section class="home-section home-section--offer" id="offer">
+        <section class="home-section" id="workflow">
           <div class="l-container">
             <div class="home-section__header">
-              <p class="t-overline">What You Get</p>
-              <h2>Expert implementation with an operated control plane.</h2>
-              <p>
-                We do not sell a distant black-box platform. Versioneer combines
-                open components, implementation work, and an operated control
-                plane so your platform team can run a domain data platform
-                inside its own cloud.
-              </p>
+              <p class="t-overline">Execution on demand</p>
+              <h2>
+                Keep your agent where you work.<br />Run code where your data
+                lives.
+              </h2>
             </div>
-            <div class="home-offer-grid">
-              <article class="home-offer">
-                <span class="home-card__eyebrow">Open source</span>
-                <h3>Building blocks you can inspect and evolve.</h3>
-                <p>
-                  DataLab, storage access, catalogs, credentials, policies,
-                  snapshots, and controllers can be adopted as composable
-                  infrastructure instead of a closed platform.
+            <div class="execution-grid">
+              <div>
+                <p class="section-lead">
+                  Your agent or application stays on your computer or server. It
+                  sends code to a remote sandbox: an environment with the tools,
+                  compute, and data access the task needs.
                 </p>
-              </article>
-              <article class="home-offer">
-                <span class="home-card__eyebrow">Expert services</span>
-                <h3>Hands-on data platform engineering.</h3>
                 <p>
-                  We help platform teams and data stewards define the domain
-                  profile: product model, lifecycle states, metadata,
-                  validation, access, publication gates, and the interfaces that
-                  make those rules usable by humans, pipelines, and agents.
+                  Test each approach in a separate source directory. Review the
+                  changes and results, save useful work, and stop temporary
+                  compute when the task ends.
                 </p>
-              </article>
-              <article class="home-offer">
-                <span class="home-card__eyebrow">Private SaaS</span>
-                <h3>A control plane we operate with you.</h3>
-                <p>
-                  Your data plane stays in your environment. Versioneer operates
-                  the control plane with your team, handling lifecycle
-                  automation, policy rollout, monitoring, updates, and support.
-                </p>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <section class="home-section home-section--beliefs" id="principles">
-          <div class="l-container">
-            <div class="home-section__header">
-              <p class="t-overline">What We Believe</p>
-              <h2>Put platform changes in code.</h2>
-              <p>
-                We have run cloud sandboxes for years. The lesson is simple and
-                more important now: people, scripts, and AI agents all touch the
-                same infrastructure. Domain rules should not live only in
-                meetings and memory. Important changes should be written down,
-                reviewed, applied automatically, and limited by policy.
-              </p>
-            </div>
-            <div class="home-belief-grid">
-              <article class="home-belief">
-                <span class="home-card__eyebrow">Declarative</span>
-                <h3>Describe what should exist.</h3>
-                <p>
-                  Workspaces, data products, access, lifecycle states,
-                  credentials, storage, and services should be defined in one
-                  clear form, not scattered across tickets and manual scripts.
-                </p>
-              </article>
-              <article class="home-belief">
-                <span class="home-card__eyebrow">Kubernetes-first</span>
-                <h3>Use Kubernetes as the common base.</h3>
-                <p>
-                  Kubernetes gives teams a shared way to run namespaces,
-                  policies, services, storage, sandboxes, agents, and the custom
-                  resources that describe them.
-                </p>
-              </article>
-              <article class="home-belief">
-                <span class="home-card__eyebrow">GitOps-first</span>
-                <h3>Use Git for platform changes.</h3>
-                <p>
-                  The wanted state should be versioned, reviewed, and easy to
-                  trace. Controllers can then keep applying it without relying
-                  on hand-run commands.
-                </p>
-              </article>
-              <article class="home-belief">
-                <span class="home-card__eyebrow">Policy-first</span>
-                <h3>Put rules in front of the work.</h3>
-                <p>
-                  Identity, permissions, quotas, security, approvals, and data
-                  lifecycle changes should be checked before work starts,
-                  especially when agents can act faster than humans can review.
-                </p>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <section class="home-section home-section--muted" id="what-it-takes">
-          <div class="l-container">
-            <div class="home-section__header">
-              <p class="t-overline">What It Takes</p>
-              <h2>A domain platform needs a few basics.</h2>
-            </div>
-            <div class="home-card-grid">
-              <article class="home-card">
-                <span class="home-card__eyebrow">01</span>
-                <h3>Early registration</h3>
-                <p>
-                  Register datasets while they are still changing. Do not wait
-                  until publication, force a full transfer first, or manage the
-                  lifecycle in spreadsheets and tickets.
-                </p>
-              </article>
-              <article class="home-card">
-                <span class="home-card__eyebrow">02</span>
-                <h3>Clear lifecycle</h3>
-                <p>
-                  Keep working data separate from immutable published snapshots,
-                  with clear states such as staged, committed, and published.
-                </p>
-              </article>
-              <article class="home-card">
-                <span class="home-card__eyebrow">03</span>
-                <h3>Domain profile</h3>
-                <p>
-                  Encode product structure, metadata, validation, lifecycle
-                  states, access policy, and publication checks once. EO can
-                  have an EO profile; other domains get their own profile.
-                </p>
-              </article>
-              <article class="home-card">
-                <span class="home-card__eyebrow">04</span>
-                <h3>Workflow as code</h3>
-                <p>
-                  Describe inspection, validation, snapshots, publication, and
-                  permissions as code so controllers can apply them and keep
-                  status visible to facilitators and platform teams.
-                </p>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <section class="home-section" id="building-blocks">
-          <div class="l-container">
-            <div class="l-row">
-              <div class="l-col-12 l-col-md-4">
-                <p class="t-overline">How We Facilitate</p>
-                <h2>
-                  Composable building blocks, shaped into your domain profile.
-                </h2>
-                <div
-                  class="home-involvement"
-                  aria-label="Versioneer involvement"
+                <a class="home-text-link" href="sandboxes.html"
+                  >Explore managed sandboxes</a
                 >
-                  <h3>Where we are involved</h3>
-                  <p>
-                    Our Earth Observation work with EOX, EarthCODE, and EOEPCA
-                    is one concrete profile. The same platform pattern applies
-                    wherever domain teams need governed products, shared
-                    infrastructure, and reproducible publication.
+              </div>
+              <figure class="lineage" aria-labelledby="lineage-title">
+                <div class="lineage__bar">
+                  <span>Exploration workflow</span><span>Illustration</span>
+                </div>
+                <div class="lineage__body">
+                  <p class="lineage__question" id="lineage-title">
+                    Same task. Separate approaches.
                   </p>
-                  <div class="home-involvement__links">
-                    <a href="https://eox.at">
-                      <span>Company collaboration</span>
-                      <strong>EOX</strong>
-                    </a>
-                    <a href="https://earthcode.esa.int/">
-                      <span>Earth observation data space</span>
-                      <strong>ESA EarthCODE</strong>
-                    </a>
-                    <a href="https://eoepca.org/">
-                      <span>Open platform ecosystem</span>
-                      <strong>EOEPCA</strong>
-                    </a>
+                  <div class="lineage__base">
+                    <span class="node-dot"></span>
+                    <div>
+                      <strong>Choose the starting point</strong
+                      ><span>Code + configuration · data snapshot</span>
+                    </div>
+                  </div>
+                  <ol class="lineage__branches">
+                    <li>
+                      <span class="branch-label">Baseline</span
+                      ><strong>Existing method</strong
+                      ><span>Source revision → sandbox run</span>
+                    </li>
+                    <li>
+                      <span class="branch-label">Candidate A</span
+                      ><strong>Read in batches</strong
+                      ><span>Separate worktree → sandbox run</span>
+                    </li>
+                    <li>
+                      <span class="branch-label">Candidate B</span
+                      ><strong>Read selected windows</strong
+                      ><span>Separate worktree → sandbox run</span>
+                    </li>
+                  </ol>
+                  <div class="lineage__result">
+                    <span class="node-dot"></span>
+                    <div>
+                      <strong>Check outputs and compare</strong
+                      ><span>Output checks · time · resources</span>
+                    </div>
                   </div>
                 </div>
+                <figcaption>
+                  A candidate is one version of the code. Run it as often as
+                  needed, keeping results linked to that version and its input
+                  data.
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+        <section class="home-section home-section--muted" id="reproducibility">
+          <div class="l-container">
+            <div class="home-section__header">
+              <p class="t-overline">What reproducible means</p>
+              <h2>Record the code and the input data.</h2>
+            </div>
+            <div class="repro-grid">
+              <article>
+                <span class="step-number">01 / Source</span>
+                <h3>Version the code and configuration.</h3>
+                <p>
+                  Keep code, configuration, parameters, and dependency files in
+                  Git, whoever writes them. A Git worktree gives each approach
+                  its own working directory; a saved commit identifies the code
+                  used in a run.
+                </p>
+                <a class="home-text-link" href="guide-worktrees.html"
+                  >Track separate approaches</a
+                >
+              </article>
+              <article>
+                <span class="step-number">02 / Data</span>
+                <h3>Version or snapshot the inputs.</h3>
+                <p>
+                  Record which dataset version or snapshot each run reads. Keep
+                  its file list, metadata, and checksums. Our data orchestration
+                  work covers validation and publication across these data and
+                  metadata versions.
+                </p>
+                <a
+                  class="home-text-link"
+                  href="blog.html?post=2026-05-19-from-object-uploads-to-product-transactions-in-eo-data"
+                  >Read about data product transactions</a
+                >
+              </article>
+            </div>
+            <p class="section-note">
+              A run record links the source revision and data snapshot to the
+              command, environment, outputs, and checks.
+            </p>
+          </div>
+        </section>
+        <section class="home-section" id="benchmarks">
+          <div class="l-container">
+            <div class="home-section__header">
+              <p class="t-overline">Benchmarking</p>
+              <h2>Find which approach works for your task.</h2>
+            </div>
+            <div class="split-copy">
+              <p class="section-lead">
+                Compare a proposed method with your current one using the same
+                inputs, output checks, and resource limits.
+              </p>
+              <div>
+                <p>
+                  We report quality, time, resource use, and failures, with the
+                  records needed to inspect and repeat the comparison.
+                </p>
+                <a class="home-text-link" href="benchmarks.html"
+                  >Plan a benchmark</a
+                >
               </div>
-              <div class="l-col-12 l-col-md-7 l-offset-md-1">
-                <div class="home-feature-list">
-                  <div class="home-feature">
-                    <h3>Domain profiles, not generic workflows</h3>
-                    <p>
-                      We translate domain rules into reusable contracts: product
-                      models, metadata expectations, validation hooks, lifecycle
-                      states, access policies, and publication gates. The EO
-                      profile for Earth Observation is the example we are
-                      proving in practice.
-                    </p>
-                  </div>
-                  <div class="home-feature">
-                    <h3>Run by facilitators close to users</h3>
-                    <p>
-                      Data stewards, platform teams, and domain leads should own
-                      the operating context. We support them with
-                      implementation, automation, and hands-on engineering so
-                      stewardship becomes visible, repeatable, and less manual.
-                    </p>
-                  </div>
-                  <div class="home-feature">
-                    <h3>Works with what you already have</h3>
-                    <p>
-                      Existing object storage, shared filesystems, scientific
-                      tools, machine learning libraries, and cloud
-                      infrastructure can be connected without forcing teams into
-                      one new system or repeated full-dataset copies. The
-                      control plane coordinates lifecycle and policy without
-                      forcing a central copy of all data.
-                    </p>
-                  </div>
+            </div>
+            <div class="topic-grid topic-grid--three">
+              <article class="topic-card">
+                <p class="home-card__eyebrow">Method quality</p>
+                <h3>Does the output meet your requirements?</h3>
+                <p>
+                  Check result quality and identify cases the method cannot
+                  handle.
+                </p>
+              </article>
+              <article class="topic-card">
+                <p class="home-card__eyebrow">Development effort</p>
+                <h3>How much work did it take?</h3>
+                <p>
+                  Count the development time, compute, model use, and failed
+                  attempts needed to reach an accepted result.
+                </p>
+              </article>
+              <article class="topic-card">
+                <p class="home-card__eyebrow">Execution</p>
+                <h3>What does it take to run?</h3>
+                <p>
+                  Measure startup and processing time, memory, data transfer,
+                  completion rate, and recovery.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+        <section class="home-section home-section--muted" id="datalab">
+          <div class="l-container">
+            <div class="home-section__header">
+              <p class="t-overline">Technical foundation</p>
+              <h2>How the platform fits together.</h2>
+            </div>
+            <div class="foundation-stack">
+              <div>
+                <span>Team environment</span>
+                <h3>Datalab resource</h3>
+                <p>
+                  A Kubernetes resource for virtual clusters, shared services,
+                  access settings, and session storage.
+                </p>
+              </div>
+              <div>
+                <span>Source history</span>
+                <h3>Worktrees and checkpoints</h3>
+                <p>
+                  Separate working directories for each approach, with saved
+                  source revisions for review.
+                </p>
+              </div>
+              <div>
+                <span>Data state</span>
+                <h3>Versioned products</h3>
+                <p>
+                  Data versions and snapshots, with metadata, validation, and
+                  publication.
+                </p>
+              </div>
+              <div>
+                <span>Compute</span>
+                <h3>Execution sandboxes</h3>
+                <p>
+                  Environments that run code and return results within your
+                  resource and network rules.
+                </p>
+              </div>
+            </div>
+            <a class="home-text-link" href="sandboxes.html#foundation"
+              >See how the layers fit</a
+            >
+          </div>
+        </section>
+        <section class="home-section" id="knowledge">
+          <div class="l-container">
+            <div class="home-section__header">
+              <p class="t-overline">Knowledge</p>
+              <h2>Guides for running and comparing code.</h2>
+            </div>
+            <div class="topic-grid topic-grid--three">
+              <article class="topic-card">
+                <p class="home-card__eyebrow">Start here</p>
+                <h3>Run code remotely</h3>
+                <p>
+                  Follow the path from a local client to sandbox commands and
+                  returned files.
+                </p>
+                <a class="home-text-link" href="guide-remote-execution.html"
+                  >Read the execution guide</a
+                >
+              </article>
+              <article class="topic-card">
+                <p class="home-card__eyebrow">Source and data</p>
+                <h3>Repeat a recorded run</h3>
+                <p>
+                  Keep the code revision, input data, environment, and checks
+                  needed to repeat a result.
+                </p>
+                <a class="home-text-link" href="guide-repeatable-runs.html"
+                  >Read the reproducibility guide</a
+                >
+              </article>
+              <article class="topic-card">
+                <p class="home-card__eyebrow">Compare</p>
+                <h3>Design a useful benchmark</h3>
+                <p>
+                  Choose a baseline, fix the comparison conditions, and keep
+                  evaluation independent.
+                </p>
+                <a class="home-text-link" href="guide-benchmarks.html"
+                  >Read the benchmark guide</a
+                >
+              </article>
+            </div>
+            <a class="home-text-link" href="knowledge.html"
+              >Browse all guides and background</a
+            >
+          </div>
+        </section>
+        <section class="home-section home-section--muted" id="about">
+          <div class="l-container">
+            <div class="home-section__header">
+              <p class="t-overline">Working with Versioneer</p>
+              <h2>Platform engineering in your cloud.</h2>
+            </div>
+            <div class="split-copy">
+              <div>
+                <p class="section-lead">
+                  We work with your platform team from the first integration
+                  through day-to-day operation. This includes connecting storage
+                  and identity, setting up execution environments, and operating
+                  the control plane that manages these resources.
+                </p>
+                <p>
+                  Your organization controls the infrastructure, data, and
+                  access decisions. We provide engineering and operational
+                  support in your cloud.
+                </p>
+              </div>
+              <div>
+                <h3>Experience with Earth Observation data.</h3>
+                <p>
+                  Our work with EOX, EarthCODE, and EOEPCA covers data
+                  processing, metadata, validation, and publication. That work
+                  informs how we build platforms for other data tasks.
+                </p>
+                <div class="inline-links">
+                  <a href="https://eox.at">EOX</a
+                  ><a href="https://earthcode.esa.int/">EarthCODE</a
+                  ><a href="https://eoepca.org/">EOEPCA</a>
                 </div>
                 <a
                   class="home-text-link"
-                  href="https://github.com/versioneer-tech/"
+                  href="blog.html?post=2026-09-03-platform-operations"
+                  >Read about platform operations</a
                 >
-                  Explore Versioneer open source
-                </a>
               </div>
             </div>
-          </div>
-        </section>
-
-        <section class="home-section home-section--datalab" id="datalab">
-          <div class="l-container">
-            <div class="home-split">
-              <div class="home-yaml" aria-label="DataLab YAML example">
-                <div class="home-yaml__bar">
-                  <span>datalab.yaml</span>
-                  <span>DataLab example</span>
-                </div>
-                <pre
-                  class="home-yaml__code"
-                ><code><span class="token-muted">apiVersion:</span> pkg.internal/v1beta2
-<span class="token-muted">kind:</span> Datalab
-<span class="token-muted">metadata:</span>
-  <span class="token-muted">name:</span> s-research-team
-<span class="token-muted">spec:</span>
-  users: [jane, jim, john]
-  sessions: [{name: default, state: started}, {name: analysis, state: stopped}]
-  vcluster: true
-  persistence:
-    storageClassName: sbs-default-retain
-<span class="token-key">  data:</span>
-<span class="token-highlight">    readOnlyMount: true</span>
-  quota:
-    memory: 64Gi
-    storage: 2Ti
-    budget: x-large
-  registry: # OCI container registry
-    enabled: true
-    storage: 500Gi
-  security:
-    policy: privileged
-    kubernetesRole: admin
-    kubernetesAccess: false
-  databases: # PostgreSQL
-    pg0:
-      names: [analytics, dev, prod]
-      storage: 250Gi
-      backupStorage: 750Gi
-  documentStores: # MongoDB
-    prod:
-      storage: 200Gi
-  cacheStores: # Redis
-    prod:
-      storage: 100Gi
-  vectorStores: # Qdrant
-    prod:
-      storage: 50Gi</code></pre>
-                <a
-                  class="home-yaml__source"
-                  href="https://github.com/versioneer-tech/provider-datalab/tree/main/examples/base"
-                >
-                  Source: DataLab examples on GitHub
-                </a>
-              </div>
-              <div class="home-split__content">
-                <p class="t-overline">DataLab Foundation</p>
-                <h2>One manifest for governed domain workspaces.</h2>
-                <p>
-                  The DataLab creates shared cloud workspaces on Kubernetes for
-                  the people and agents working closest to the data. A single
-                  <code>Datalab</code> claim says who can enter, which sessions
-                  exist, whether the lab needs its own cluster space, which
-                  storage credentials are mounted, and which services are
-                  available.
-                </p>
-                <p>
-                  The important part is the Kubernetes resource model behind the
-                  manifest. The claim is a durable platform contract with
-                  metadata, desired state, observed state, labels, RBAC,
-                  admission checks, audit, reconciliation, and status. Teams get
-                  self-service inside a bounded workspace; the platform keeps
-                  governance around it.
-                </p>
-                <p>
-                  This is the welcome experience we want for data engineering:
-                  humans and agents arrive in the same governed sandbox, with
-                  domain data, tools, storage access, quotas, security settings,
-                  and databases already in place.
-                </p>
-                <div class="home-audience-grid" aria-label="DataLab users">
-                  <article class="home-audience">
-                    <span class="home-audience__icon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24">
-                        <circle cx="12" cy="8" r="4" />
-                        <path d="M5 21a7 7 0 0 1 14 0" />
-                      </svg>
-                    </span>
-                    <div>
-                      <h3>For humans</h3>
-                      <p>
-                        Researchers, engineers, and stewards get a ready lab
-                        with storage, services, permissions, and enough room to
-                        work.
-                      </p>
-                    </div>
-                  </article>
-                  <article class="home-audience">
-                    <span class="home-audience__icon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24">
-                        <rect x="6" y="7" width="12" height="10" rx="2" />
-                        <path d="M12 7V4" />
-                        <path d="M8 11h.01" />
-                        <path d="M16 11h.01" />
-                        <path d="M10 15h4" />
-                        <path d="M4 13h2" />
-                        <path d="M18 13h2" />
-                      </svg>
-                    </span>
-                    <div>
-                      <h3>For agents</h3>
-                      <p>
-                        Agents can use the same governed sandbox with scoped
-                        credentials, quotas, services, and policy boundaries.
-                      </p>
-                    </div>
-                  </article>
-                </div>
-                <ul class="home-check-list">
-                  <li>
-                    Define personal or shared labs with users, admins, and
-                    session state.
-                  </li>
-                  <li>
-                    Attach storage, durable workspaces, credentials, read-only
-                    data mounts, and policy-controlled services.
-                  </li>
-                  <li>
-                    Expose status that humans can read, controllers can react
-                    to, GitOps can wait on, and agents can reason over.
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="home-section home-section--muted" id="private-saas">
-          <div class="l-container">
-            <div class="home-section__header">
-              <p class="t-overline">Our Offering</p>
-              <h2>We can operate a control plane in your cloud.</h2>
-              <p class="home-section__lead">
-                Versioneer can run the control plane where your organization
-                needs it: inside your cloud and governance boundary. The data
-                plane remains your storage, compute, identity, network, and
-                workspaces. Domain facilitators stay close to end users while
-                Versioneer handles lifecycle automation, policy rollout,
-                monitoring, updates, and support.
-              </p>
-              <p class="home-section__lead">
-                Operating a Kubernetes tenant within a customer's cloud
-                environment is a significant responsibility. We recognize that
-                responsibility. Our carefully developed platform operations
-                blueprint applies established practices for security,
-                reliability, remediation, lifecycle, and continuity. We document
-                these measures in our
-                <a href="blog.html?post=2026-09-03-platform-operations"
-                  >platform operations overview</a
-                >.
-              </p>
-            </div>
-            <div
-              class="home-lifecycle"
-              aria-label="Managed data product lifecycle"
-            >
-              <span>Register</span>
-              <span>Inspect</span>
-              <span>Stage</span>
-              <span>Commit snapshot</span>
-              <span>Publish</span>
-            </div>
-            <div class="home-plane-grid">
-              <article class="home-plane home-plane--customer">
-                <span class="home-plane__label">Customer data plane</span>
-                <h3>Your clouds, data, and domain workspaces.</h3>
-                <p>
-                  Storage, compute, identity, network boundaries, sensitive
-                  data, pipelines, and DataLab workspaces stay close to the
-                  teams, stewards, and platforms that use them.
-                </p>
-              </article>
-              <article class="home-plane home-plane--versioneer">
-                <span class="home-plane__label">Versioneer control plane</span>
-                <h3>Operate lifecycle, policy, and publication.</h3>
-                <p>
-                  Versioneer coordinates snapshots, validation, monitoring,
-                  policy changes, updates, and support without becoming the
-                  place where all data must be copied.
-                </p>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <section class="home-section home-section--map" id="architecture">
-          <div class="l-container">
-            <div class="home-section__header">
-              <p class="t-overline">Capability Map</p>
-              <h2>The contracts behind a domain data platform.</h2>
+            <div class="engagement-row">
               <p>
-                These are the pieces needed to run governed data products across
-                clouds, teams, workspaces, and domain-specific publication
-                workflows.
+                <strong>Have a task you want to run or improve?</strong><br />
+                Tell us what your team needs to do and where the data lives.
               </p>
-            </div>
-            <div class="home-capability-map" aria-label="Versioneer system map">
-              <article class="home-capability home-capability--model">
-                <div class="home-capability__top">
-                  <span class="home-card__eyebrow">Contract</span>
-                  <span class="home-capability__icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24">
-                      <path d="M7 3h7l4 4v14H7z" />
-                      <path d="M14 3v5h5" />
-                      <path d="M10 12h5" />
-                      <path d="M10 16h7" />
-                    </svg>
-                  </span>
-                </div>
-                <h3>Data Product Model</h3>
-                <p>
-                  States, metadata, versions, policies, publication rules, and
-                  domain profiles.
-                </p>
-              </article>
-              <article class="home-capability home-capability--apis">
-                <div class="home-capability__top">
-                  <span class="home-card__eyebrow">Interface</span>
-                  <span class="home-capability__icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24">
-                      <path d="m8 9-3 3 3 3" />
-                      <path d="m16 9 3 3-3 3" />
-                      <path d="m13 6-2 12" />
-                    </svg>
-                  </span>
-                </div>
-                <h3>APIs & CRDs</h3>
-                <p>
-                  Actions for validation, promotion, publication, archive, and
-                  access.
-                </p>
-              </article>
-              <article class="home-capability home-capability--federation">
-                <div class="home-capability__top">
-                  <span class="home-card__eyebrow">Storage</span>
-                  <span class="home-capability__icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24">
-                      <path
-                        d="M4 7c0-1.7 2.7-3 6-3s6 1.3 6 3-2.7 3-6 3-6-1.3-6-3z"
-                      />
-                      <path d="M4 7v6c0 1.7 2.7 3 6 3s6-1.3 6-3V7" />
-                      <path d="M16 11h2.5a2.5 2.5 0 0 1 0 5H18" />
-                      <path d="M18 16h2" />
-                    </svg>
-                  </span>
-                </div>
-                <h3>Federated Storage</h3>
-                <p>
-                  Several buckets and storage systems with shared identity and
-                  rules, without forcing one central copy.
-                </p>
-              </article>
-              <article class="home-capability home-capability--core">
-                <div class="home-capability__top">
-                  <span class="home-card__eyebrow">Control</span>
-                  <span class="home-capability__icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24">
-                      <path d="M12 3v4" />
-                      <path d="M12 17v4" />
-                      <path d="M3 12h4" />
-                      <path d="M17 12h4" />
-                      <circle cx="12" cy="12" r="5" />
-                      <circle cx="12" cy="12" r="1.5" />
-                    </svg>
-                  </span>
-                </div>
-                <h3>Reconciliation</h3>
-                <p>
-                  Controllers compare declared state with the live system, then
-                  run validation, indexing, copying, lifecycle changes, policy
-                  updates, and status checks.
-                </p>
-              </article>
-              <article class="home-capability home-capability--publication">
-                <div class="home-capability__top">
-                  <span class="home-card__eyebrow">Publish</span>
-                  <span class="home-capability__icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24">
-                      <path d="M12 19V5" />
-                      <path d="m6 11 6-6 6 6" />
-                      <path d="M5 19h14" />
-                    </svg>
-                  </span>
-                </div>
-                <h3>Publication</h3>
-                <p>
-                  Metadata, catalog updates, webhooks, and long-term storage
-                  steps.
-                </p>
-              </article>
-              <article class="home-capability home-capability--governance">
-                <div class="home-capability__top">
-                  <span class="home-card__eyebrow">Policy</span>
-                  <span class="home-capability__icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24">
-                      <path
-                        d="M12 3 5 6v6c0 4.2 2.8 7.5 7 9 4.2-1.5 7-4.8 7-9V6z"
-                      />
-                      <path d="M9.5 12.5 11 14l3.5-4" />
-                    </svg>
-                  </span>
-                </div>
-                <h3>Governance & Access</h3>
-                <p>
-                  Public, embargoed, and licensed access, established through
-                  common OIDC and STS concepts with secrets handled safely.
-                </p>
-              </article>
-              <article class="home-capability home-capability--audit">
-                <div class="home-capability__top">
-                  <span class="home-card__eyebrow">History</span>
-                  <span class="home-capability__icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24">
-                      <path d="M3 12a9 9 0 1 0 3-6.7" />
-                      <path d="M3 4v5h5" />
-                      <path d="M12 7v5l3 2" />
-                    </svg>
-                  </span>
-                </div>
-                <h3>Audit Log</h3>
-                <p>
-                  Git history, lifecycle events, current status, and user/API
-                  views.
-                </p>
-              </article>
-              <article class="home-capability home-capability--evolving">
-                <div class="home-capability__top">
-                  <span class="home-card__eyebrow">Change</span>
-                  <span class="home-capability__icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24">
-                      <circle cx="6" cy="6" r="2" />
-                      <circle cx="18" cy="18" r="2" />
-                      <circle cx="6" cy="18" r="2" />
-                      <path d="M6 8v8" />
-                      <path d="M8 6h4a6 6 0 0 1 6 6v4" />
-                    </svg>
-                  </span>
-                </div>
-                <h3>Changing Datasets</h3>
-                <p>
-                  Version graphs, delta copy, reused unchanged content, and
-                  clear change reports.
-                </p>
-              </article>
-              <article class="home-capability home-capability--packaging">
-                <div class="home-capability__top">
-                  <span class="home-card__eyebrow">Delivery</span>
-                  <span class="home-capability__icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24">
-                      <path d="m12 3 8 4-8 4-8-4z" />
-                      <path d="M4 7v10l8 4 8-4V7" />
-                      <path d="M12 11v10" />
-                    </svg>
-                  </span>
-                </div>
-                <h3>Service Packaging</h3>
-                <p>
-                  Reusable Helm or Kustomize packages, docs, reference
-                  deployments, and demos.
-                </p>
-              </article>
+              <a
+                class="c-button c-button--primary"
+                href="mailto:info@versioneer.at?subject=Platform%20engineering"
+                >Discuss your platform</a
+              >
             </div>
           </div>
         </section>
       </main>
-
       <versioneer-footer logo-kit></versioneer-footer>
     </div>
-
     <script>
       window.applyVersioneerSiteConfig();
     </script>

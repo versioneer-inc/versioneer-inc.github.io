@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Keep separate approaches with worktrees | Versioneer</title>
+    <meta
+      name="description"
+      content="Try each approach in a separate working directory. Save and review code and configuration changes against the same starting point."
+    />
+    <link rel="canonical" href="https://versioneer.at/guide-worktrees.html" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Keep separate approaches with worktrees | Versioneer"
+    />
+    <meta
+      property="og:description"
+      content="Try each approach in a separate working directory. Save and review code and configuration changes against the same starting point."
+    />
+    <meta
+      property="og:url"
+      content="https://versioneer.at/guide-worktrees.html"
+    />
+    <meta
+      property="og:image"
+      content="https://versioneer.at/logo_versioneer_green.png"
+    />
+    <script src="./components/site-config.js"></script>
+    <script src="./components/header.js" type="module"></script>
+    <script src="./components/navbar.js" type="module"></script>
+    <script src="./components/footer.js" type="module"></script>
+    <script src="./components/menu.js" type="module"></script>
+    <link rel="stylesheet" href="./css/main.css" />
+    <link rel="stylesheet" href="./css/exploration.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <versioneer-menu></versioneer-menu>
+    <versioneer-header></versioneer-header>
+    <versioneer-navbar brand-title="Versioneer"></versioneer-navbar>
+    <div class="l-wrapper homepage explore-page guide-page">
+      <main id="main-content">
+        <section class="page-intro">
+          <div class="l-container">
+            <p class="t-overline">Knowledge / Practical guide</p>
+            <h1>Keep separate approaches with worktrees</h1>
+            <p class="page-intro__lead">
+              Try each approach in a separate working directory. Save and review
+              code and configuration changes against the same starting point.
+            </p>
+            <a class="home-text-link" href="knowledge.html">All guides</a>
+          </div>
+        </section>
+        <section class="guide-section">
+          <div class="l-container">
+            <article class="guide-content">
+              <h2>Start from the same source revision.</h2>
+              <p>
+                A Git worktree is another working directory for the same
+                repository. Give each approach its own worktree and branch so
+                changes to one approach’s files do not overwrite another’s.
+                Record the shared starting revision before editing.
+              </p>
+              <p>
+                Keep worktrees in persistent source storage. Execution
+                environments receive copies of the selected code and
+                configuration, then return their changes and results.
+              </p>
+              <h2>Keep configuration with code.</h2>
+              <p>
+                Version scripts, notebooks, parameters, workflow definitions,
+                dependency manifests, and lockfiles. These files can change the
+                outcome even when the main algorithm stays the same. The same
+                rule applies to code written by a person and code written by an
+                agent.
+              </p>
+              <p>
+                Before a run, save a commit or source checkpoint: a stored
+                revision of the selected code and configuration. Record its
+                identifier. A branch name alone can later point to different
+                code.
+              </p>
+              <h2>Review before combining changes.</h2>
+              <p>
+                Compare the source changes and checked outputs before selecting
+                an approach. The same starting point and data snapshot make the
+                comparison easier to interpret.
+              </p>
+              <p class="example-label">Conceptual pseudocode</p>
+              <pre><code>baseline = source_revision(project)
+inputs = select_data_snapshot(dataset, version)
+attempt = worktree(baseline, "batch-reader")
+
+edit_code_and_config(attempt)
+candidate = checkpoint(attempt)
+result = run(candidate, inputs, environment)
+assessment = evaluate(result, acceptance_checks)
+
+review(diff(baseline, candidate), assessment)</code></pre>
+              <p>
+                Keep the source history, results, and reason for selecting an
+                approach. Combine useful changes after review. Keep unsuccessful
+                attempts when they help explain the comparison.
+              </p>
+              <h2>Version data separately.</h2>
+              <p>
+                The same code can produce different results if its input data
+                changes. Link each run to a data manifest: a list of input
+                versions or snapshots, selected files, and checksums.
+              </p>
+              <p>
+                Versioneer’s
+                <a
+                  href="blog.html?post=2026-05-19-from-object-uploads-to-product-transactions-in-eo-data"
+                  >data orchestration work</a
+                >
+                explains how to keep data files and metadata consistent through
+                validation and publication.
+              </p>
+              <h2>Check what the saved revision includes.</h2>
+              <p>
+                A source checkpoint saves the selected files. Installed packages
+                outside the source tree, running processes, databases, and large
+                outputs need separate records or storage.
+              </p>
+              <p>
+                Keep the commands, parameters, logs, and output checks in the
+                <a href="guide-repeatable-runs.html">run record</a>. This links
+                the saved source to what happened during execution.
+              </p>
+              <nav class="guide-next" aria-label="Continue learning">
+                <span>Next guide</span
+                ><a href="guide-benchmarks.html">Design a useful benchmark →</a>
+              </nav>
+            </article>
+          </div>
+        </section>
+      </main>
+      <versioneer-footer logo-kit></versioneer-footer>
+    </div>
+    <script>
+      window.applyVersioneerSiteConfig();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Run an agent’s code remotely | Versioneer</title>
+    <meta
+      name="description"
+      content="Keep your agent on your computer or server. Send code to a remote sandbox with the tools and data access the task needs."
+    />
+    <link
+      rel="canonical"
+      href="https://versioneer.at/guide-remote-execution.html"
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Run an agent’s code remotely | Versioneer"
+    />
+    <meta
+      property="og:description"
+      content="Keep your agent on your computer or server. Send code to a remote sandbox with the tools and data access the task needs."
+    />
+    <meta
+      property="og:url"
+      content="https://versioneer.at/guide-remote-execution.html"
+    />
+    <meta
+      property="og:image"
+      content="https://versioneer.at/logo_versioneer_green.png"
+    />
+    <script src="./components/site-config.js"></script>
+    <script src="./components/header.js" type="module"></script>
+    <script src="./components/navbar.js" type="module"></script>
+    <script src="./components/footer.js" type="module"></script>
+    <script src="./components/menu.js" type="module"></script>
+    <link rel="stylesheet" href="./css/main.css" />
+    <link rel="stylesheet" href="./css/exploration.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <versioneer-menu></versioneer-menu>
+    <versioneer-header></versioneer-header>
+    <versioneer-navbar brand-title="Versioneer"></versioneer-navbar>
+    <div class="l-wrapper homepage explore-page guide-page">
+      <main id="main-content">
+        <section class="page-intro">
+          <div class="l-container">
+            <p class="t-overline">Knowledge / Practical guide</p>
+            <h1>Run an agent’s code remotely</h1>
+            <p class="page-intro__lead">
+              Keep your agent on your computer or server. Send code to a remote
+              sandbox with the tools and data access the task needs.
+            </p>
+            <a class="home-text-link" href="knowledge.html">All guides</a>
+          </div>
+        </section>
+        <section class="guide-section">
+          <div class="l-container">
+            <article class="guide-content">
+              <h2>Separate the client from execution.</h2>
+              <p>
+                The client is the program that sends commands: your agent or
+                another application. The sandbox runs those commands and returns
+                output, files, and status. The client can inspect the results
+                before sending the next command.
+              </p>
+              <h2>Define the starting point.</h2>
+              <p>
+                Save the code and configuration as an exact source revision.
+                Select an input data version or snapshot. Specify the tools,
+                resource limits, and storage and service access the task needs.
+              </p>
+              <p>
+                The
+                <a href="sandboxes.html#foundation">Datalab custom resource</a>
+                declares team resources, virtual clusters, and session storage
+                in Kubernetes.
+              </p>
+              <h2>Follow the execution loop.</h2>
+              <p>
+                This example describes the steps. Use your platform’s client to
+                carry them out:
+              </p>
+              <p class="example-label">Conceptual pseudocode</p>
+              <pre><code>source = save_code_and_config(project)
+inputs = select_data_snapshot(dataset, version)
+environment = define_environment(tools, resources)
+execution = start(environment)
+
+execution.send(source)
+result = execution.run(task, inputs)
+assessment = evaluate(result, acceptance_checks)
+
+save_run(source, inputs, environment, result, assessment)
+execution.stop()</code></pre>
+              <p>
+                Read large inputs from their existing storage using fixed data
+                references. Inspect the output before revising the approach or
+                saving the result.
+              </p>
+              <h2>Save what the next run needs.</h2>
+              <p>
+                Before stopping the sandbox, save useful source changes and
+                outputs in storage that will remain available. Link them to the
+                input data, environment, command, and checks in a
+                <a href="guide-repeatable-runs.html">run record</a>.
+              </p>
+              <p>
+                Saved files can be reused by a new sandbox. Running processes
+                stop with the old one; they cannot resume from a source
+                revision.
+              </p>
+              <p>
+                For a concrete deployment example, read the
+                <a
+                  href="https://github.com/versioneer-tech/provider-datalab/blob/main/docs/how-to-guides/sandboxes.md"
+                  >Provider Datalab sandbox guide</a
+                >. It explains how to start a sandbox, send files and commands,
+                and reuse session storage after replacing the workload.
+              </p>
+              <p>
+                For process and file API details, see the upstream
+                <a href="https://agent-sandbox.sigs.k8s.io/docs/api/runtime/"
+                  >Agent Sandbox Runtime API</a
+                >. Use the interfaces supported by your deployed runtime
+                version.
+              </p>
+              <nav class="guide-next" aria-label="Continue learning">
+                <span>Next guide</span
+                ><a href="guide-worktrees.html"
+                  >Keep separate approaches with worktrees →</a
+                >
+              </nav>
+            </article>
+          </div>
+        </section>
+      </main>
+      <versioneer-footer logo-kit></versioneer-footer>
+    </div>
+    <script>
+      window.applyVersioneerSiteConfig();
+    </script>
+  </body>
+</html>

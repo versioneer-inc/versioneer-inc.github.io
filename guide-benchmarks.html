@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Design a useful benchmark | Versioneer</title>
+    <meta
+      name="description"
+      content="Decide what would count as an improvement. Compare methods using the same inputs, clear output checks, and stated resource limits."
+    />
+    <link rel="canonical" href="https://versioneer.at/guide-benchmarks.html" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Design a useful benchmark | Versioneer"
+    />
+    <meta
+      property="og:description"
+      content="Decide what would count as an improvement. Compare methods using the same inputs, clear output checks, and stated resource limits."
+    />
+    <meta
+      property="og:url"
+      content="https://versioneer.at/guide-benchmarks.html"
+    />
+    <meta
+      property="og:image"
+      content="https://versioneer.at/logo_versioneer_green.png"
+    />
+    <script src="./components/site-config.js"></script>
+    <script src="./components/header.js" type="module"></script>
+    <script src="./components/navbar.js" type="module"></script>
+    <script src="./components/footer.js" type="module"></script>
+    <script src="./components/menu.js" type="module"></script>
+    <link rel="stylesheet" href="./css/main.css" />
+    <link rel="stylesheet" href="./css/exploration.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <versioneer-menu></versioneer-menu>
+    <versioneer-header></versioneer-header>
+    <versioneer-navbar brand-title="Versioneer"></versioneer-navbar>
+    <div class="l-wrapper homepage explore-page guide-page">
+      <main id="main-content">
+        <section class="page-intro">
+          <div class="l-container">
+            <p class="t-overline">Knowledge / Practical guide</p>
+            <h1>Design a useful benchmark</h1>
+            <p class="page-intro__lead">
+              Decide what would count as an improvement. Compare methods using
+              the same inputs, clear output checks, and stated resource limits.
+            </p>
+            <a class="home-text-link" href="knowledge.html">All guides</a>
+          </div>
+        </section>
+        <section class="guide-section">
+          <div class="l-container">
+            <article class="guide-content">
+              <h2>Define the decision.</h2>
+              <p>
+                State the question, such as whether a new method can reduce
+                processing cost while preserving output quality. Choose a
+                baseline, the reference method for comparison. Define the result
+                that would justify selecting a different approach.
+              </p>
+              <p>
+                Measure output quality, development effort, and execution
+                reliability separately. For example, lower startup time reduces
+                waiting but says nothing about output quality. Parallel trials
+                may finish sooner while using more compute.
+              </p>
+              <h2>Fix source, configuration, and data.</h2>
+              <p>
+                Record the code and configuration revision for the baseline and
+                each candidate. Use fixed input data versions or snapshots, with
+                the same selection and preprocessing. Record the version of the
+                evaluator, the code that checks the outputs, and its reference
+                data.
+              </p>
+              <p>
+                Use the same inputs when testing implementation changes. If
+                input data is itself the variable under test, state that
+                comparison explicitly. The
+                <a href="guide-repeatable-runs.html">run record guide</a>
+                connects these versions.
+              </p>
+              <h2>Set the development budget.</h2>
+              <p>
+                Set limits before development starts. Record elapsed time,
+                compute use, model calls, and the number of trials, including
+                trials that run at the same time. Count failed attempts against
+                the budget too.
+              </p>
+              <h2>Keep evaluation independent.</h2>
+              <p>
+                Use validation results to improve candidates during development.
+                Then save the selected source revisions and run the final
+                evaluation without further edits. Keep final scoring and any
+                withheld answers outside the environment the agent can change.
+              </p>
+              <p>
+                For methods learned from data, keep related observations
+                together when splitting development and final test data. Fit
+                preprocessing and choose thresholds using development data only.
+              </p>
+              <p>
+                Decide in advance what makes a run failed or invalid. If final
+                test results guide further edits, that test has become part of
+                development and no longer gives an independent check.
+              </p>
+              <h2>Report the whole comparison.</h2>
+              <p>
+                Include baseline results, valid candidates, failed attempts,
+                selected methods, resource use, uncertainty, and known limits.
+                Repeat measured runs where variation matters. State whether
+                input preparation, transfers, cold starts, and caches are
+                included.
+              </p>
+              <p>
+                Include cases with missing inputs, cancelled runs, and
+                unresolved results in the totals. A comparison based only on
+                completed cases can hide where a method or service fails to
+                help.
+              </p>
+              <p>
+                For execution services, measure time to readiness, first
+                successful command, and result delivery separately. Include
+                cleanup after cancellation or a lost client connection.
+              </p>
+              <p>
+                Keep a separate record for each execution. The same saved code
+                may need several runs with different input versions, random
+                seeds, or resource settings. A seed sets the starting value for
+                a random number generator.
+              </p>
+              <h2>Retain the evidence.</h2>
+              <p>
+                Keep the records and retained inputs needed to repeat the
+                comparison, as described in the
+                <a href="guide-repeatable-runs.html">run record guide</a>. Use
+                <a
+                  href="blog.html?post=2026-05-19-from-object-uploads-to-product-transactions-in-eo-data"
+                  >data product versions and publication states</a
+                >
+                to keep data files and metadata consistent.
+              </p>
+              <nav class="guide-next" aria-label="Continue learning">
+                <span>Next guide</span
+                ><a href="guide-repeatable-runs.html"
+                  >Repeat a recorded run →</a
+                >
+              </nav>
+            </article>
+          </div>
+        </section>
+      </main>
+      <versioneer-footer logo-kit></versioneer-footer>
+    </div>
+    <script>
+      window.applyVersioneerSiteConfig();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Repeat a recorded run | Versioneer</title>
+    <meta
+      name="description"
+      content="To repeat a result, you need the code, configuration, input data, environment, and checks used in the original run. Keep them linked in a run record."
+    />
+    <link
+      rel="canonical"
+      href="https://versioneer.at/guide-repeatable-runs.html"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Repeat a recorded run | Versioneer" />
+    <meta
+      property="og:description"
+      content="To repeat a result, you need the code, configuration, input data, environment, and checks used in the original run. Keep them linked in a run record."
+    />
+    <meta
+      property="og:url"
+      content="https://versioneer.at/guide-repeatable-runs.html"
+    />
+    <meta
+      property="og:image"
+      content="https://versioneer.at/logo_versioneer_green.png"
+    />
+    <script src="./components/site-config.js"></script>
+    <script src="./components/header.js" type="module"></script>
+    <script src="./components/navbar.js" type="module"></script>
+    <script src="./components/footer.js" type="module"></script>
+    <script src="./components/menu.js" type="module"></script>
+    <link rel="stylesheet" href="./css/main.css" />
+    <link rel="stylesheet" href="./css/exploration.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <versioneer-menu></versioneer-menu>
+    <versioneer-header></versioneer-header>
+    <versioneer-navbar brand-title="Versioneer"></versioneer-navbar>
+    <div class="l-wrapper homepage explore-page guide-page">
+      <main id="main-content">
+        <section class="page-intro">
+          <div class="l-container">
+            <p class="t-overline">Knowledge / Practical guide</p>
+            <h1>Repeat a recorded run</h1>
+            <p class="page-intro__lead">
+              To repeat a result, you need the code, configuration, input data,
+              environment, and checks used in the original run. Keep them linked
+              in a run record.
+            </p>
+            <a class="home-text-link" href="knowledge.html">All guides</a>
+          </div>
+        </section>
+        <section class="guide-section">
+          <div class="l-container">
+            <article class="guide-content">
+              <h2>Keep two version histories connected.</h2>
+              <p>
+                <strong>Source history:</strong> keep code and configuration in
+                Git, including changes written by agents. Record the exact
+                commit or source checkpoint used in the run.
+              </p>
+              <p>
+                <strong>Data history:</strong> record the input dataset version
+                or snapshot, selected files, metadata, and checksums. Keep that
+                data available for as long as you need to repeat the run.
+              </p>
+              <p>
+                Versioneer’s
+                <a
+                  href="blog.html?post=2026-05-19-from-object-uploads-to-product-transactions-in-eo-data"
+                  >work on data product orchestration</a
+                >
+                covers data versions, validation, and publication. Large files
+                stay in their storage; the run record identifies which versions
+                to read.
+              </p>
+              <h2>Record the execution conditions.</h2>
+              <div
+                class="table-scroll"
+                tabindex="0"
+                role="region"
+                aria-label="Scrollable comparison table"
+              >
+                <table class="comparison-table">
+                  <caption>
+                    What to keep for a repeatable run
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Record</th>
+                      <th scope="col">What to keep</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Source and configuration</th>
+                      <td>
+                        Repository, exact commit or source checkpoint,
+                        parameters, workflow, and dependency lockfile.
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Input data</th>
+                      <td>
+                        Dataset or product version, snapshot identifier,
+                        selected assets, metadata, preprocessing, and checksums.
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Environment</th>
+                      <td>
+                        Container image digest (a content identifier), setup
+                        steps, resource limits, relevant hardware, and random
+                        seeds.
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Execution</th>
+                      <td>
+                        Command, timing, status, resource use, and required log
+                        locations.
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Agent development, when used</th>
+                      <td>
+                        Model and agent versions, instruction version, available
+                        tools, rules for choosing the next trial, and
+                        development budget.
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Outputs and evaluation</th>
+                      <td>
+                        Output file versions or checksums, evaluator version,
+                        reference data, measured results, pass or fail, and
+                        known limits.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <h2>Use fixed references.</h2>
+              <p>
+                Names such as a Git branch, a container tag, or a catalogue’s
+                “latest” query can refer to different content later. Before the
+                run, record fixed identifiers such as a commit, image digest, or
+                dataset version. A checksum detects a change but cannot restore
+                data that was not kept.
+              </p>
+              <p>
+                Record which access role or service connection is needed. Keep
+                credentials out of the run record. Anyone repeating the run
+                needs permission to retrieve the saved inputs.
+              </p>
+              <h2>Repeat the run and check the result.</h2>
+              <ol>
+                <li>
+                  Restore the recorded source and configuration in a clean
+                  workspace.
+                </li>
+                <li>
+                  Resolve the recorded data snapshot and verify its selected
+                  inputs.
+                </li>
+                <li>
+                  Prepare the image and locked dependencies under the recorded
+                  resource conditions.
+                </li>
+                <li>
+                  Run the saved command and evaluate its outputs with the
+                  recorded checks.
+                </li>
+                <li>
+                  Compare against the accepted result and report differences.
+                </li>
+              </ol>
+              <p>
+                Some methods can give different results on repeated runs. Record
+                random seeds and agree on an acceptable difference or a
+                statistical comparison. Use the recorded checks to decide
+                whether the new result meets the requirements.
+              </p>
+              <h2>Keep saved work when replacing compute.</h2>
+              <p>
+                Save required outputs outside temporary sandbox storage before
+                replacing it. A saved source revision lets you start the code
+                again; resuming a process or restoring a database needs its own
+                backup or application checkpoint.
+              </p>
+              <nav class="guide-next" aria-label="Continue learning">
+                <span>Next guide</span
+                ><a href="guide-remote-execution.html"
+                  >Run an agent’s code remotely →</a
+                >
+              </nav>
+            </article>
+          </div>
+        </section>
+      </main>
+      <versioneer-footer logo-kit></versioneer-footer>
+    </div>
+    <script>
+      window.applyVersioneerSiteConfig();
+    </script>
+  </body>
+</html>
