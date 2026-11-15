@@ -1,8 +1,8 @@
 (function () {
   const footer = {
-    title: "Platform engineering in your cloud.",
+    title: "Work with Versioneer",
     description:
-      'We design, build, and operate data platforms with your team, using open source tools and your existing infrastructure.<br/><br/>Former participant in <a href="https://www.sciencepark.at/de/p/versioneer/">ESA BIC</a> at Science Park Graz.',
+      'Platform engineering and operation in your cloud, using open source tools.<br/><br/>Former participant in <a href="https://www.sciencepark.at/de/p/versioneer/">ESA BIC</a> at Science Park Graz.',
   };
 
   const footerItems = [

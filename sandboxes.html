@@ -41,12 +41,12 @@
         <section class="page-intro">
           <div class="l-container">
             <p class="t-overline">Managed sandboxes</p>
-            <h1>Run code remotely.<br />Keep control in your cloud.</h1>
+            <h1>Remote execution<br />in your cloud</h1>
             <p class="page-intro__lead">
-              A sandbox is an environment for running a task with its required
-              tools and resource limits. We help your platform team build and
-              operate these environments in your cloud, connected to your
-              storage, identity, and services.
+              We help your platform team set up and operate environments for
+              running code near your data. Each sandbox has the tools and
+              resource limits for its task, with access to your storage and
+              services.
             </p>
             <div class="homepage-actions">
               <a
@@ -62,127 +62,46 @@
           </div>
         </section>
         <section class="home-section">
-          <div class="l-container">
-            <div class="home-section__header">
-              <p class="t-overline">From task to result</p>
-              <h2>Send code. Run it. Inspect the result.</h2>
+          <div class="l-container split-copy">
+            <div>
+              <h2>What we set up and operate</h2>
+              <p>
+                Execution environments, storage and identity connections,
+                resource limits, and a way to save results and run records. We
+                work with your team on integration and ongoing operation.
+              </p>
             </div>
-            <ol class="numbered-steps">
-              <li>
-                <h3>Prepare the task.</h3>
-                <p>
-                  Define the command, tools, resource limits, and permitted data
-                  and service access. Select a fixed input version or snapshot.
-                </p>
-              </li>
-              <li>
-                <h3>Prepare the source.</h3>
-                <p>
-                  Use a Git worktree, a separate working directory, for each
-                  approach. Save the code and configuration as an exact source
-                  revision, then send a copy to the sandbox.
-                </p>
-              </li>
-              <li>
-                <h3>Execute in a sandbox.</h3>
-                <p>
-                  Run the command and inspect its output. Read large inputs from
-                  their existing storage, using the selected version or
-                  snapshot.
-                </p>
-              </li>
-              <li>
-                <h3>Review and retain the result.</h3>
-                <p>
-                  Save useful source changes, outputs, and checks. Link them in
-                  a run record so you can repeat the work, then stop temporary
-                  compute when the task ends.
-                </p>
-              </li>
-            </ol>
+            <div>
+              <h2>What your team controls</h2>
+              <p>
+                Your cloud account, data, access decisions, and retention rules.
+                Your agent or application sends tasks from your computer or
+                server.
+              </p>
+              <a class="home-text-link" href="guide-remote-execution.html"
+                >Follow a task from source to result</a
+              >
+            </div>
           </div>
         </section>
         <section class="home-section home-section--muted" id="foundation">
           <div class="l-container">
             <div class="home-section__header">
-              <p class="t-overline">Responsibilities</p>
-              <h2>What each part does.</h2>
-            </div>
-            <div
-              class="table-scroll"
-              tabindex="0"
-              role="region"
-              aria-label="Scrollable comparison table"
-            >
-              <table class="comparison-table">
-                <caption>
-                  Platform components and their roles
-                </caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Layer</th>
-                    <th scope="col">Responsibility</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">Datalab resource</th>
-                    <td>
-                      Declares team resources, virtual clusters, managed
-                      services, access settings, and persistent session storage
-                      in Kubernetes.
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Execution environments</th>
-                    <td>
-                      Run code, exchange files, and return results within the
-                      platform’s resource and access rules.
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Exploration tools</th>
-                    <td>
-                      Keep each approach’s source changes separate. Save source
-                      revisions, compare changes, and combine reviewed work.
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Data orchestration and evaluation</th>
-                    <td>
-                      Identify the input data version, check data and metadata,
-                      manage publication, and compare run outputs.
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="section-note">
-              Source history and session files can remain after a sandbox stops.
-              Choose which outputs to save before removing temporary execution
-              resources.
-            </p>
-          </div>
-        </section>
-        <section class="home-section home-section--muted">
-          <div class="l-container">
-            <div class="home-section__header">
               <p class="t-overline">Datalab foundation</p>
-              <h2>Declare team resources with Datalab.</h2>
+              <h2>Declare team resources with Datalab</h2>
             </div>
             <div class="split-copy">
               <div>
                 <p class="section-lead">
-                  Datalab is a Kubernetes custom resource: a declaration of the
-                  resources a team needs. It includes virtual clusters and
-                  session storage. Platform settings determine which container
-                  images, storage, networks, and resources are allowed.
+                  Datalab is a Kubernetes custom resource that declares a team’s
+                  virtual clusters, services, and session storage. Platform
+                  settings control the allowed images, networks, and resources.
                 </p>
                 <p>
-                  This example declares a virtual cluster and a persistent
-                  workspace volume for analysis. A client starts the sandbox
-                  separately through that cluster’s Kubernetes API and mounts
-                  the volume for its workspace files.
+                  This example declares a virtual cluster and an analysis
+                  volume. A client starts the sandbox separately through the
+                  cluster’s Kubernetes API and mounts the volume for workspace
+                  files.
                 </p>
                 <a
                   class="home-text-link"
@@ -213,9 +132,10 @@ spec:
               </div>
             </div>
             <p class="section-note">
-              Declaring a session creates a persistent volume claim (PVC), a
-              request for storage. It does not start a sandbox. The sandbox must
-              mount that storage to use it.
+              A session creates a persistent volume claim (PVC), a request for
+              storage. A sandbox must mount it to use it. Removing the session
+              or its parent resources can also remove storage; plan retention
+              before deletion.
             </p>
           </div>
         </section>
@@ -223,32 +143,31 @@ spec:
           <div class="l-container">
             <div class="home-section__header">
               <p class="t-overline">Access and persistence</p>
-              <h2>Choose what a task can use and retain.</h2>
+              <h2>Access and saved work</h2>
             </div>
             <div class="topic-grid topic-grid--three">
               <article class="topic-card">
                 <p class="home-card__eyebrow">Runtime</p>
                 <h3>Tools and resources</h3>
                 <p>
-                  Use an approved environment with the tools needed by the
-                  project. Platform policy sets resource and network limits.
+                  Choose the container image, tools, resource limits, and
+                  network access for the task.
                 </p>
               </article>
               <article class="topic-card">
                 <p class="home-card__eyebrow">Data and services</p>
                 <h3>Storage and service access</h3>
                 <p>
-                  Connect the required storage and services. Their own
-                  permissions determine what the workload can read or change.
+                  Storage and service permissions determine what the workload
+                  can read or change.
                 </p>
               </article>
               <article class="topic-card">
                 <p class="home-card__eyebrow">Retention</p>
                 <h3>Files and results to keep</h3>
                 <p>
-                  Save source revisions, input data references, and required
-                  outputs. A new sandbox can use saved files, but it cannot
-                  resume an interrupted process.
+                  Stopping a sandbox ends its processes. Keep source, outputs,
+                  and run records in storage with the retention you need.
                 </p>
               </article>
             </div>

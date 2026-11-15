@@ -41,11 +41,11 @@
         <section class="page-intro">
           <div class="l-container">
             <p class="t-overline">Benchmarking</p>
-            <h1>Which approach works<br />for your task?</h1>
+            <h1>Compare methods<br />on your task</h1>
             <p class="page-intro__lead">
-              Compare methods or agent workflows on your task. Agree on the
-              inputs, output checks, and resource limits first. Get a report
-              showing what improved, what failed, and what each approach cost.
+              Agree on a baseline, inputs, output checks, and resource budget.
+              We compare methods or agent workflows and report the results,
+              costs, and limits.
             </p>
             <div class="homepage-actions">
               <a
@@ -64,7 +64,7 @@
           <div class="l-container">
             <div class="home-section__header">
               <p class="t-overline">Three questions</p>
-              <h2>Decide what you want to measure.</h2>
+              <h2>What we can compare</h2>
             </div>
             <div
               class="table-scroll"
@@ -88,8 +88,8 @@
                     <th scope="row">Methods</th>
                     <td>Which method meets the task requirements?</td>
                     <td>
-                      Output quality, cases the method cannot handle, processing
-                      time, memory, and data requirements.
+                      Output quality, inputs the method could not process,
+                      processing time, memory, and data requirements.
                     </td>
                   </tr>
                   <tr>
@@ -99,8 +99,8 @@
                       development effort?
                     </td>
                     <td>
-                      Accepted improvements, development time, compute and model
-                      use, trial count, and failed attempts.
+                      Changes that pass the agreed checks, development time,
+                      compute and model use, trials, and failed attempts.
                     </td>
                   </tr>
                   <tr>
@@ -120,90 +120,101 @@
             </div>
           </div>
         </section>
-        <section class="home-section home-section--muted">
-          <div class="l-container">
-            <div class="home-section__header">
-              <p class="t-overline">Before you start</p>
-              <h2>Agree on the comparison conditions.</h2>
-            </div>
-            <div class="topic-grid topic-grid--three">
-              <article class="topic-card">
-                <p class="home-card__eyebrow">Inputs</p>
-                <h3>Fix the inputs and baseline</h3>
-                <p>
-                  Choose a reference method as the baseline. Save its code and
-                  configuration, the input data version or snapshot, and the
-                  data selection and preparation steps.
-                </p>
-              </article>
-              <article class="topic-card">
-                <p class="home-card__eyebrow">Budget</p>
-                <h3>Count the resources used</h3>
-                <p>
-                  Record elapsed time, compute use, model calls, and the number
-                  of parallel trials. Include failed attempts in the cost.
-                </p>
-              </article>
-              <article class="topic-card">
-                <p class="home-card__eyebrow">Evaluation</p>
-                <h3>Check the selected result independently</h3>
-                <p>
-                  Save the selected code before the final check. Use a separate
-                  evaluator, the code that checks the outputs, and keep any
-                  withheld test answers outside the agent’s access.
-                </p>
-              </article>
-            </div>
-          </div>
-        </section>
         <section class="home-section">
           <div class="l-container">
             <div class="home-section__header">
               <p class="t-overline">Example benchmark design</p>
-              <h2>
-                Reduce processing cost.<br />Preserve the accepted output.
-              </h2>
+              <h2>Example: read less data<br />and check the output</h2>
             </div>
             <div class="example-panel">
               <p class="example-label">
                 Illustrative design · no measured results
               </p>
               <p class="section-lead">
-                Suppose a workflow reads a large image one small piece at a
-                time. Compare it with two alternatives: a reader that groups
-                requests into batches, and one that reads only the image regions
-                needed for the task. An agent can develop these alternatives.
+                Compare the existing image reader with two changes: grouped
+                requests and reads limited to the regions needed. An agent can
+                develop the alternatives; a separate evaluator checks their
+                outputs.
               </p>
-              <dl class="definition-list">
-                <div>
-                  <dt>Hold fixed</dt>
-                  <dd>
-                    Input snapshot, output requirements, hardware class, and
-                    evaluation checks.
-                  </dd>
+              <figure
+                class="benchmark-map"
+                aria-labelledby="benchmark-map-title"
+              >
+                <div class="benchmark-map__conditions" id="benchmark-map-title">
+                  Same input snapshot · output requirements · resource limits
                 </div>
-                <div>
-                  <dt>Version</dt>
-                  <dd>
-                    Each candidate’s code, configuration, environment, and data
-                    manifest.
-                  </dd>
+                <ol class="benchmark-map__candidates">
+                  <li>
+                    <div>
+                      <span class="diagram-label">Saved source</span>
+                      <strong>Baseline</strong>
+                      <span>Existing reader</span>
+                    </div>
+                    <span class="diagram-arrow" aria-hidden="true">→</span>
+                    <div>
+                      <span class="diagram-label">Separate executions</span>
+                      <div class="run-marks">
+                        <span>Run 1</span><span>Run 2</span><span>…</span>
+                      </div>
+                      <span>Outputs + time + resources</span>
+                    </div>
+                  </li>
+                  <li>
+                    <div>
+                      <span class="diagram-label">Saved source</span>
+                      <strong>Candidate A</strong>
+                      <span>Read in batches</span>
+                    </div>
+                    <span class="diagram-arrow" aria-hidden="true">→</span>
+                    <div>
+                      <span class="diagram-label">Separate executions</span>
+                      <div class="run-marks">
+                        <span>Run 1</span><span>Run 2</span><span>…</span>
+                      </div>
+                      <span>Outputs + time + resources</span>
+                    </div>
+                  </li>
+                  <li>
+                    <div>
+                      <span class="diagram-label">Saved source</span>
+                      <strong>Candidate B</strong>
+                      <span>Read selected regions</span>
+                    </div>
+                    <span class="diagram-arrow" aria-hidden="true">→</span>
+                    <div>
+                      <span class="diagram-label">Separate executions</span>
+                      <div class="run-marks">
+                        <span>Run 1</span><span>Run 2</span><span>…</span>
+                      </div>
+                      <span>Outputs + time + resources</span>
+                    </div>
+                  </li>
+                </ol>
+                <div class="benchmark-map__handoff" aria-hidden="true">↓</div>
+                <div class="benchmark-map__assessment">
+                  <div>
+                    <span class="diagram-label">Saved outputs</span>
+                    <strong>Output check</strong>
+                    <span>Independent evaluator + expected results</span>
+                  </div>
+                  <div>
+                    <span class="diagram-label">Run records</span>
+                    <strong>Time and resources</strong>
+                    <span>Including failed attempts</span>
+                  </div>
                 </div>
-                <div>
-                  <dt>Measure</dt>
-                  <dd>
-                    Output checks, processing time, peak memory, transferred
-                    bytes, and development cost.
-                  </dd>
+                <div class="benchmark-map__report">
+                  <span class="diagram-arrow" aria-hidden="true">↓</span>
+                  <strong>Comparison report</strong>
+                  <span>Output checks + run measurements</span>
                 </div>
-                <div>
-                  <dt>Repeat</dt>
-                  <dd>
-                    Rerun the selected source and input snapshot in a fresh
-                    execution environment. Report variation and failed runs.
-                  </dd>
-                </div>
-              </dl>
+                <figcaption>
+                  A candidate is one saved code and configuration revision. Run
+                  it several times to measure variation. Keep the final
+                  evaluator and any withheld reference answers outside the
+                  agent’s control.
+                </figcaption>
+              </figure>
             </div>
           </div>
         </section>
@@ -211,20 +222,22 @@
           <div class="l-container">
             <div class="home-section__header">
               <p class="t-overline">What you receive</p>
-              <h2>A comparison you can inspect and repeat.</h2>
+              <h2>A comparison you can inspect and repeat</h2>
             </div>
             <div class="split-copy">
               <div>
                 <p class="section-lead">
-                  The report explains the question, baseline, conditions,
-                  results, and limits. It recommends an approach based on the
-                  measured results.
+                  The report shows which approach meets the agreed requirements,
+                  its costs, and where the evidence is inconclusive.
                 </p>
               </div>
               <div>
                 <ul class="plain-list">
-                  <li>Results for the baseline and each valid candidate.</li>
-                  <li>Failed attempts and reasons for invalid runs.</li>
+                  <li>Results for the baseline and each candidate.</li>
+                  <li>
+                    Failed, cancelled, invalid, and unresolved cases, with
+                    reasons.
+                  </li>
                   <li>
                     Quality, time, resource use, and cost under the stated
                     conditions.

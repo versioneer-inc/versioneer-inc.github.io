@@ -55,7 +55,7 @@
         <section class="guide-section">
           <div class="l-container">
             <article class="guide-content">
-              <h2>Define the decision.</h2>
+              <h2>Choose the comparison</h2>
               <p>
                 State the question, such as whether a new method can reduce
                 processing cost while preserving output quality. Choose a
@@ -68,7 +68,7 @@
                 waiting but says nothing about output quality. Parallel trials
                 may finish sooner while using more compute.
               </p>
-              <h2>Fix source, configuration, and data.</h2>
+              <h2>Record inputs and budget</h2>
               <p>
                 Record the code and configuration revision for the baseline and
                 each candidate. Use fixed input data versions or snapshots, with
@@ -77,20 +77,18 @@
                 data.
               </p>
               <p>
-                Use the same inputs when testing implementation changes. If
-                input data is itself the variable under test, state that
-                comparison explicitly. The
+                Keep inputs and preprocessing the same when testing code
+                changes. If data is the variable under test, state that. The
                 <a href="guide-repeatable-runs.html">run record guide</a>
                 connects these versions.
               </p>
-              <h2>Set the development budget.</h2>
               <p>
                 Set limits before development starts. Record elapsed time,
                 compute use, model calls, and the number of trials, including
                 trials that run at the same time. Count failed attempts against
                 the budget too.
               </p>
-              <h2>Keep evaluation independent.</h2>
+              <h2>Select and check candidates</h2>
               <p>
                 Use validation results to improve candidates during development.
                 Then save the selected source revisions and run the final
@@ -107,7 +105,7 @@
                 test results guide further edits, that test has become part of
                 development and no longer gives an independent check.
               </p>
-              <h2>Report the whole comparison.</h2>
+              <h2>Report results and limits</h2>
               <p>
                 Include baseline results, valid candidates, failed attempts,
                 selected methods, resource use, uncertainty, and known limits.
@@ -122,26 +120,25 @@
                 help.
               </p>
               <p>
-                For execution services, measure time to readiness, first
-                successful command, and result delivery separately. Include
-                cleanup after cancellation or a lost client connection.
+                Keep a separate record for each execution, including any changes
+                to input versions, random seeds, or resource settings.
               </p>
+              <h3>When comparing execution services</h3>
               <p>
-                Keep a separate record for each execution. The same saved code
-                may need several runs with different input versions, random
-                seeds, or resource settings. A seed sets the starting value for
-                a random number generator.
+                Measure time to readiness, first successful command, and result
+                delivery separately. Include cleanup after cancellation or a
+                lost client connection.
               </p>
-              <h2>Retain the evidence.</h2>
+              <h3>Records to keep</h3>
               <p>
-                Keep the records and retained inputs needed to repeat the
-                comparison, as described in the
-                <a href="guide-repeatable-runs.html">run record guide</a>. Use
+                Use the
+                <a href="guide-repeatable-runs.html">run record checklist</a>
+                and
                 <a
                   href="blog.html?post=2026-05-19-from-object-uploads-to-product-transactions-in-eo-data"
                   >data product versions and publication states</a
                 >
-                to keep data files and metadata consistent.
+                to keep the comparison repeatable and its inputs consistent.
               </p>
               <nav class="guide-next" aria-label="Continue learning">
                 <span>Next guide</span

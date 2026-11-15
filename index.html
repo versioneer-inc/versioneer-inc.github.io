@@ -41,20 +41,16 @@
         <section class="explore-hero">
           <div class="l-container hero-content">
             <div>
-              <p class="t-overline">Platform engineering · In your cloud</p>
+              <p class="t-overline">Platform engineering</p>
               <h1>
-                Explore ideas.<br />Compare results.<br /><span
-                  >Run what works.</span
+                Build and operate<br />data platforms<br /><span
+                  >in your cloud</span
                 >
               </h1>
               <p class="page-intro__lead">
-                We help you build and operate data platforms in your cloud. Your
-                team and its AI agents can test ideas, compare results, and run
-                code near the data.
-              </p>
-              <p class="hero-footnote">
-                Versioned code, configuration, and data. Built with open source
-                tools.
+                We work with your platform team to connect storage, identity,
+                and compute. People and AI agents can run code near the data,
+                compare methods, and repeat a result.
               </p>
               <div class="homepage-actions">
                 <a
@@ -67,6 +63,10 @@
                   >See the workflow</a
                 >
               </div>
+              <div class="hero-services" aria-label="Services">
+                <a href="sandboxes.html">Sandbox setup and operation</a>
+                <a href="benchmarks.html">Benchmark studies</a>
+              </div>
             </div>
           </div>
           <figure class="homepage-hero__background" aria-hidden="true">
@@ -76,72 +76,59 @@
         <section class="home-section" id="workflow">
           <div class="l-container">
             <div class="home-section__header">
-              <p class="t-overline">Execution on demand</p>
-              <h2>
-                Keep your agent where you work.<br />Run code where your data
-                lives.
-              </h2>
+              <p class="t-overline">Remote execution</p>
+              <h2>Run code near your data</h2>
             </div>
             <div class="execution-grid">
               <div>
                 <p class="section-lead">
-                  Your agent or application stays on your computer or server. It
-                  sends code to a remote sandbox: an environment with the tools,
-                  compute, and data access the task needs.
+                  Your agent or application sends code and commands to a sandbox
+                  in your cloud. The sandbox supplies the tools, compute, and
+                  data access the task needs, then returns its output.
                 </p>
                 <p>
-                  Test each approach in a separate source directory. Review the
-                  changes and results, save useful work, and stop temporary
-                  compute when the task ends.
+                  We help your team set up and operate these environments. Save
+                  useful source changes and results before releasing temporary
+                  compute.
                 </p>
                 <a class="home-text-link" href="sandboxes.html"
-                  >Explore managed sandboxes</a
+                  >Sandbox setup and operation</a
                 >
               </div>
-              <figure class="lineage" aria-labelledby="lineage-title">
-                <div class="lineage__bar">
-                  <span>Exploration workflow</span><span>Illustration</span>
+              <figure
+                class="execution-map"
+                aria-labelledby="execution-map-title"
+              >
+                <div class="execution-map__client">
+                  <span class="diagram-label">Your computer or server</span>
+                  <strong id="execution-map-title">Agent or application</strong>
                 </div>
-                <div class="lineage__body">
-                  <p class="lineage__question" id="lineage-title">
-                    Same task. Separate approaches.
-                  </p>
-                  <div class="lineage__base">
-                    <span class="node-dot"></span>
-                    <div>
-                      <strong>Choose the starting point</strong
-                      ><span>Code + configuration · data snapshot</span>
-                    </div>
+                <div class="execution-map__exchange">
+                  <span>Code + commands <span aria-hidden="true">↓</span></span>
+                  <span><span aria-hidden="true">↑</span> Output + status</span>
+                </div>
+                <div class="execution-map__cloud">
+                  <span class="diagram-label">Your cloud</span>
+                  <div class="execution-map__runtime">
+                    <strong>Execution sandbox</strong>
+                    <span>Tools · copied source · running processes</span>
                   </div>
-                  <ol class="lineage__branches">
-                    <li>
-                      <span class="branch-label">Baseline</span
-                      ><strong>Existing method</strong
-                      ><span>Source revision → sandbox run</span>
-                    </li>
-                    <li>
-                      <span class="branch-label">Candidate A</span
-                      ><strong>Read in batches</strong
-                      ><span>Separate worktree → sandbox run</span>
-                    </li>
-                    <li>
-                      <span class="branch-label">Candidate B</span
-                      ><strong>Read selected windows</strong
-                      ><span>Separate worktree → sandbox run</span>
-                    </li>
-                  </ol>
-                  <div class="lineage__result">
-                    <span class="node-dot"></span>
+                  <div class="execution-map__storage">
                     <div>
-                      <strong>Check outputs and compare</strong
-                      ><span>Output checks · time · resources</span>
+                      <span class="diagram-label">Read ↑</span>
+                      <strong>Input data</strong>
+                      <span>Recorded version + selected files</span>
+                    </div>
+                    <div>
+                      <span class="diagram-label">Save ↓</span>
+                      <strong>Results and run record</strong>
+                      <span>Storage with the retention you need</span>
                     </div>
                   </div>
                 </div>
                 <figcaption>
-                  A candidate is one version of the code. Run it as often as
-                  needed, keeping results linked to that version and its input
-                  data.
+                  The sandbox reads large inputs from storage. Keep source
+                  revisions, data versions, and saved results for later runs.
                 </figcaption>
               </figure>
             </div>
@@ -151,17 +138,16 @@
           <div class="l-container">
             <div class="home-section__header">
               <p class="t-overline">What reproducible means</p>
-              <h2>Record the code and the input data.</h2>
+              <h2>Record the code and the input data</h2>
             </div>
             <div class="repro-grid">
               <article>
                 <span class="step-number">01 / Source</span>
-                <h3>Version the code and configuration.</h3>
+                <h3>Version the code and configuration</h3>
                 <p>
-                  Keep code, configuration, parameters, and dependency files in
-                  Git, whoever writes them. A Git worktree gives each approach
-                  its own working directory; a saved commit identifies the code
-                  used in a run.
+                  Save the code, configuration, and dependency files used in
+                  each run. Use separate Git worktrees when trying approaches in
+                  parallel.
                 </p>
                 <a class="home-text-link" href="guide-worktrees.html"
                   >Track separate approaches</a
@@ -169,192 +155,102 @@
               </article>
               <article>
                 <span class="step-number">02 / Data</span>
-                <h3>Version or snapshot the inputs.</h3>
+                <h3>Version or snapshot the inputs</h3>
                 <p>
-                  Record which dataset version or snapshot each run reads. Keep
-                  its file list, metadata, and checksums. Our data orchestration
-                  work covers validation and publication across these data and
-                  metadata versions.
+                  Record the input dataset version or snapshot and selected
+                  files. Keep their metadata and checksums with the run record.
                 </p>
                 <a
                   class="home-text-link"
                   href="blog.html?post=2026-05-19-from-object-uploads-to-product-transactions-in-eo-data"
-                  >Read about data product transactions</a
+                  >Keep data and catalogue versions consistent</a
                 >
               </article>
             </div>
             <p class="section-note">
-              A run record links the source revision and data snapshot to the
-              command, environment, outputs, and checks.
+              The run record adds the command, environment, outputs, and checks.
+              <a href="guide-repeatable-runs.html">See the record checklist</a>.
             </p>
           </div>
         </section>
         <section class="home-section" id="benchmarks">
           <div class="l-container">
             <div class="home-section__header">
-              <p class="t-overline">Benchmarking</p>
-              <h2>Find which approach works for your task.</h2>
+              <p class="t-overline">Benchmark studies</p>
+              <h2>Compare a proposed method with your current one</h2>
             </div>
             <div class="split-copy">
               <p class="section-lead">
-                Compare a proposed method with your current one using the same
-                inputs, output checks, and resource limits.
+                Agree on the inputs, output checks, and resource budget. We run
+                the comparison and report quality, time, resource use, and
+                failures.
               </p>
               <div>
                 <p>
-                  We report quality, time, resource use, and failures, with the
-                  records needed to inspect and repeat the comparison.
+                  Compare processing methods, agent development workflows, or
+                  execution services. The report shows where an approach meets
+                  your requirements and where the evidence is inconclusive.
                 </p>
                 <a class="home-text-link" href="benchmarks.html"
-                  >Plan a benchmark</a
+                  >What a benchmark includes</a
                 >
               </div>
-            </div>
-            <div class="topic-grid topic-grid--three">
-              <article class="topic-card">
-                <p class="home-card__eyebrow">Method quality</p>
-                <h3>Does the output meet your requirements?</h3>
-                <p>
-                  Check result quality and identify cases the method cannot
-                  handle.
-                </p>
-              </article>
-              <article class="topic-card">
-                <p class="home-card__eyebrow">Development effort</p>
-                <h3>How much work did it take?</h3>
-                <p>
-                  Count the development time, compute, model use, and failed
-                  attempts needed to reach an accepted result.
-                </p>
-              </article>
-              <article class="topic-card">
-                <p class="home-card__eyebrow">Execution</p>
-                <h3>What does it take to run?</h3>
-                <p>
-                  Measure startup and processing time, memory, data transfer,
-                  completion rate, and recovery.
-                </p>
-              </article>
             </div>
           </div>
         </section>
         <section class="home-section home-section--muted" id="datalab">
           <div class="l-container">
-            <div class="home-section__header">
-              <p class="t-overline">Technical foundation</p>
-              <h2>How the platform fits together.</h2>
-            </div>
-            <div class="foundation-stack">
+            <div class="split-copy">
               <div>
-                <span>Team environment</span>
-                <h3>Datalab resource</h3>
+                <h2>Datalab provides the team environment</h2>
                 <p>
-                  A Kubernetes resource for virtual clusters, shared services,
-                  access settings, and session storage.
+                  This Kubernetes resource declares virtual clusters, shared
+                  services, access settings, and session storage. A client
+                  starts execution sandboxes separately.
                 </p>
-              </div>
-              <div>
-                <span>Source history</span>
-                <h3>Worktrees and checkpoints</h3>
-                <p>
-                  Separate working directories for each approach, with saved
-                  source revisions for review.
-                </p>
-              </div>
-              <div>
-                <span>Data state</span>
-                <h3>Versioned products</h3>
-                <p>
-                  Data versions and snapshots, with metadata, validation, and
-                  publication.
-                </p>
-              </div>
-              <div>
-                <span>Compute</span>
-                <h3>Execution sandboxes</h3>
-                <p>
-                  Environments that run code and return results within your
-                  resource and network rules.
-                </p>
-              </div>
-            </div>
-            <a class="home-text-link" href="sandboxes.html#foundation"
-              >See how the layers fit</a
-            >
-          </div>
-        </section>
-        <section class="home-section" id="knowledge">
-          <div class="l-container">
-            <div class="home-section__header">
-              <p class="t-overline">Knowledge</p>
-              <h2>Guides for running and comparing code.</h2>
-            </div>
-            <div class="topic-grid topic-grid--three">
-              <article class="topic-card">
-                <p class="home-card__eyebrow">Start here</p>
-                <h3>Run code remotely</h3>
-                <p>
-                  Follow the path from a local client to sandbox commands and
-                  returned files.
-                </p>
-                <a class="home-text-link" href="guide-remote-execution.html"
-                  >Read the execution guide</a
+                <a class="home-text-link" href="sandboxes.html#foundation"
+                  >See the Datalab example</a
                 >
-              </article>
-              <article class="topic-card">
-                <p class="home-card__eyebrow">Source and data</p>
-                <h3>Repeat a recorded run</h3>
-                <p>
-                  Keep the code revision, input data, environment, and checks
-                  needed to repeat a result.
-                </p>
-                <a class="home-text-link" href="guide-repeatable-runs.html"
-                  >Read the reproducibility guide</a
-                >
-              </article>
-              <article class="topic-card">
-                <p class="home-card__eyebrow">Compare</p>
-                <h3>Design a useful benchmark</h3>
-                <p>
-                  Choose a baseline, fix the comparison conditions, and keep
-                  evaluation independent.
-                </p>
-                <a class="home-text-link" href="guide-benchmarks.html"
-                  >Read the benchmark guide</a
-                >
-              </article>
+              </div>
+              <nav
+                id="knowledge"
+                class="guide-links"
+                aria-label="Practical guides"
+              >
+                <h3>Practical guides</h3>
+                <a href="guide-remote-execution.html">Run code remotely</a>
+                <a href="guide-worktrees.html">Use separate Git worktrees</a>
+                <a href="guide-benchmarks.html">Design a benchmark</a>
+                <a href="guide-repeatable-runs.html">Repeat a recorded run</a>
+                <a href="knowledge.html">All guides and background →</a>
+              </nav>
             </div>
-            <a class="home-text-link" href="knowledge.html"
-              >Browse all guides and background</a
-            >
           </div>
         </section>
         <section class="home-section home-section--muted" id="about">
           <div class="l-container">
             <div class="home-section__header">
               <p class="t-overline">Working with Versioneer</p>
-              <h2>Platform engineering in your cloud.</h2>
+              <h2>From setup to daily operation</h2>
             </div>
             <div class="split-copy">
               <div>
                 <p class="section-lead">
-                  We work with your platform team from the first integration
-                  through day-to-day operation. This includes connecting storage
-                  and identity, setting up execution environments, and operating
-                  the control plane that manages these resources.
+                  We configure storage and identity connections, set up
+                  execution environments, and operate the platform services that
+                  manage them. We use open source tools and your existing
+                  infrastructure.
                 </p>
                 <p>
-                  Your organization controls the infrastructure, data, and
-                  access decisions. We provide engineering and operational
-                  support in your cloud.
+                  Your team keeps control of its infrastructure, data, and
+                  access decisions.
                 </p>
               </div>
               <div>
-                <h3>Experience with Earth Observation data.</h3>
+                <h3>Experience with Earth Observation data</h3>
                 <p>
                   Our work with EOX, EarthCODE, and EOEPCA covers data
-                  processing, metadata, validation, and publication. That work
-                  informs how we build platforms for other data tasks.
+                  processing, metadata, validation, and publication.
                 </p>
                 <div class="inline-links">
                   <a href="https://eox.at">EOX</a

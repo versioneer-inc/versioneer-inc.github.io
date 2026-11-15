@@ -58,18 +58,19 @@
         <section class="guide-section">
           <div class="l-container">
             <article class="guide-content">
-              <h2>Separate the client from execution.</h2>
+              <h2>Separate the client from execution</h2>
               <p>
                 The client is the program that sends commands: your agent or
                 another application. The sandbox runs those commands and returns
                 output, files, and status. The client can inspect the results
                 before sending the next command.
               </p>
-              <h2>Define the starting point.</h2>
+              <h2>Define the starting point</h2>
               <p>
                 Save the code and configuration as an exact source revision.
-                Select an input data version or snapshot. Specify the tools,
-                resource limits, and storage and service access the task needs.
+                Record the input version and the subset to read. Specify the
+                tools, resource limits, and storage and service access the task
+                needs.
               </p>
               <p>
                 The
@@ -77,7 +78,7 @@
                 declares team resources, virtual clusters, and session storage
                 in Kubernetes.
               </p>
-              <h2>Follow the execution loop.</h2>
+              <h2>Follow the execution loop</h2>
               <p>
                 This example describes the steps. Use your platform’s client to
                 carry them out:
@@ -92,14 +93,14 @@ execution.send(source)
 result = execution.run(task, inputs)
 assessment = evaluate(result, acceptance_checks)
 
-save_run(source, inputs, environment, result, assessment)
+save_run(source, inputs, environment, task, result, assessment)
 execution.stop()</code></pre>
               <p>
                 Read large inputs from their existing storage using fixed data
                 references. Inspect the output before revising the approach or
                 saving the result.
               </p>
-              <h2>Save what the next run needs.</h2>
+              <h2>Save what the next run needs</h2>
               <p>
                 Before stopping the sandbox, save useful source changes and
                 outputs in storage that will remain available. Link them to the

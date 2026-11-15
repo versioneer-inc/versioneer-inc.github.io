@@ -55,7 +55,7 @@
         <section class="guide-section">
           <div class="l-container">
             <article class="guide-content">
-              <h2>Start from the same source revision.</h2>
+              <h2>Start from the same source revision</h2>
               <p>
                 A Git worktree is another working directory for the same
                 repository. Give each approach its own worktree and branch so
@@ -63,17 +63,15 @@
                 Record the shared starting revision before editing.
               </p>
               <p>
-                Keep worktrees in persistent source storage. Execution
-                environments receive copies of the selected code and
-                configuration, then return their changes and results.
+                Keep worktrees in persistent source storage. Copy the selected
+                code and configuration into the sandbox. Review and save any
+                source changes it produces before updating your worktree.
               </p>
-              <h2>Keep configuration with code.</h2>
+              <h2>Keep configuration with code</h2>
               <p>
                 Version scripts, notebooks, parameters, workflow definitions,
-                dependency manifests, and lockfiles. These files can change the
-                outcome even when the main algorithm stays the same. The same
-                rule applies to code written by a person and code written by an
-                agent.
+                dependency manifests, and lockfiles. Each can change the
+                outcome, whoever writes the code.
               </p>
               <p>
                 Before a run, save a commit or source checkpoint: a stored
@@ -81,7 +79,7 @@
                 identifier. A branch name alone can later point to different
                 code.
               </p>
-              <h2>Review before combining changes.</h2>
+              <h2>Review before combining changes</h2>
               <p>
                 Compare the source changes and checked outputs before selecting
                 an approach. The same starting point and data snapshot make the
@@ -103,7 +101,7 @@ review(diff(baseline, candidate), assessment)</code></pre>
                 approach. Combine useful changes after review. Keep unsuccessful
                 attempts when they help explain the comparison.
               </p>
-              <h2>Version data separately.</h2>
+              <h2>Version data separately</h2>
               <p>
                 The same code can produce different results if its input data
                 changes. Link each run to a data manifest: a list of input
@@ -118,7 +116,7 @@ review(diff(baseline, candidate), assessment)</code></pre>
                 explains how to keep data files and metadata consistent through
                 validation and publication.
               </p>
-              <h2>Check what the saved revision includes.</h2>
+              <h2>Check what the saved revision includes</h2>
               <p>
                 A source checkpoint saves the selected files. Installed packages
                 outside the source tree, running processes, databases, and large
