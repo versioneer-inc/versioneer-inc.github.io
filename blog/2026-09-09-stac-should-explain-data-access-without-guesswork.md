@@ -219,7 +219,7 @@ credentials. The client receives `AccessKeyId`, `SecretAccessKey`, and
 
 The S3 client uses those temporary credentials to sign requests with SigV4.
 
-The [Source Cooperative ADRs](https://github.com/source-cooperative/data.source.coop/tree/main/adrs)
+The [Source Cooperative ADRs](https://github.com/source-cooperative/data.source.coop/)
 explicitly describe this exchange pattern.
 
 An STS design also creates a place to set a permission ceiling. A platform

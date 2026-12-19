@@ -32,7 +32,7 @@ laptop we read **172 MB**, about **2%** of the twelve Austrian files on
 Writing a test for the agent sent us back through seven years of
 maps to answer a question we’d missed ourselves.
 
-[Try the vineyard count or follow the full analysis in our repository](https://github.com/versioneer-tech/package-r/blob/e137fb5208a120451af37ac7ba4dd8512b48904c/docs/usecases/vienna-parcels/index.md).
+[Try the vineyard count or follow the full analysis in the packageR documentation](https://package-r.versioneer.at/latest/usecases/vienna-parcels/).
 
 ## Two headlines, same seven years
 
@@ -40,7 +40,7 @@ We started with a question you could ask a neighbour on a walk.
 _“Weren’t these fields bigger a few years ago?”_
 
 The parcel maps run to 2026. Vienna’s [farm survey table](https://www.wien.gv.at/statistik/landwirtschaft-betriebe)
-starts in 2016 and ends in 2023. We used [those two years for both headlines](https://github.com/versioneer-tech/package-r/blob/e137fb5208a120451af37ac7ba4dd8512b48904c/docs/usecases/vienna-parcels/index.md#compare-farms-with-parcels).
+starts in 2016 and ends in 2023. We used [those two years for both headlines](https://package-r.versioneer.at/latest/usecases/vienna-parcels/#compare-farms-with-parcels).
 
 Dividing the land on each map by the number of entries gives
 **1.31 hectares per record** in 2016 and **0.82** in 2023.
@@ -90,7 +90,7 @@ purple.
 A person sees a blue line on a map. An AI agent gets that same box
 in a field called _geometry_. It’s a perfectly valid polygon. Ask
 either to check the arithmetic and you could get 13.87 again.
-Ask them to [show you what they measured](https://github.com/versioneer-tech/package-r/blob/e137fb5208a120451af37ac7ba4dd8512b48904c/docs/usecases/vienna-parcels/index.md#check-the-shape-before-you-measure-it)
+Ask them to [show you what they measured](https://package-r.versioneer.at/latest/usecases/vienna-parcels/#check-the-shape-before-you-measure-it)
 and you can spot the mistake.
 
 ## Two jumps in the parcel count
@@ -163,7 +163,7 @@ The two jumps added 2,241 records. Over the other nine years
 combined, the map **lost 221 records**.
 
 Could we put the whole story down to vines and vegetables under
-cover? We [took both out of every map](https://github.com/versioneer-tech/package-r/blob/e137fb5208a120451af37ac7ba4dd8512b48904c/docs/usecases/vienna-parcels/index.md#what-if-we-leave-out-those-three-labels).
+cover? We [took both out of every map](https://package-r.versioneer.at/latest/usecases/vienna-parcels/#what-if-we-leave-out-those-three-labels).
 From 2015 to 2026 the remaining land per record still fell from
 **1.72 to 1.40 hectares**, a drop of 18.8%.
 
@@ -267,7 +267,7 @@ choices.
 ## What grew at the end of your street?
 
 For our walk in Donaustadt, an agent needs just the [Vienna file](https://raw.githubusercontent.com/versioneer-tech/package-r/e137fb5208a120451af37ac7ba4dd8512b48904c/tests/data/vienna-parcels/catalog.parquet)
-and [the spot on the map](https://github.com/versioneer-tech/package-r/blob/e137fb5208a120451af37ac7ba4dd8512b48904c/docs/usecases/vienna-parcels/index.md#follow-the-same-points-through-time)
+and [the spot on the map](https://package-r.versioneer.at/latest/usecases/vienna-parcels/#follow-the-same-points-through-time)
 to answer a neighbour’s question.
 
 > When did the map last show sugar beet here? Show me the entry in the
@@ -332,7 +332,7 @@ We measured greenness with the normalised difference vegetation index
 Remember the blue rectangle around the vineyard? Here a rectangle
 told us which part of each image to fetch, just 26 pixels wide and 68
 tall. The field outline told us which pixels to count. We
-[compared the same 184 pixels](https://github.com/versioneer-tech/package-r/blob/e137fb5208a120451af37ac7ba4dd8512b48904c/docs/usecases/vienna-parcels/index.md#follow-one-field-through-the-growing-season)
+[compared the same 184 pixels](https://package-r.versioneer.at/latest/usecases/vienna-parcels/#follow-one-field-through-the-growing-season)
 well inside the boundary on all five dates.
 
 The full image files totalled 2.23 GB. Reading just the blocks that
@@ -395,7 +395,7 @@ ground.
 We set out to write a test for an agent. The first thing it changed
 was our own story.
 
-[Try the evaluation on the Vienna data](https://github.com/versioneer-tech/package-r/blob/e137fb5208a120451af37ac7ba4dd8512b48904c/docs/usecases/vienna-parcels/index.md#evaluate-an-answer-against-the-evidence).
+[Try the evaluation on the Vienna data](https://package-r.versioneer.at/latest/usecases/vienna-parcels/#evaluate-an-answer-against-the-evidence).
 If your team publishes a similar figure every year,
 [bring Versioneer one report and two editions of the data](benchmarks.html).
 We can trace the figure back to its sources, agree what should stop
