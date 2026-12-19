@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="476" viewBox="0 0 720 476" role="img" aria-labelledby="title description">
+  <title id="title">Less winter wheat on the same ground</title>
+  <desc id="description">On the same 4,292 hectares in Vienna, common winter wheat averaged 1,043 hectares a year in 2015–2017 and 670 in 2024–2026. Every one of the last three seasons was below even the lowest of the first three.</desc>
+  <rect width="720" height="476" fill="#FAF9F4"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#172F3A">
+    <text x="23" y="42" font-size="30" font-weight="700">Less winter wheat on the same ground</text>
+    <text x="23" y="77" font-size="22" fill="#475F67">Common winter wheat on 4,292 hectares mapped every year</text>
+    <g text-anchor="end" font-size="19" fill="#475F67">
+      <path d="M66 144H700 M66 239H700" stroke="#C9D0C8" stroke-width="1.5"/>
+      <text x="58" y="150">1,000</text>
+      <text x="58" y="245">500</text>
+      <text x="58" y="340">0</text>
+      <text x="58" y="119" font-weight="700">ha</text>
+    </g>
+    <g text-anchor="middle" font-size="18">
+      <rect x="78" y="129.22" width="38" height="204.78" fill="#006C5D"/>
+      <text x="97" y="120.22" font-weight="700">1,078</text>
+      <text x="97" y="361">2015</text>
+      <rect x="130" y="139.69" width="38" height="194.31" fill="#006C5D"/>
+      <text x="149" y="130.69" font-weight="700">1,023</text>
+      <text x="149" y="361">2016</text>
+      <rect x="182" y="138.71" width="38" height="195.29" fill="#006C5D"/>
+      <text x="201" y="129.71" font-weight="700">1,028</text>
+      <text x="201" y="361">2017</text>
+      <rect x="234" y="132.24" width="38" height="201.76" fill="#98B7AD"/>
+      <text x="253" y="123.24" font-weight="700">1,062</text>
+      <text x="253" y="361">2018</text>
+      <rect x="286" y="159.43" width="38" height="174.57" fill="#98B7AD"/>
+      <text x="305" y="150.43" font-weight="700">919</text>
+      <text x="305" y="361">2019</text>
+      <rect x="338" y="168.82" width="38" height="165.18" fill="#98B7AD"/>
+      <text x="357" y="159.82" font-weight="700">869</text>
+      <text x="357" y="361">2020</text>
+      <rect x="390" y="190.09" width="38" height="143.91" fill="#98B7AD"/>
+      <text x="409" y="181.09" font-weight="700">757</text>
+      <text x="409" y="361">2021</text>
+      <rect x="442" y="182.25" width="38" height="151.75" fill="#98B7AD"/>
+      <text x="461" y="173.25" font-weight="700">799</text>
+      <text x="461" y="361">2022</text>
+      <rect x="494" y="188.45" width="38" height="145.55" fill="#98B7AD"/>
+      <text x="513" y="179.45" font-weight="700">766</text>
+      <text x="513" y="361">2023</text>
+      <rect x="546" y="212.69" width="38" height="121.31" fill="#006C5D"/>
+      <text x="565" y="203.69" font-weight="700">638</text>
+      <text x="565" y="361">2024</text>
+      <rect x="598" y="201.52" width="38" height="132.48" fill="#006C5D"/>
+      <text x="617" y="192.52" font-weight="700">697</text>
+      <text x="617" y="361">2025</text>
+      <rect x="650" y="205.91" width="38" height="128.09" fill="#006C5D"/>
+      <text x="669" y="196.91" font-weight="700">674</text>
+      <text x="669" y="361">2026</text>
+    </g>
+    <path d="M66 334H700" stroke="#172F3A" stroke-width="1.8"/>
+    <g stroke="#006C5D" stroke-width="2.5" fill="none">
+      <path d="M78 374v9h142v-9 M149 383v8 M546 374v9h142v-9 M617 383v8"/>
+    </g>
+    <g fill="#006057" text-anchor="middle" font-size="23" font-weight="700">
+      <text x="149" y="449" font-size="26">1,043 ha</text>
+      <text x="617" y="449" font-size="26">670 ha</text>
+      <text x="383" y="437" font-size="30">36% less</text>
+    </g>
+    <g text-anchor="middle" font-size="20">
+      <text x="149" y="416">2015–17 average</text>
+      <text x="617" y="416">2024–26 average</text>
+      <path d="M252 427H307 M459 427H514L505 419 M514 427L505 435" fill="none" stroke="#006C5D" stroke-width="2.5"/>
+    </g>
+  </g>
+</svg>

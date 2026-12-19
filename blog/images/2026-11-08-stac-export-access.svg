@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="398" viewBox="0 0 480 398" role="img" aria-labelledby="title description">
+  <title id="title">Two permission checks in Alice’s November export</title>
+  <desc id="description">Kubernetes checks the notebook’s five-minute token when it submits the Job. The Job reads three STAC records. S3 checks the workspace credentials when the Job saves the file.</desc>
+  <rect width="480" height="398" fill="#F7F3E8"/>
+  <g fill="#183537">
+    <rect x="18" y="16" width="444" height="74" rx="12"/>
+    <rect x="18" y="162" width="444" height="74" rx="12"/>
+    <rect x="18" y="308" width="444" height="74" rx="12"/>
+  </g>
+  <g fill="none" stroke="#F1B655" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="42" y="38" width="36" height="25" rx="3"/>
+    <path d="M37 69h46M50 46l5 5-5 5m10 0h8"/>
+    <rect x="42" y="181" width="36" height="36" rx="5"/>
+    <path d="M55 191l13 8-13 8z" fill="#F1B655"/>
+    <path d="M45 326h19l11 11v27H45zM64 326v11h11M53 345h14m-14 8h10"/>
+  </g>
+  <g fill="none" stroke="#183537" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M60 90v61m-8-8 8 8 8-8M60 236v61m-8-8 8 8 8-8"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="21">
+    <g fill="#FFFFFF">
+      <text x="100" y="48" font-size="24" font-weight="700">Alice’s notebook</text>
+      <text x="100" y="74">Submits the export</text>
+      <text x="100" y="194" font-size="24" font-weight="700">Export Job</text>
+      <text x="100" y="220">Reads three STAC records</text>
+      <text x="100" y="340" font-size="24" font-weight="700">Saved file</text>
+      <text x="100" y="366" font-family="monospace" font-size="20">exports/naip.parquet</text>
+    </g>
+    <g fill="#183537">
+      <text x="100" y="121">Kubernetes checks the</text>
+      <text x="100" y="146" font-weight="700">five-minute token.</text>
+      <text x="100" y="267">S3 checks the workspace’s</text>
+      <text x="100" y="292" font-weight="700">storage credentials.</text>
+    </g>
+  </g>
+</svg>

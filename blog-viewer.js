@@ -1,5 +1,11 @@
 const POSTS = [
   {
+    key: "2026-12-19-vienna-parcels",
+    date: "2026-12-19",
+    file: "blog/2026-12-19-vienna-parcels.md",
+    fallbackTitle: "Are Vienna’s fields getting smaller?",
+  },
+  {
     key: "2026-11-08-on-your-behalf",
     date: "2026-11-08",
     file: "blog/2026-11-08-on-your-behalf.md",
@@ -234,7 +240,11 @@ function renderInline(text) {
   value = escapeHtml(value);
   value = value
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
-    .replace(/\*([^*]+)\*/g, "<em>$1</em>");
+    .replace(/\*([^*]+)\*/g, "<em>$1</em>")
+    .replace(
+      /(^|[^\p{L}\p{N}_\\])_(?!\s)([^_]*[^\s_])_(?![\p{L}\p{N}_])/gu,
+      "$1<em>$2</em>",
+    );
 
   tokens.forEach((html, index) => {
     value = value.replaceAll(`\u0000${index}\u0000`, html);

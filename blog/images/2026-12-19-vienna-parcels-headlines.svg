@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="428" viewBox="0 0 720 428" role="img" aria-labelledby="title description">
+  <title id="title">Vienna’s parcel maps, 2015–2026. Which headline would you run?</title>
+  <desc id="description">Both drafts compare the farm survey years 2016 and 2023. An editor circles the words fields and farms. Mapped area per declaration record fell 37%. The 48% rise in average area refers to farms specialising in field crops. Neither figure tells us how the physical fields changed.</desc>
+  <rect width="720" height="428" fill="#FAF9F4"/>
+  <g fill="#172F3A" font-family="Arial, Helvetica, sans-serif">
+    <path d="M25 25H695 M25 85H695" stroke="#172F3A" stroke-width="2.5"/>
+    <path d="M25 90H695 M25 367H695 M25 226H695" stroke="#ABB7AF" stroke-width="1.5"/>
+    <text x="26" y="64" font-size="25" font-weight="700">Which headline would you run?</text>
+    <text x="694" y="64" font-size="22" text-anchor="end" font-weight="700">Drafts · 2016 vs 2023</text>
+    <g font-family="'Times New Roman', 'Liberation Serif', Times, serif" font-weight="700" font-size="46" text-anchor="middle">
+      <text x="360" y="155" textLength="605" lengthAdjust="spacingAndGlyphs">Vienna’s fields shrink by 37%.</text>
+      <text x="360" y="293" textLength="605" lengthAdjust="spacingAndGlyphs">Vienna’s farms grow by 48%.</text>
+    </g>
+    <g fill="none" stroke="#B73A2C" stroke-width="3.6" stroke-linecap="round">
+      <path d="M343 119C307 99 225 112 234 144C243 178 341 171 350 144C356 124 329 111 301 111"/>
+      <path d="M365 256C334 239 238 245 240 280C242 317 362 309 371 282C378 263 351 249 322 249"/>
+    </g>
+    <g font-size="23" text-anchor="middle" fill="#006057">
+      <text x="360" y="201"><tspan font-weight="700">1.31 to 0.82 ha</tspan> per parcel on the map</text>
+      <text x="360" y="339"><tspan font-weight="700">47.90 to 71 ha</tspan> per farm specialising in field crops</text>
+    </g>
+    <g font-size="20" fill="#475F67">
+      <text x="26" y="404">Parcel maps <tspan font-weight="700">2015–2026</tspan></text>
+      <text x="694" y="404" text-anchor="end">Farm surveys <tspan font-weight="700">2016, 2020, 2023</tspan></text>
+    </g>
+  </g>
+</svg>

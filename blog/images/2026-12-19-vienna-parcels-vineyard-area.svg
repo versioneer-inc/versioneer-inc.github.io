@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="335" viewBox="0 0 720 335" role="img" aria-labelledby="title description">
+<title id="title">The blue box extends beyond this parcel</title>
+<desc id="description">The blue box around the 2019 vineyard takes in 13.87 hectares. The actual outline, in purple, covers 6.54 hectares. The white spaces inside the blue box lie outside this parcel.</desc>
+<rect width="720" height="335" fill="#FAF9F4"/>
+<g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="22" y="37" font-size="25" font-weight="700" fill="#172F3A" text-anchor="start">The blue box extends beyond this parcel</text>
+<path d="M314.00 304.00 314.00 55.00 32.00 55.00 32.00 304.00Z" fill-rule="evenodd" fill="#FFFFFF" stroke="#236194" stroke-width="3"/>
+<path d="M68.39 106.76 64.24 105.59 60.38 106.58 57.10 109.25 54.20 112.06 39.98 134.37 32.36 147.41 32.00 150.19 32.14 153.11 34.62 158.03 43.00 168.26 69.22 204.05 77.78 213.02 79.36 228.33 95.26 242.55 110.94 257.59 176.28 282.18 195.00 289.59 221.31 296.74 236.08 299.59 249.90 304.00 287.74 228.45 314.00 175.21 291.32 160.25 289.64 160.56 277.81 183.87 260.35 222.90 235.84 202.32 229.68 196.58 213.90 182.58 191.32 161.61 203.10 136.81 215.79 109.22 210.23 103.08 179.35 75.20 155.46 55.00 131.97 93.59 115.32 123.04 112.47 124.58 108.44 123.54 101.32 120.22Z" fill-rule="evenodd" fill="#842D62" stroke="#842D62" stroke-width="1.5"/>
+<text x="353" y="96" font-size="21" font-weight="700" fill="#236194" text-anchor="start">The blue rectangle</text>
+<text x="353" y="135" font-size="32" font-weight="700" fill="#172F3A" text-anchor="start">13.87 hectares</text>
+<text x="353" y="163" font-size="20" font-weight="400" fill="#475F67" text-anchor="start">Everything inside the box</text>
+<text x="353" y="227" font-size="21" font-weight="700" fill="#842D62" text-anchor="start">The purple parcel</text>
+<text x="353" y="266" font-size="32" font-weight="700" fill="#172F3A" text-anchor="start">6.54 hectares</text>
+<text x="353" y="294" font-size="20" font-weight="400" fill="#475F67" text-anchor="start">The land in this record</text>
+</g>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="358" viewBox="0 0 720 358" role="img" aria-labelledby="title description">
+<title id="title">Change in parcel count and mapped area since 2015</title>
+<desc id="description">Parcel count rose sharply in 2020 and 2023. By 2026 it was up 53.2%, while the mapped area was down 3.7%.</desc>
+<rect width="720" height="358" fill="#FAF9F4"/>
+<g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="23" y="36" font-size="23" fill="#172F3A" font-weight="700" text-anchor="start">Change since 2015</text>
+<path d="M80 264L564 264" fill="none" stroke="#475F67" stroke-width="1.4"/>
+<text x="65" y="270" font-size="18" fill="#475F67" font-weight="400" text-anchor="end">0%</text>
+<path d="M80 197L564 197" fill="none" stroke="#D2DCD9" stroke-width="1"/>
+<text x="65" y="203" font-size="18" fill="#475F67" font-weight="400" text-anchor="end">+20%</text>
+<path d="M80 130L564 130" fill="none" stroke="#D2DCD9" stroke-width="1"/>
+<text x="65" y="136" font-size="18" fill="#475F67" font-weight="400" text-anchor="end">+40%</text>
+<path d="M80 63L564 63" fill="none" stroke="#D2DCD9" stroke-width="1"/>
+<text x="65" y="69" font-size="18" fill="#475F67" font-weight="400" text-anchor="end">+60%</text>
+<text x="80" y="333" font-size="19" fill="#172F3A" font-weight="400" text-anchor="middle">2015</text>
+<path d="M80 300L80 305" fill="none" stroke="#475F67" stroke-width="1"/>
+<path d="M124 300L124 305" fill="none" stroke="#475F67" stroke-width="1"/>
+<text x="168" y="333" font-size="19" fill="#172F3A" font-weight="400" text-anchor="middle">2017</text>
+<path d="M168 300L168 305" fill="none" stroke="#475F67" stroke-width="1"/>
+<path d="M212 300L212 305" fill="none" stroke="#475F67" stroke-width="1"/>
+<path d="M256 300L256 305" fill="none" stroke="#475F67" stroke-width="1"/>
+<text x="300" y="333" font-size="19" fill="#172F3A" font-weight="400" text-anchor="middle">2020</text>
+<path d="M300 300L300 305" fill="none" stroke="#475F67" stroke-width="1"/>
+<path d="M344 300L344 305" fill="none" stroke="#475F67" stroke-width="1"/>
+<path d="M388 300L388 305" fill="none" stroke="#475F67" stroke-width="1"/>
+<text x="432" y="333" font-size="19" fill="#172F3A" font-weight="400" text-anchor="middle">2023</text>
+<path d="M432 300L432 305" fill="none" stroke="#475F67" stroke-width="1"/>
+<path d="M476 300L476 305" fill="none" stroke="#475F67" stroke-width="1"/>
+<path d="M520 300L520 305" fill="none" stroke="#475F67" stroke-width="1"/>
+<text x="564" y="333" font-size="19" fill="#172F3A" font-weight="400" text-anchor="middle">2026</text>
+<path d="M564 300L564 305" fill="none" stroke="#475F67" stroke-width="1"/>
+<path d="M80.00 264.00 124.00 262.59 168.00 266.65 212.00 267.35 256.00 270.53 300.00 145.25 344.00 160.33 388.00 147.80 432.00 75.37 476.00 80.57 520.00 82.52 564.00 85.78" fill="none" stroke="#236194" stroke-width="4"/>
+<circle cx="80" cy="264" r="5.3" fill="#236194" stroke="#FAF9F4" stroke-width="1.6"/>
+<circle cx="124" cy="262.588" r="5.3" fill="#236194" stroke="#FAF9F4" stroke-width="1.6"/>
+<circle cx="168" cy="266.647" r="5.3" fill="#236194" stroke="#FAF9F4" stroke-width="1.6"/>
+<circle cx="212" cy="267.353" r="5.3" fill="#236194" stroke="#FAF9F4" stroke-width="1.6"/>
+<circle cx="256" cy="270.529" r="5.3" fill="#236194" stroke="#FAF9F4" stroke-width="1.6"/>
+<circle cx="300" cy="145.246" r="5.3" fill="#236194" stroke="#FAF9F4" stroke-width="1.6"/>
+<circle cx="344" cy="160.333" r="5.3" fill="#236194" stroke="#FAF9F4" stroke-width="1.6"/>
+<circle cx="388" cy="147.804" r="5.3" fill="#236194" stroke="#FAF9F4" stroke-width="1.6"/>
+<circle cx="432" cy="75.3695" r="5.3" fill="#236194" stroke="#FAF9F4" stroke-width="1.6"/>
+<circle cx="476" cy="80.5749" r="5.3" fill="#236194" stroke="#FAF9F4" stroke-width="1.6"/>
+<circle cx="520" cy="82.5159" r="5.3" fill="#236194" stroke="#FAF9F4" stroke-width="1.6"/>
+<circle cx="564" cy="85.7804" r="5.3" fill="#236194" stroke="#FAF9F4" stroke-width="1.6"/>
+<text x="582" y="81.7804" font-size="21" fill="#236194" font-weight="700" text-anchor="start">Parcels</text>
+<text x="582" y="108.78" font-size="24" fill="#236194" font-weight="700" text-anchor="start">+53.2%</text>
+<path d="M80.00 264.00 124.00 265.03 168.00 266.85 212.00 269.92 256.00 272.29 300.00 268.29 344.00 273.14 388.00 273.71 432.00 272.40 476.00 275.27 520.00 276.29 564.00 276.31" fill="none" stroke="#006C5D" stroke-width="4"/>
+<circle cx="80" cy="264" r="5.3" fill="#006C5D" stroke="#FAF9F4" stroke-width="1.6"/>
+<circle cx="124" cy="265.025" r="5.3" fill="#006C5D" stroke="#FAF9F4" stroke-width="1.6"/>
+<circle cx="168" cy="266.848" r="5.3" fill="#006C5D" stroke="#FAF9F4" stroke-width="1.6"/>
+<circle cx="212" cy="269.922" r="5.3" fill="#006C5D" stroke="#FAF9F4" stroke-width="1.6"/>
+<circle cx="256" cy="272.287" r="5.3" fill="#006C5D" stroke="#FAF9F4" stroke-width="1.6"/>
+<circle cx="300" cy="268.285" r="5.3" fill="#006C5D" stroke="#FAF9F4" stroke-width="1.6"/>
+<circle cx="344" cy="273.136" r="5.3" fill="#006C5D" stroke="#FAF9F4" stroke-width="1.6"/>
+<circle cx="388" cy="273.71" r="5.3" fill="#006C5D" stroke="#FAF9F4" stroke-width="1.6"/>
+<circle cx="432" cy="272.398" r="5.3" fill="#006C5D" stroke="#FAF9F4" stroke-width="1.6"/>
+<circle cx="476" cy="275.273" r="5.3" fill="#006C5D" stroke="#FAF9F4" stroke-width="1.6"/>
+<circle cx="520" cy="276.285" r="5.3" fill="#006C5D" stroke="#FAF9F4" stroke-width="1.6"/>
+<circle cx="564" cy="276.306" r="5.3" fill="#006C5D" stroke="#FAF9F4" stroke-width="1.6"/>
+<text x="582" y="272.306" font-size="21" fill="#006C5D" font-weight="700" text-anchor="start">Land area</text>
+<text x="582" y="299.306" font-size="24" fill="#006C5D" font-weight="700" text-anchor="start">−3.7%</text>
+<text x="300" y="128.246" font-size="19" fill="#236194" font-weight="700" text-anchor="middle">Vineyards</text>
+<text x="432" y="58.3695" font-size="19" fill="#236194" font-weight="700" text-anchor="middle">Greenhouses and tunnels</text>
+</g>
+</svg>

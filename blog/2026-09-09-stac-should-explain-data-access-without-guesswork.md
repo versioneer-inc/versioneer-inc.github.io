@@ -73,6 +73,12 @@ notebook does not necessarily update a running worker's storage client.
 We want shared tooling to handle that handoff from `href` to read, using
 access instructions published with the metadata.
 
+For protected S3 data, we'll look at two ways to do this. A service can
+exchange a login token for temporary S3 credentials. Or a storage gateway
+can check the token itself each time the reader asks for data.
+
+But why ask anyone to sign in to read open data in the first place?
+
 ## Public reads, shared capacity, real bills
 
 Anonymous public access avoids much of this setup. The
@@ -87,16 +93,9 @@ egress charges. [S3 pricing](https://aws.amazon.com/s3/pricing/) separates
 these charges, and the hosting or sponsorship arrangement determines who
 pays them.
 
-Reading a small part of a COG saves bytes compared with downloading the whole
-image. A large Dask job can still send millions of range requests across
-cloud boundaries. Retries and repeated reads increase both the request count
-and the traffic. The provider still has to budget for all of those reads,
-even when each worker requests only the pixels it needs.
-
-A researcher inspecting two scenes can share a service with a production
-pipeline running hundreds of workers. Both workloads may be legitimate, but
-where bandwidth, request capacity, or gateway resources are shared, the larger
-job can leave less room for everyone else. This is the noisy-neighbor problem.
+Reading part of a COG saves bytes. A production pipeline with hundreds of
+workers can still send millions of range requests. If a researcher trying
+to open two scenes shares the same bandwidth, they may have to wait.
 
 A provider can apply IP-based rate limits to anonymous traffic. But a
 university or cloud platform may put many unrelated users behind one address.
@@ -120,19 +119,9 @@ the requester pays for requests and downloads. S3 authenticates the request
 to identify the account to charge, and the client must explicitly accept the
 charges.
 
-For a provider hosting a large archive, this can make a substantial
-difference. A heavy user takes on its delivery costs instead of passing them
-to the host.
-
-For that workshop or small research group, the extra step may be harder to
-justify. Someone must arrange a billing account, configure the tools, and
-accept the financial responsibility. A collection can be openly licensed
-and still be difficult to use within a particular institution's account and
-budget rules.
-
-Requester Pays changes who funds requests and downloads. Sharing capacity
-fairly still requires separate controls, and users still need a billing
-account and configured tools.
+For a workshop or small research group, arranging a billing account can
+be enough to put an openly licensed collection out of reach. The provider
+still needs a way to share capacity fairly.
 
 Sometimes the provider is willing to fund public reads and simply wants to
 know which project is making them. Authentication can support that. A
@@ -214,11 +203,9 @@ so we need a way to connect the two.
 We have identified two flows. Both preserve the S3 request format, but they
 put the conversion from identity to storage access in different places.
 
-> **Update, 18 October 2026:** We have now submitted a pull request following
-> the discussion in [STAC Authentication issue #47](https://github.com/stac-extensions/authentication/issues/47).
-> The aim is to standardize how STAC describes the credential flows needed for
-> SigV4 requests. That would let credential helpers configure standard S3 tools
-> such as AWS CLI, Boto3, rclone, and GDAL from the catalog's access metadata.
+> **18 October 2026** — Following [STAC Authentication issue #47](https://github.com/stac-extensions/authentication/issues/47),
+> we submitted [a proposal for describing different S3 credential flows](https://github.com/stac-extensions/authentication/pull/48)
+> in STAC metadata.
 
 ### Exchange the token at STS
 
@@ -289,6 +276,15 @@ In this profile, the fixed signing value is not secret, so SigV4 adds no
 independent proof of identity or protection against request forgery. HTTPS
 protects requests in transit; access depends on the validated JWT and the
 gateway's authorization checks.
+
+> **19 December 2026** — We now use this direct JWT flow for
+> [private S3 exports in Provider Datalab](https://provider-datalab.versioneer.at/latest/how-to-guides/s3-exports/#use-stac-access-metadata).
+> When S3 access is enabled, the catalog describes where to get a token
+> and how to use it with the export's S3 endpoint. The public signing
+> value identifies the export. The reader's token grants read-only access.
+> The [AWS CLI example](https://workspace-r.versioneer.at/latest/workspace-management/#private-export-login)
+> shows how to open the share without receiving the bucket keys.
+> The S3 metadata proposal is still under review.
 
 With either flow, we can keep using AWS CLI, Boto3, rclone, and GDAL against
 the configured S3 endpoint. A credential helper can obtain a token, exchange it at STS or
