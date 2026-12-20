@@ -155,8 +155,7 @@ gave us a separate five-minute token the agent couldn’t renew on its own.
 
 With that token we could download the profile from the workspace
 API. To get a database password from the same API we’d need
-[an additional permission](https://workspace-r.versioneer.at/latest/permissions/#credentials),
-for the `Private S3 export`.
+[permission to read PostgreSQL credentials](https://workspace-r.versioneer.at/latest/permissions/#credentials).
 
 What we couldn’t tell from the token was **what else was already
 in that namespace**. Its name appears twice in Alice’s configuration.

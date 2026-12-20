@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="704" height="544" viewBox="0 0 704 544">
+  <title>Simmering agricultural declarations, 2022</title>
+  <desc>Gold outlines show greenhouse vegetables. White outlines show other declarations. Agrarmarkt Austria via Fields of the World, CC BY 4.0.</desc>
+  <!-- From Vienna catalog.parquet, packageR eeeff27ac26151082054bb3bd04a2f6d3d2eab1a.
+       EPSG:3857 bounds 1830399.29783, 6134889.63495, 1830819.70149, 6135214.49232.
+       The map window clips paths at display time to avoid adding false boundaries. -->
+  <defs>
+    <g id="other">
+      <path id="parcel-103116929.0" d="M626.3,-47.9 578.0,-26.9 584.7,-13.5 650.1,121.7 715.0,91.8 646.5,-42.5 632.5,-37.2Z"/>
+      <path id="parcel-103119900.0" d="M584.1,528.1 544.6,542.0 546.1,562.9 572.5,902.9 559.4,1091.4 547.5,1272.8 547.4,1275.7 575.4,1275.4 585.0,1274.9 632.5,752.5 629.4,708.7 621.4,676.7Z"/>
+      <path id="parcel-4351688.0" d="M336.0,-41.5 205.3,-14.9 208.8,4.6 339.9,-22.2Z"/>
+      <path id="parcel-4351690.0" d="M307.6,-14.3 207.9,5.9 224.1,97.2 319.6,57.4 314.7,23.1Z"/>
+      <path id="parcel-4465534.0" d="M649.3,133.6 682.4,209.1 751.7,178.4 713.1,104.9Z"/>
+      <path id="parcel-4465536.0" d="M751.7,178.4 682.4,209.1 730.8,319.7 807.3,284.3Z"/>
+      <path id="parcel-4465538.0" d="M431.1,120.1 451.3,111.5 421.3,42.6 401.4,50.8Z"/>
+      <path id="parcel-4465540.0" d="M471.5,103.0 441.8,34.2 423.0,41.9 453.1,110.8Z"/>
+      <path id="parcel-4465543.0" d="M464.0,25.1 444.0,33.3 473.7,102.0 493.1,93.8Z"/>
+      <path id="parcel-4465545.0" d="M498.0,95.0 431.2,123.4 430.5,123.8 441.5,147.6 529.9,108.0 519.4,85.4Z"/>
+      <path id="parcel-4465548.0" d="M539.2,127.9 530.9,110.2 442.2,149.1 450.6,167.3Z"/>
+      <path id="parcel-4465550.0" d="M540.8,130.2 451.6,169.8 459.2,188.8 548.6,148.9Z"/>
+      <path id="parcel-4465551.0" d="M557.4,169.7 549.5,150.9 460.4,190.6 468.3,209.3Z"/>
+      <path id="parcel-4465554.0" d="M558.2,171.7 469.5,211.5 477.4,229.9 566.0,190.3Z"/>
+      <path id="parcel-4465555.0" d="M567.0,192.6 478.4,231.8 486.7,250.9 575.0,211.8Z"/>
+      <path id="parcel-4465562.0" d="M623.3,68.2 538.7,106.4 564.7,163.9 651.1,123.6Z"/>
+      <path id="parcel-4465564.0" d="M567.7,169.7 601.1,246.0 674.8,212.3 640.7,137.3Z"/>
+      <path id="parcel-4465566.0" d="M674.8,212.3 601.1,246.0 649.2,356.0 724.5,321.8Z"/>
+      <path id="parcel-4465567.0" d="M575.8,213.5 488.4,252.9 496.7,271.6 583.7,232.4Z"/>
+      <path id="parcel-4465571.0" d="M518.2,61.2 537.6,104.0 622.1,65.9 607.6,37.0 575.0,52.7 568.5,38.0Z"/>
+      <path id="parcel-4465573.0" d="M590.2,242.1 500.8,282.7 547.9,389.2 637.0,349.6Z"/>
+    </g>
+  </defs>
+  <g stroke-linejoin="round" fill="none" fill-rule="evenodd">
+    <use href="#other" stroke="#0a2221" stroke-width="4.8" stroke-opacity="0.86"/>
+    <use href="#other" stroke="#fffdf4" stroke-width="2.1"/>
+  </g>
+</svg>

@@ -3,20 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Platform engineering in your cloud | Versioneer</title>
+    <title>Earth observation platforms and benchmarks | Versioneer</title>
     <meta
       name="description"
-      content="We build and operate data platforms in your cloud, with remote code execution, versioned code and data, and repeatable workflows for people and AI agents."
+      content="We build geospatial data platforms in your cloud and design benchmarks for AI experiments. We use independent data to test assumptions people and agents make."
     />
     <link rel="canonical" href="https://versioneer.at/" />
     <meta property="og:type" content="website" />
     <meta
       property="og:title"
-      content="Platform engineering in your cloud | Versioneer"
+      content="Earth observation platforms and benchmarks | Versioneer"
     />
     <meta
       property="og:description"
-      content="We build and operate data platforms in your cloud, with remote code execution, versioned code and data, and repeatable workflows for people and AI agents."
+      content="We build geospatial data platforms in your cloud and design benchmarks for AI experiments. We use independent data to test assumptions people and agents make."
     />
     <meta property="og:url" content="https://versioneer.at/" />
     <meta
@@ -41,26 +41,26 @@
         <section class="explore-hero">
           <div class="l-container hero-content">
             <div>
-              <p class="t-overline">Platform engineering</p>
+              <p class="t-overline">Earth observation and geospatial data</p>
               <h1>
-                Build and operate<br />data platforms<br /><span
+                We build and run<br />data platforms<br /><span
                   >in your cloud</span
                 >
               </h1>
               <p class="page-intro__lead">
-                We work with your platform team to connect storage, identity,
-                and compute. People and AI agents can run code near the data,
-                compare methods, and repeat a result.
+                When you and an AI agent agree, how do you know you’re right? We
+                design benchmarks and bring in independent data to test the
+                assumptions behind your answers.
               </p>
               <div class="homepage-actions">
                 <a
                   class="c-button c-button--primary"
                   href="mailto:info@versioneer.at?subject=Platform%20engineering"
-                  >Discuss your platform</a
+                  >Discuss your project</a
                 ><a
                   class="c-button c-button--secondary c-button--negative"
-                  href="#workflow"
-                  >See the workflow</a
+                  href="#benchmarks"
+                  >How we test results</a
                 >
               </div>
               <div class="hero-services" aria-label="Services">
@@ -73,23 +73,203 @@
             <img src="./connected-earth.png" alt="" />
           </figure>
         </section>
-        <section class="home-section" id="workflow">
+        <section class="home-section" id="benchmarks">
+          <div class="l-container">
+            <div class="home-section__header">
+              <p class="t-overline">Benchmark studies</p>
+              <h2>Start with one report and two editions of the data</h2>
+            </div>
+            <div class="split-copy">
+              <p class="section-lead">
+                Pick a figure your team publishes every year. We’ll trace it
+                back to its source and check what it measures. We can supply
+                independent data layers, such as aerial photos matched to the
+                places and dates in your report.
+              </p>
+              <div>
+                <p>
+                  Together we decide what counts as a correct answer and which
+                  evidence to set aside for the final check. We run your method
+                  and the agent’s alternative on the same inputs. You get the
+                  test cases and a comparison you can repeat, including
+                  failures, runtime and cost.
+                </p>
+                <a class="home-text-link" href="benchmarks.html"
+                  >See what a benchmark study includes</a
+                >
+              </div>
+            </div>
+            <details class="study-example">
+              <summary>See how we checked one field in Vienna</summary>
+              <div class="split-copy vienna-example" id="vienna">
+                <div>
+                  <h3>Was this greenhouse new in 2023?</h3>
+                  <p class="section-lead">
+                    In 2023, Vienna’s growers reported greenhouse vegetables on
+                    72 hectares that were blank on the previous year’s parcel
+                    map. Earlier maps accounted for 11.3 of those hectares. We
+                    checked one plot in Simmering that was missing from all
+                    eight maps from 2015 to 2022.
+                  </p>
+                </div>
+                <figure class="field-map">
+                  <fieldset>
+                    <legend>Field declarations</legend>
+                    <input type="radio" name="map-year" id="year-2015" />
+                    <label for="year-2015">2015</label>
+                    <input type="radio" name="map-year" id="year-2022" />
+                    <label for="year-2022">2022</label>
+                    <input
+                      type="radio"
+                      name="map-year"
+                      id="year-2023"
+                      checked
+                    />
+                    <label for="year-2023">2023</label>
+                    <input type="checkbox" id="outlines" checked />
+                    <label for="outlines">Outlines</label>
+                    <div class="field-map__view">
+                      <img
+                        class="in-2015"
+                        src="images/simmering/simmering-2015.webp"
+                        loading="lazy"
+                        width="704"
+                        height="544"
+                        alt="A roof covers the marked spot in the 2015 aerial photograph."
+                      />
+                      <img
+                        class="in-2022-photo"
+                        src="images/simmering/simmering-2022.webp"
+                        loading="lazy"
+                        width="704"
+                        height="544"
+                        alt="A roof covers the same spot in the 2022 aerial photograph."
+                      />
+                      <img
+                        class="outlines in-2015"
+                        src="images/simmering/declarations-2015.svg"
+                        loading="lazy"
+                        width="704"
+                        height="544"
+                        alt=""
+                      />
+                      <img
+                        class="outlines in-2022"
+                        src="images/simmering/declarations-2022.svg"
+                        loading="lazy"
+                        width="704"
+                        height="544"
+                        alt=""
+                      />
+                      <img
+                        class="outlines in-2023"
+                        src="images/simmering/declarations-2023.svg"
+                        loading="lazy"
+                        width="704"
+                        height="544"
+                        alt=""
+                      />
+                      <svg viewBox="0 0 704 544" aria-hidden="true">
+                        <circle
+                          cx="433"
+                          cy="270.9"
+                          r="10"
+                          fill="white"
+                          stroke="#10201f"
+                          stroke-width="4"
+                        />
+                      </svg>
+                      <span class="field-map__date"
+                        >Aerial photo
+                        <span class="in-2015">2015</span>
+                        <span class="in-2022-photo">2022</span>
+                      </span>
+                    </div>
+                    <output for="year-2015 year-2022 year-2023">
+                      <span class="in-2015"
+                        >2015 · No declaration at the dot</span
+                      >
+                      <span class="in-2022"
+                        >2022 · No declaration at the dot</span
+                      >
+                      <span class="in-2023"
+                        >2023 · Greenhouse vegetables at the dot · 1.26 ha</span
+                      >
+                    </output>
+                    <div class="field-map__key">
+                      <span>Greenhouse vegetables</span>
+                      <span>Other declarations</span>
+                    </div>
+                  </fieldset>
+                  <figcaption>
+                    Aerial photos from the
+                    <a
+                      href="https://www.wien.gv.at/stadtplanung/orthofoto-daten-beziehen"
+                      >City of Vienna</a
+                    >
+                    (Stadt Wien – data.wien.gv.at). Outlines adapted from
+                    Agrarmarkt Austria and, for 2015, the European Commission
+                    Joint Research Centre’s EuroCropsV2 via
+                    <a href="https://source.coop/ftw/harmonized-field-data/at"
+                      >Fields of the World</a
+                    >,
+                    <a href="https://creativecommons.org/licenses/by/4.0/"
+                      >CC BY 4.0</a
+                    >.
+                  </figcaption>
+                </figure>
+                <div>
+                  <p>
+                    Switch between 2022 and 2023. The yellow outline at the
+                    white dot comes and goes. We’ve kept the aerial photo the
+                    same so you can see what changed in the records.
+                  </p>
+                  <p>
+                    Now try 2015. There’s already a roof. The first declaration
+                    we found here came eight years later. We can’t tell whether
+                    anyone replaced the roof in between.
+                  </p>
+                  <p>
+                    To pass our test, a person or an agent would have to show
+                    how they calculated the 72 hectares and explain why the maps
+                    can’t tell us how much was built.
+                  </p>
+                  <div class="inline-links">
+                    <a href="blog.html?post=2026-12-19-vienna-parcels"
+                      >Read the investigation</a
+                    >
+                    <a
+                      href="https://package-r.versioneer.at/latest/usecases/vienna-parcels/#check-the-greenhouse-against-an-earlier-photo"
+                      >Check the parcel yourself</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </details>
+          </div>
+        </section>
+        <section class="home-section home-section--muted" id="workflow">
           <div class="l-container">
             <div class="home-section__header">
               <p class="t-overline">Remote execution</p>
-              <h2>Run code near your data</h2>
+              <h2>Run the code where the data lives</h2>
             </div>
             <div class="execution-grid">
               <div>
                 <p class="section-lead">
-                  Your agent or application sends code and commands to a sandbox
-                  in your cloud. The sandbox supplies the tools, compute, and
-                  data access the task needs, then returns its output.
+                  We set up and operate sandboxes in your cloud so your team can
+                  test code against a satellite archive without copying the data
+                  to a laptop.
                 </p>
                 <p>
-                  We help your team set up and operate these environments. Save
-                  useful source changes and results before releasing temporary
-                  compute.
+                  Your agent sends code to a sandbox and gets the results back.
+                  Before the first run, we check which files and services the
+                  code could reach. In our
+                  <a href="blog.html?post=2026-12-20-on-your-behalf"
+                    >five-minute access test</a
+                  >, a token for setting up a notebook would have let an agent
+                  read an unrelated database password. We kept the token to
+                  ourselves.
                 </p>
                 <a class="home-text-link" href="sandboxes.html"
                   >Sandbox setup and operation</a
@@ -134,20 +314,27 @@
             </div>
           </div>
         </section>
-        <section class="home-section home-section--muted" id="reproducibility">
+        <section class="home-section" id="reproducibility">
           <div class="l-container">
             <div class="home-section__header">
-              <p class="t-overline">What reproducible means</p>
-              <h2>Record the code and the input data</h2>
+              <p class="t-overline">What we’re building</p>
+              <h2>A benchmark your team can share</h2>
+              <p>
+                We’re building a Model Context Protocol (MCP) server to connect
+                your own AI agent to a Datalab, a workspace in your cloud. The
+                goal is for colleagues to share the same test, run their
+                experiments separately and repeat the comparison when next
+                year’s data arrives.
+              </p>
             </div>
             <div class="repro-grid">
               <article>
                 <span class="step-number">01 / Source</span>
-                <h3>Version the code and configuration</h3>
+                <h3>Keep the code behind each result</h3>
                 <p>
-                  Save the code, configuration, and dependency files used in
-                  each run. Use separate Git worktrees when trying approaches in
-                  parallel.
+                  Save the code, configuration and dependency files for each run
+                  in Git. Separate worktrees let you try one change while a
+                  colleague works on another.
                 </p>
                 <a class="home-text-link" href="guide-worktrees.html"
                   >Track separate approaches</a
@@ -155,10 +342,11 @@
               </article>
               <article>
                 <span class="step-number">02 / Data</span>
-                <h3>Version or snapshot the inputs</h3>
+                <h3>Keep the maps that went into it</h3>
                 <p>
-                  Record the input dataset version or snapshot and selected
-                  files. Keep their metadata and checksums with the run record.
+                  Record the dataset version or take a snapshot. When a
+                  publisher corrects a map, you can rerun the same code on both
+                  editions and see what changed.
                 </p>
                 <a
                   class="home-text-link"
@@ -173,40 +361,41 @@
             </p>
           </div>
         </section>
-        <section class="home-section" id="benchmarks">
-          <div class="l-container">
-            <div class="home-section__header">
-              <p class="t-overline">Benchmark studies</p>
-              <h2>Compare a proposed method with your current one</h2>
-            </div>
-            <div class="split-copy">
-              <p class="section-lead">
-                Agree on the inputs, output checks, and resource budget. We run
-                the comparison and report quality, time, resource use, and
-                failures.
-              </p>
-              <div>
-                <p>
-                  Compare processing methods, agent development workflows, or
-                  execution services. The report shows where an approach meets
-                  your requirements and where the evidence is inconclusive.
-                </p>
-                <a class="home-text-link" href="benchmarks.html"
-                  >What a benchmark includes</a
-                >
-              </div>
-            </div>
-          </div>
-        </section>
         <section class="home-section home-section--muted" id="datalab">
           <div class="l-container">
             <div class="split-copy">
               <div>
-                <h2>Datalab provides the team environment</h2>
+                <h2>Our open source software</h2>
                 <p>
-                  This Kubernetes resource declares virtual clusters, shared
-                  services, access settings, and session storage. A client
-                  starts execution sandboxes separately.
+                  A partner who needs three satellite images can have read
+                  access to one folder. You keep your storage keys. You can set
+                  this up yourself with the tools we maintain.
+                </p>
+                <p>
+                  <a
+                    href="https://provider-datalab.versioneer.at/latest/overview/"
+                    >Provider Datalab</a
+                  >
+                  sets up team workspaces with storage, databases and virtual
+                  Kubernetes clusters.
+                  <a
+                    href="https://workspace-r.versioneer.at/latest/workspace-management/"
+                    >workspaceR</a
+                  >
+                  lets teams manage those resources through a dashboard and API.
+                </p>
+                <p>
+                  With
+                  <a
+                    href="https://package-r.versioneer.at/latest/how-to-guides/share-and-preview-data/"
+                    >packageR</a
+                  >
+                  you can inspect the files in object storage and share the
+                  folder. A catalogue should also
+                  <a
+                    href="blog.html?post=2026-09-09-stac-should-explain-data-access-without-guesswork"
+                    >tell readers how to access the images</a
+                  >.
                 </p>
                 <a class="home-text-link" href="sandboxes.html#foundation"
                   >See the Datalab example</a
@@ -266,13 +455,14 @@
             </div>
             <div class="engagement-row">
               <p>
-                <strong>Have a task you want to run or improve?</strong><br />
-                Tell us what your team needs to do and where the data lives.
+                <strong>What would you like to improve?</strong><br />
+                Tell us how you do it today and what a better result would look
+                like.
               </p>
               <a
                 class="c-button c-button--primary"
                 href="mailto:info@versioneer.at?subject=Platform%20engineering"
-                >Discuss your platform</a
+                >Discuss your project</a
               >
             </div>
           </div>

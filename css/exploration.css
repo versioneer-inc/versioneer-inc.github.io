@@ -21,6 +21,7 @@ body {
 }
 
 .explore-page a:focus-visible,
+.study-example summary:focus-visible,
 #site-header a:focus-visible,
 #site-header button:focus-visible,
 .c-menu a:focus-visible,
@@ -103,6 +104,165 @@ body {
   gap: 1.2rem 2.4rem;
   font-size: 1.5rem;
   margin-top: 2.4rem;
+}
+
+.study-example {
+  border-top: 0.1rem solid #354c40;
+  margin-top: 3.2rem;
+  padding-top: 1.6rem;
+}
+
+.study-example summary {
+  color: #e7b75f;
+  cursor: pointer;
+  display: list-item;
+  font-size: 1.6rem;
+  line-height: 1.5;
+  padding-block: 1rem;
+  width: fit-content;
+}
+
+.study-example summary:hover {
+  color: #f5f1e7;
+}
+
+.vienna-example {
+  padding-top: 2rem;
+  scroll-margin-top: 4.4rem;
+}
+
+.vienna-example .section-lead {
+  margin: 1.6rem 0 0;
+}
+
+.field-map,
+.field-map fieldset {
+  border: 0;
+  font-size: 1.6rem;
+  line-height: 1.5;
+  margin: 0;
+  min-width: 0;
+  padding: 0;
+}
+
+.field-map legend,
+.field-map output {
+  font-weight: 700;
+}
+
+.field-map input[type="radio"] {
+  height: 1px;
+  opacity: 0;
+  position: absolute;
+  width: 1px;
+}
+
+.field-map label {
+  cursor: pointer;
+  display: inline-block;
+  padding: 0.9rem 0.3rem;
+}
+
+.field-map input[type="radio"] + label {
+  border: 1px solid #72887b;
+  border-radius: 0.5rem;
+  margin: 0.8rem 0 1.2rem;
+  padding-inline: clamp(0.7rem, 2vw, 1.8rem);
+}
+
+.field-map input[type="radio"]:checked + label {
+  background: #e7b75f;
+  border-color: #e7b75f;
+  color: #10201f;
+  font-weight: 700;
+}
+
+.field-map input:focus-visible + label {
+  outline: 2px solid #f5f1e7;
+  outline-offset: 2px;
+}
+
+.field-map input[type="checkbox"] {
+  accent-color: #e7b75f;
+  margin-left: 0.6rem;
+}
+
+.field-map__view {
+  border-radius: 0.8rem;
+  display: grid;
+  overflow: hidden;
+  position: relative;
+}
+
+.field-map__view img,
+.field-map__view svg {
+  grid-area: 1 / 1;
+  height: auto;
+  width: 100%;
+}
+
+.field-map__date {
+  background: #10201f;
+  border-radius: 0.4rem;
+  font-size: 1.4rem;
+  left: 1rem;
+  padding: 0.4rem 0.8rem;
+  position: absolute;
+  top: 1rem;
+}
+
+.field-map output {
+  display: grid;
+  margin-top: 1.2rem;
+}
+
+/* Reserve space for the longest caption so the photo stays put between years. */
+.field-map output span {
+  grid-area: 1 / 1;
+}
+
+.field-map__key {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 1.4rem;
+  gap: 0.4rem 1.6rem;
+  margin-top: 0.6rem;
+}
+
+.field-map__key span::before {
+  border: 2px solid #fffdf4;
+  content: "";
+  display: inline-block;
+  height: 1.1rem;
+  margin-right: 0.6rem;
+  width: 1.6rem;
+}
+
+.field-map__key span:first-child::before {
+  background: rgb(255 225 124 / 22%);
+  border-color: #ffe17c;
+}
+
+#year-2015:not(:checked) ~ .field-map__view .in-2015,
+#year-2015:checked ~ .field-map__view .in-2022-photo,
+#year-2022:not(:checked) ~ .field-map__view .in-2022,
+#year-2023:not(:checked) ~ .field-map__view .in-2023,
+#outlines:not(:checked) ~ .field-map__view .outlines {
+  display: none;
+}
+
+#year-2015:not(:checked) ~ output .in-2015,
+#year-2022:not(:checked) ~ output .in-2022,
+#year-2023:not(:checked) ~ output .in-2023,
+#outlines:not(:checked) ~ .field-map__key {
+  visibility: hidden;
+}
+
+.field-map figcaption {
+  color: #c8d7c3;
+  font-size: 1.4rem;
+  line-height: 1.5;
+  margin-top: 1.2rem;
 }
 
 .execution-map,
@@ -537,6 +697,19 @@ body {
 }
 
 @media (min-width: 45em) {
+  .vienna-example {
+    row-gap: 2rem;
+  }
+
+  .vienna-example > :first-child {
+    align-self: end;
+  }
+
+  .field-map {
+    align-self: center;
+    grid-area: 1 / 2 / 3;
+  }
+
   .split-copy,
   .repro-grid,
   .topic-grid {
