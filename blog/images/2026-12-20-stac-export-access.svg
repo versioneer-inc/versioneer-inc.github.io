@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="398" viewBox="0 0 480 398" role="img" aria-labelledby="title description">
-  <title id="title">Two permission checks in Alice’s November export</title>
-  <desc id="description">Kubernetes checks the notebook’s five-minute token when it submits the Job. The Job reads three STAC records. S3 checks the workspace credentials when the Job saves the file.</desc>
+  <title id="title">How Alice renders the three Vienna scenes</title>
+  <desc id="description">Alice submits a Job in the vienna-rgb namespace. It reads Bob’s public HTTP export without his keys and uses Alice’s bucket keys to write three enhanced RGB images and a catalogue.</desc>
   <rect width="480" height="398" fill="#F7F3E8"/>
   <g fill="#183537">
     <rect x="18" y="16" width="444" height="74" rx="12"/>
@@ -19,18 +19,18 @@
   </g>
   <g font-family="Arial, sans-serif" font-size="21">
     <g fill="#FFFFFF">
-      <text x="100" y="48" font-size="24" font-weight="700">Alice’s notebook</text>
-      <text x="100" y="74">Submits the export</text>
-      <text x="100" y="194" font-size="24" font-weight="700">Export Job</text>
-      <text x="100" y="220">Reads three STAC records</text>
-      <text x="100" y="340" font-size="24" font-weight="700">Saved file</text>
-      <text x="100" y="366" font-family="monospace" font-size="20">exports/naip.parquet</text>
+      <text x="100" y="48" font-size="24" font-weight="700">Alice submits a Job</text>
+      <text x="100" y="74">Namespace: vienna-rgb</text>
+      <text x="100" y="194" font-size="24" font-weight="700">RGB enhancement</text>
+      <text x="100" y="220">Reads Bob’s public HTTP export</text>
+      <text x="100" y="340" font-size="24" font-weight="700">Alice’s vienna-enhanced/</text>
+      <text x="100" y="366">Three GeoTIFFs and a catalogue</text>
     </g>
     <g fill="#183537">
-      <text x="100" y="121">Kubernetes checks the</text>
-      <text x="100" y="146" font-weight="700">five-minute token.</text>
-      <text x="100" y="267">S3 checks the workspace’s</text>
-      <text x="100" y="292" font-weight="700">storage credentials.</text>
+      <text x="100" y="121">Kubernetes checks</text>
+      <text x="100" y="146" font-weight="700">Alice’s token.</text>
+      <text x="100" y="267">S3 checks Alice’s bucket keys</text>
+      <text x="100" y="292" font-weight="700">for the output.</text>
     </g>
   </g>
 </svg>

@@ -192,7 +192,7 @@ In EOEPCA+ and EarthCODE, we need STAC metadata to tell clients how to obtain
 S3 credentials. We have also learned from colleagues at
 [Development Seed](https://developmentseed.org/blog/2026-08-19-foss4g/).
 They work on similar access challenges in
-[NASA Earthdata workflows](https://docs.maap-project.org/en/ogc/science/NISAR/NISAR_DEM.html)
+[NASA Earthdata workflows](https://docs.maap-project.org/en/ogc/science/nisar/nisar-dem/)
 and [Source Cooperative](https://docs.source.coop/data-proxy):
 connecting a user's login to the tools that read the data.
 

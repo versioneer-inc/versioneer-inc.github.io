@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="910" viewBox="0 0 1200 910" role="img" aria-labelledby="title description">
+  <title id="title">How services check the agent’s access</title>
+  <desc id="description">Alice’s client exchanges her token and verifies the result before giving it to the agent. The workspace API checks which connections the agent can retrieve. Kubernetes checks what the agent can do in the cluster. A Job and its storage credentials can outlive the token.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8" fill="none" stroke="#587281" stroke-width="1.5"/>
+    </marker>
+    <style>
+      text { font-family: Arial, sans-serif; fill: #173042; }
+      .heading { font-size: 30px; font-weight: 700; }
+      .label { font-size: 24px; font-weight: 700; }
+      .body { font-size: 21px; }
+      .small { font-size: 19px; }
+      .line { fill: none; stroke: #587281; stroke-width: 2.5; marker-end: url(#arrow); }
+      .box { fill: #fff; stroke: #b9cdd6; stroke-width: 1.5; }
+    </style>
+  </defs>
+  <rect width="1200" height="910" rx="20" fill="#f6f9fb"/>
+  <text x="60" y="66" class="heading">How services check the agent’s access</text>
+  <text x="60" y="102" class="body">The agent presents the same token to two services. Each decides what the agent can do.</text>
+
+  <rect x="60" y="142" width="1080" height="80" rx="12" fill="#e6f3ed" stroke="#a5caba"/>
+  <text x="600" y="174" text-anchor="middle" class="label">Alice’s workspace</text>
+  <text x="600" y="203" text-anchor="middle" class="small">The platform sets up roles, access profiles and service connections.</text>
+
+  <rect x="60" y="270" width="280" height="115" rx="12" fill="#fff2d8" stroke="#d6b875" stroke-width="1.5"/>
+  <text x="200" y="305" text-anchor="middle" class="label">Token issuer</text>
+  <text x="200" y="338" text-anchor="middle" class="body">Checks Alice’s roles</text>
+  <text x="200" y="367" text-anchor="middle" class="body">Issues the access token</text>
+
+  <path d="M450 311H346" class="line"/>
+  <text x="395" y="298" text-anchor="middle" class="small">Request</text>
+  <path d="M340 344H444" class="line"/>
+  <text x="395" y="371" text-anchor="middle" class="small">Token</text>
+  <rect x="450" y="270" width="300" height="115" rx="12" class="box"/>
+  <text x="600" y="305" text-anchor="middle" class="label">Alice’s trusted client</text>
+  <text x="600" y="338" text-anchor="middle" class="body">Selects the profile scope</text>
+  <text x="600" y="367" text-anchor="middle" class="body">Verifies the returned token</text>
+
+  <path d="M750 327H864" class="line"/>
+  <text x="810" y="284" text-anchor="middle" class="small">Checked</text>
+  <text x="810" y="306" text-anchor="middle" class="small">token</text>
+  <rect x="870" y="270" width="270" height="115" rx="12" class="box"/>
+  <text x="1005" y="305" text-anchor="middle" class="label">Agent</text>
+  <text x="1005" y="338" text-anchor="middle" class="body">Gets a five-minute token</text>
+  <text x="1005" y="367" text-anchor="middle" class="small">Cannot renew it on its own</text>
+
+  <path d="M1005 385V438H326V492" class="line"/>
+  <path d="M1005 438H874V492" class="line"/>
+  <text x="600" y="474" text-anchor="middle" class="small">What does the token allow?</text>
+
+  <rect x="60" y="500" width="520" height="126" rx="12" class="box"/>
+  <text x="320" y="536" text-anchor="middle" class="label">Workspace API</text>
+  <text x="320" y="569" text-anchor="middle" class="body">Checks the roles in the token</text>
+  <text x="320" y="600" text-anchor="middle" class="body">Returns the requested access profile</text>
+
+  <rect x="620" y="500" width="520" height="126" rx="12" class="box"/>
+  <text x="880" y="536" text-anchor="middle" class="label">Kubernetes API</text>
+  <text x="880" y="569" text-anchor="middle" class="body">Checks the token’s identity and audience</text>
+  <text x="880" y="600" text-anchor="middle" class="body">Checks permissions for each request</text>
+
+  <path d="M320 626V676" class="line"/>
+  <path d="M880 626V676" class="line"/>
+  <rect x="60" y="684" width="520" height="100" rx="12" fill="#e6f3ed" stroke="#a5caba"/>
+  <text x="320" y="723" text-anchor="middle" class="label">Database credentials</text>
+  <text x="320" y="757" text-anchor="middle" class="body">The agent’s role cannot retrieve them here.</text>
+  <rect x="620" y="684" width="520" height="100" rx="12" fill="#e6f3ed" stroke="#a5caba"/>
+  <text x="880" y="723" text-anchor="middle" class="label">Secrets in the namespace</text>
+  <text x="880" y="757" text-anchor="middle" class="body">The agent can read the database password here.</text>
+
+  <text x="600" y="835" text-anchor="middle" class="body">A running Job can continue after the five-minute token expires.</text>
+  <text x="600" y="867" text-anchor="middle" class="small">A password the agent copies during those five minutes can also keep working.</text>
+</svg>

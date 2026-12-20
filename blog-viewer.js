@@ -1,15 +1,17 @@
 const POSTS = [
   {
+    key: "2026-12-20-on-your-behalf",
+    previousKey: "2026-11-08-on-your-behalf",
+    date: "2026-12-20",
+    file: "blog/2026-12-20-on-your-behalf.md",
+    fallbackTitle:
+      "On your behalf - What can an agent do with five minutes of access?",
+  },
+  {
     key: "2026-12-19-vienna-parcels",
     date: "2026-12-19",
     file: "blog/2026-12-19-vienna-parcels.md",
     fallbackTitle: "Are Vienna’s fields getting smaller?",
-  },
-  {
-    key: "2026-11-08-on-your-behalf",
-    date: "2026-11-08",
-    file: "blog/2026-11-08-on-your-behalf.md",
-    fallbackTitle: "Act on Your Behalf: A five-minute token for a STAC export",
   },
   {
     key: "2026-09-09-stac-should-explain-data-access-without-guesswork",
@@ -384,6 +386,22 @@ function renderMarkdown(markdown) {
       continue;
     }
 
+    if (trimmed === "<details>") {
+      const summary = lines[index + 1]
+        ?.trim()
+        .match(/^<summary>(.+)<\/summary>$/);
+      const end = lines.indexOf("</details>", index + 2);
+      if (summary && end !== -1) {
+        flushAll(state);
+        const body = lines.slice(index + 2, end).join("\n");
+        state.html += `<details><summary>${renderInline(
+          summary[1],
+        )}</summary>${renderMarkdown(body)}</details>`;
+        index = end;
+        continue;
+      }
+    }
+
     if (
       /^\|.*\|$/.test(trimmed) &&
       index + 1 < lines.length &&
@@ -493,6 +511,26 @@ function getOriginLabel(meta) {
   }
 }
 
+function getPostDateLabel(post, date = post.date) {
+  const original = post.previousKey?.match(/^(\d{4}-\d{2}-\d{2})-/)?.[1];
+  if (!original) {
+    return date;
+  }
+
+  const published = new Date(original);
+  const revised = new Date(date);
+  if (published < revised) {
+    const format = new Intl.DateTimeFormat("en-GB", {
+      dateStyle: "long",
+      timeZone: "UTC",
+    });
+    return `Originally posted on ${format.format(
+      published,
+    )}, revised on ${format.format(revised)}`;
+  }
+  return date;
+}
+
 function markActivePost(postKey) {
   document.querySelectorAll("[data-post-link]").forEach((link) => {
     link.classList.toggle("is-active", link.dataset.postLink === postKey);
@@ -513,9 +551,17 @@ function renderPostList() {
 }
 
 async function loadPost() {
-  const params = new URLSearchParams(window.location.search);
-  const requestedPost = params.get("post") || POSTS[0].key;
-  const selected = POSTS.find((post) => post.key === requestedPost) || POSTS[0];
+  const url = new URL(window.location.href);
+  const requestedPost = url.searchParams.get("post") || POSTS[0].key;
+  const selected =
+    POSTS.find(
+      (post) =>
+        post.key === requestedPost || post.previousKey === requestedPost,
+    ) || POSTS[0];
+  if (selected.previousKey === requestedPost) {
+    url.searchParams.set("post", selected.key);
+    history.replaceState(history.state, "", url);
+  }
   const postUrl = `https://versioneer.at/blog.html?post=${selected.key}`;
 
   markActivePost(selected.key);
@@ -540,7 +586,9 @@ async function loadPost() {
     }
 
     postTitle.textContent = title;
-    postMeta.textContent = [meta.date, meta.tags].filter(Boolean).join(" · ");
+    postMeta.textContent = [getPostDateLabel(selected, meta.date), meta.tags]
+      .filter(Boolean)
+      .join(" · ");
 
     if (meta.origin_url) {
       postOrigin.innerHTML = `Also published at ${renderLink(

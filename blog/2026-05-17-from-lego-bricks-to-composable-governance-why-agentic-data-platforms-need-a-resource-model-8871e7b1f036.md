@@ -56,7 +56,7 @@ The next step is composable governance.
 
 ## From composable infrastructure to composable governance
 
-In the previous posts, our [storage resource](https://provider-storage.versioneer.at/) was the simple story. A team declares a storage claim. Behind the scenes, the platform creates buckets, users, policies, credentials, and Kubernetes Secrets. The team does not need to think about IAM policies or backend-specific storage details. It declares what it needs, and the platform composes the rest.
+In the previous posts, our [storage resource](https://provider-storage.versioneer.at/latest/how-to-guides/usage_concepts/) was the simple story. A team declares a storage claim. Behind the scenes, the platform creates buckets, users, policies, credentials, and Kubernetes Secrets. The team does not need to think about IAM policies or backend-specific storage details. It declares what it needs, and the platform composes the rest.
 
 That remains a strong example. But the next step is not only that storage becomes composable. Governance around storage must become composable too.
 
@@ -92,7 +92,7 @@ This is not just a YAML version of an API call. It is a **platform contract**.
 
 The resource can be reviewed before it is applied. RBAC can decide who may create it. A policy engine can validate the fields. Crossplane can compose it into backend-specific resources. Controllers can reconcile it over time. Status can show whether the bucket, credentials, and grants are actually ready.
 
-The same idea applies to a cloud workspace, what we call a Data Lab:
+The same idea applies to a cloud workspace, what we call a Data Lab. This example illustrates the contract. For a working manifest, see [Create a workspace](https://provider-datalab.versioneer.at/latest/how-to-guides/create-workspace/).
 
 ```yaml
 apiVersion: pkg.internal/v1beta2
@@ -129,8 +129,8 @@ This is the difference between giving an agent a toolbox and giving it a platfor
 
 That is the platform pattern Versioneer is leaning into: expose reusable capabilities as Kubernetes resources, while keeping implementation details behind a versioned, inspectable, composable contract.
 
-- A [storage resource](https://provider-storage.versioneer.at/) does this for S3-compatible storage. It packages bucket creation, access policies, credentials, lifecycle rules, and cross-user sharing into one spec.
-- A [Data Lab resource](https://provider-datalab.versioneer.at/) does this for governed cloud sandboxes. It packages VS Code Server, terminals, storage access, optional vclusters, managed data services, registries, quotas, and security defaults behind one claim.
+- A [storage resource](https://provider-storage.versioneer.at/latest/how-to-guides/usage_concepts/) does this for S3-compatible storage. It packages bucket creation, access policies, credentials, lifecycle rules, and cross-user sharing into one spec.
+- A [Datalab resource](https://provider-datalab.versioneer.at/latest/overview/) does this for governed cloud workspaces. Teams can request virtual Kubernetes clusters, volumes and managed databases. The platform sets quotas and network policies.
 
 These are not isolated tools. They are examples of a pattern. Storage becomes a resource. A lab becomes a resource. Credentials become a resource output. Access becomes declared state. A database becomes part of a composed workspace. A registry becomes part of the same platform contract.
 

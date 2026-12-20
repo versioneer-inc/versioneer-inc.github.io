@@ -121,7 +121,7 @@ spec:
       grantedAt: "2025-10-01T12:12:00Z"
 ```
 
-Everything else-the plumbing, the credentials, the policies-is handled automatically. Interested in learning more? Explore the [Usage & Concepts](https://provider-storage.versioneer.at/latest/how-to-guides/usage_concepts)in the provider-storage documentation.
+The platform handles the plumbing, credentials and policies. For a working example, see [Use Storage](https://provider-storage.versioneer.at/latest/how-to-guides/usage_concepts/) in the provider-storage documentation.
 
 This approach means Earth Observation platforms such as [EOxHub Workspaces](https://hub.eox.at), developed by our colleagues at EOX, can scale effectively. Every new project, every new team doesn't start from zero. They inherit a reliable, declarative system that lets them focus on science and data, not infrastructure.
 

@@ -9332,6 +9332,25 @@ p,
   margin-bottom: 0;
 }
 
+.blog-content details {
+  border-block: 0.1rem solid rgba(200, 215, 195, 0.2);
+  margin: 2.8rem 0;
+}
+
+.blog-content summary {
+  color: #e7b75f;
+  cursor: pointer;
+  display: list-item;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.5;
+  padding: 1.4rem 0;
+}
+
+.blog-content details > :last-child:not(summary) {
+  margin-bottom: 2rem;
+}
+
 .blog-content pre {
   background: #071514;
   border: 0.1rem solid rgba(231, 183, 95, 0.32);
@@ -9347,6 +9366,10 @@ p,
 .blog-content code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", "Courier New", monospace;
+}
+
+.blog-content p code {
+  overflow-wrap: anywhere;
 }
 
 .blog-content p code,
@@ -9371,6 +9394,10 @@ p,
   background: rgba(245, 241, 231, 0.025);
   min-width: 64rem;
   width: 100%;
+}
+
+.blog-content details table {
+  min-width: 0;
 }
 
 .blog-content th,
@@ -9640,6 +9667,11 @@ p,
 
   .blog-content > p:first-child em {
     font-size: 1.72rem;
+  }
+
+  .blog-content details th,
+  .blog-content details td {
+    padding: 0.8rem;
   }
 
   .blog-figure {

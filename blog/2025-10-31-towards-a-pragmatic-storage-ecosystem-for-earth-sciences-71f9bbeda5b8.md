@@ -14,7 +14,7 @@ At [Versioneer](https://versioneer.at), we share a single vision: to make it eff
 
 Such an ecosystem should feel like a true commodity:
 
-- Provisioning is self-service and policy-driven, so getting started takes minutes, not weeks-with [storage](https://versioneer-tech.github.io/provider-storage), [compute](https://provider-datalab.versioneer.at) [workspaces](https://github.com/EOEPCA/workspace), access controls and catalog registries are automatically provisioned and pre-wired, making the system easy to operate, safe to use, and ready to scale-if needed across clouds.
+- Provisioning follows platform policy. An administrator can [create a workspace](https://workspace-r.versioneer.at/latest/workspace-management/#create-a-workspace) with [object storage](https://provider-storage.versioneer.at/latest/). With a [virtual Kubernetes cluster](https://provider-datalab.versioneer.at/latest/how-to-guides/vcluster/), the team can deploy its own applications.
 - Producers can [ship](blog.html?post=2025-07-16-standardizing-the-eo-data-supply-chain-enabling-reproducible-data-collaboration-at-scale-78c83fe81c3d) well-described, versioned datasets; consumers can easily find, [preview](https://github.com/versioneer-tech/package-r), and integrate them-allowing everyone to focus on creating value rather than fighting infrastructure.
 - Governance is built in, not bolted on, ensuring trust, traceability, and compliance by design.
 
@@ -26,9 +26,9 @@ This is where Versioneer supports the journey-by building [composable infrastruc
 
 ## The Context: Research Domains and Their Complexity
 
-The domains we typically operate in with our partners-such as [EOX](https://eox.at)and others in the Earth sciences-share two defining characteristics.
+The domains we typically operate in with our partners-such as [EOX](https://eox.at) and others in the Earth sciences-share two defining characteristics.
 
-- First, they are **research-oriented**, where the primary goal is to publish and share ideas in a FAIR (Findable, Accessible, Interoperable, Reusable) way-often without knowing exactly how or by whom the data will be used. This already contrasts with the common notion of a [data product](https://martinfowler.com/articles/data-mesh-principles.html?utm_source=chatgpt.com#DataAsAProduct), which assumes a clearly defined consumer or business outcome.
+- First, they are **research-oriented**, where the primary goal is to publish and share ideas in a FAIR (Findable, Accessible, Interoperable, Reusable) way-often without knowing exactly how or by whom the data will be used. This already contrasts with the common notion of a [data product](https://martinfowler.com/articles/data-mesh-principles.html#DataAsAProduct), which assumes a clearly defined consumer or business outcome.
 - Second, the data itself is **complex and heterogeneous**. It is rarely tabular or uniform; instead, it combines structured and unstructured components, legacy formats, domain-specific software, and diverse computational environments.
 
 In such contexts, the goal is not to chase a mythical next-generation storage system but to **combine and orchestrate existing technologies** so that they collectively serve a broad and diverse community-from global archives to small research teams. The real task is not to reinvent storage, but to align it with how scientists and engineers actually work and how data is supposed to be used.
@@ -88,7 +88,7 @@ But there will never be a single perfect configuration for all workloads. Each f
 
 > Embrace the natural evolution of data with the right tooling while remaining cost-aware: preserve immutability, and when updates occur, store only the modified objects instead of duplicating entire datasets.
 
-Data products naturally evolve-through new corrections, reprocessings, or the incorporation of timelier inputs. Some modern formats, such as Zarr, are beginning to experiment with built-in versioning models; for instance, [Icechunk](http://icechunk.io)introduces Git-like commits and branching directly within array stores. While powerful, these mechanisms remain limited to their respective ecosystems. The broader challenge of lineage and reproducibility extends across all formats-from TIFF and Parquet to NetCDF.
+Data products naturally evolve-through new corrections, reprocessings, or the incorporation of timelier inputs. Some modern formats, such as Zarr, are beginning to experiment with built-in versioning models; for instance, [Icechunk](https://icechunk.io/en/stable/) introduces Git-like commits and branching directly within array stores. While powerful, these mechanisms remain limited to their respective ecosystems. The broader challenge of lineage and reproducibility extends across all formats-from TIFF and Parquet to NetCDF.
 
 A metadata-level versioning layer, independent of any specific storage or format, can bridge this gap. By maintaining digests, manifests, and relationships, it provides transparent provenance across datasets and transformations. Excellent tooling for versioning structured and unstructured data exists-from [DVC](https://dvc.org) and [Git-Annex](https://git-annex.branchable.com) to [LakeFS](https://lakefs.io). Combined with **immutable**object storage, these approaches form a reproducible substrate for scientific collaboration.
 

@@ -4,6 +4,8 @@ title: "Are Vienna’s fields getting smaller?"
 description: "Twelve years of Vienna’s farm maps show how parcel records change and where common winter wheat lost ground."
 image: "blog/images/2026-12-19-vienna-parcels-headlines.svg"
 tags: "earth-observation, geospatial, agriculture"
+origin_title: LinkedIn
+origin_url: https://www.linkedin.com/pulse/viennas-fields-getting-smaller-stefan-achtsnit-8lqse
 ---
 
 # Are Vienna’s fields getting smaller?

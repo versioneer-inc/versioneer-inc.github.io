@@ -2,7 +2,7 @@
 date: 2026-06-28
 title: "Before the Code, Before the Portal"
 description: "How packageR helps EO teams inspect, share, and publish workspace data where it already lives."
-tags: "earth-observation, cloud-native-data, data-access, stac, package-r, datalab, eoxhub, eodash"
+tags: "earth-observation, cloud-native-data, data-access, stac, packageR, datalab, eoxhub, eodash"
 image: blog/images/2026-06-28-package-r-authenticated-image-preview.png
 origin_url: https://medium.com/@stefan.achtsnit_41940/before-the-code-before-the-portal-2e2b8b87e665
 origin_title: Medium
@@ -58,11 +58,9 @@ A DataLab is the workbench around the data. It can provide JupyterLab, VS Code S
 
 But before opening a notebook or terminal, users often need a plain view of the workspace.
 
-This is how packageR fits into the EOEPCA+ work. The EOEPCA Workspace Building Block brings together object storage, interactive runtimes, and collaboration tooling. It gives users browser access to data, editors, terminals, and secure share links within the same workspace context.
+On the EOEPCA+ demo, users open **Data Browsing** in their [workspaceR dashboard](https://workspace-r.versioneer.at/latest/workspace-management/#get-connection-details). [Provider Datalab](https://provider-datalab.versioneer.at/latest/how-to-guides/usage_concepts/#data-and-sharing) provides packageR as the workspace’s data browser.
 
-Inside a DataLab session, packageR is the first-look component. Users can browse mounted storage, inspect generated outputs, preview supported files, and create scoped links. If that is enough, no code was needed. If the result needs deeper work, the analysis tools are already next to the data.
-
-The same pattern appears in [Provider Datalab](https://provider-datalab.versioneer.at), where a workspace can include VS Code Server, terminals, a storage browser, object-storage access, and tools such as `awscli` and `rclone`.
+Users can browse object storage, inspect generated outputs and preview supported files. If the result needs deeper work, they can run analysis tools in a virtual Kubernetes cluster in the same workspace.
 
 The split is simple: packageR gives the first look. DataLab gives the deeper workbench. Object storage remains the durable foundation.
 
@@ -74,11 +72,9 @@ A team may want to expose a COG, thumbnail, GeoJSON file, style file, or small v
 
 packageR can act as a simple publishing facade for that.
 
-In a workspace deployment, a public share can be mapped with a rule such as `publish=/home`. The important part is the boundary. Users do not all write into one shared public directory. Each user writes into a scoped area below `/home`.
+An operator can [share a single folder](https://package-r.versioneer.at/latest/how-to-guides/share-and-preview-data/#package-an-object-prefix) such as `/deliverables/26-06`. Visitors can browse that folder and its contents. Files above it stay outside the share.
 
-Alice can publish Alice's files. Bob can publish Bob's files. Neither user needs permission to overwrite the other person's public outputs.
-
-This matches the packageR access model. The feature documentation describes static default shares and user-default access rules, where non-admin users can be restricted to a sanitized username path below a configured home base path. The [public-sharing walkthrough](https://package-r.versioneer.at/latest/generated/usecases/public-sharing/) shows the same separation in practice.
+Who can write there is a separate question. If Alice and Bob publish independently, give each a separate folder and [limit their write access](https://package-r.versioneer.at/latest/how-to-guides/configuration/#how-access-is-calculated) to their own outputs.
 
 For users, the workflow is simple: put selected outputs into the publish area, and packageR exposes them through the public facade.
 
@@ -122,7 +118,7 @@ For Earth observation, [STAC](https://stacspec.org/en/) gives teams a common way
 
 packageR can bridge the file view and the catalog view. Shares can carry catalog metadata. A public catalog endpoint can read a configured Parquet catalog with DuckDB and return STAC `Feature` or `FeatureCollection` JSON. Matching asset links can be rewritten to packageR public-share URLs with `?presign=true&followRedirect=true`, so catalog discovery connects back to object-storage-backed access.
 
-This gives teams a gradual path. First, users inspect the result in packageR. Then selected files move into a controlled publish area. A dashboard can use stable public URLs. If the result becomes more than a quick shared output, the same assets can be described through STAC and made discoverable through catalog tools. The [Catalog & STAC walkthrough](https://package-r.versioneer.at/latest/generated/usecases/catalog-stac/) shows that in practice.
+This gives teams a gradual path. First, users inspect the result in packageR. Then selected files move into a controlled publish area. A dashboard can use stable public URLs. If the result becomes more than a quick shared output, the same assets can be described through STAC and made discoverable through catalog tools. The [Vienna STAC example](https://package-r.versioneer.at/latest/how-to-guides/share-and-preview-data/#vienna-example) shows that in practice.
 
 That is the transition from "here is a folder" to "here is a product candidate."
 

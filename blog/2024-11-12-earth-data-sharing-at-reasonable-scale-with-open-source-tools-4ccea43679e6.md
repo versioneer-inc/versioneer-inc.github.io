@@ -49,7 +49,7 @@ While sharing individual files is already useful, many users prefer to share cur
 >
 > It's also important to note that modifying the content of existing files is a different matter. However, features like object storage hashes and bucket versioning are increasingly becoming standard offerings.
 
-To enhance this process, we have integrated such symbolic link creation functionality into above File Browser tool, allowing users to create their own data packages in a user-friendly manner that mimics file copying, where individual items are simply referenced by files within the data package. This intuitive approach for data packaging is the reason we named our maintained fork of File Browser _packageR (_[https://github.com/versioneer-tech/package-r](https://github.com/versioneer-tech/package-r)). Simplifying the organization of curated datasets while maintaining the flexibility and efficiency inherent in file system capabilities.
+To enhance this process, we have integrated such symbolic link creation functionality into above File Browser tool, allowing users to create their own data packages in a user-friendly manner that mimics file copying, where individual items are simply referenced by files within the data package. This intuitive approach for data packaging is the reason we named our maintained fork of File Browser [packageR](https://github.com/versioneer-tech/package-r). Simplifying the organization of curated datasets while maintaining the flexibility and efficiency inherent in file system capabilities.
 
 ## 5. Annexing for Efficient Data Collection Sharing
 
