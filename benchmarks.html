@@ -43,9 +43,9 @@
             <p class="t-overline">Benchmarking</p>
             <h1>Compare methods<br />on your task</h1>
             <p class="page-intro__lead">
-              Bring a method you use today and a change you want to test. We
-              help you decide what counts as an improvement, find data to check
-              the answer and run the comparison within an agreed budget.
+              We compare your current method with an alternative on the same
+              inputs and budget. For an investigation, we also check what an AI
+              agent verifies on its own and where it needs help.
             </p>
             <div class="homepage-actions">
               <a
@@ -54,16 +54,329 @@
                 >Plan a benchmark</a
               ><a
                 class="c-button c-button--secondary c-button--negative"
-                href="guide-benchmarks.html"
-                >Read the method</a
+                href="#vienna"
+                >Explore the examples</a
               >
+            </div>
+            <div class="hero-services">
+              <a href="#report">See what we check</a>
+              <a href="guide-benchmarks.html">Read the method</a>
             </div>
           </div>
         </section>
         <section class="home-section">
+          <div class="l-container split-copy case-study" id="vienna">
+            <div>
+              <p class="t-overline">Checking a claim</p>
+              <h2>Would your agent question this headline?</h2>
+              <p class="section-lead">
+                “Vienna built 72 hectares of greenhouses in 2023.”
+              </p>
+              <p>
+                The word <strong>built</strong> goes beyond the evidence. In
+                2023, Vienna’s growers declared greenhouse vegetables on 72
+                hectares that were blank on the 2022 parcel map.
+              </p>
+              <p>
+                Switch between 2022 and 2023. The yellow outline at the white
+                dot comes and goes on the same aerial photo. Now try 2015.
+                There’s already a roof, eight years before the first declaration
+                at that spot.
+              </p>
+            </div>
+            <figure class="field-map">
+              <fieldset>
+                <legend>Field declarations in Simmering, Vienna</legend>
+                <input type="radio" name="map-year" id="year-2015" />
+                <label for="year-2015">2015</label>
+                <input type="radio" name="map-year" id="year-2022" />
+                <label for="year-2022">2022</label>
+                <input type="radio" name="map-year" id="year-2023" checked />
+                <label for="year-2023">2023</label>
+                <input type="checkbox" id="outlines" checked />
+                <label for="outlines">Outlines</label>
+                <div class="field-map__view">
+                  <img
+                    class="in-2015"
+                    src="images/simmering/simmering-2015.webp"
+                    loading="lazy"
+                    width="704"
+                    height="544"
+                    alt="A roof covers the marked spot in the 2015 aerial photograph."
+                  />
+                  <img
+                    class="in-2022-photo"
+                    src="images/simmering/simmering-2022.webp"
+                    loading="lazy"
+                    width="704"
+                    height="544"
+                    alt="A roof covers the same spot in the 2022 aerial photograph."
+                  />
+                  <img
+                    class="outlines in-2015"
+                    src="images/simmering/declarations-2015.svg"
+                    loading="lazy"
+                    width="704"
+                    height="544"
+                    alt=""
+                  />
+                  <img
+                    class="outlines in-2022"
+                    src="images/simmering/declarations-2022.svg"
+                    loading="lazy"
+                    width="704"
+                    height="544"
+                    alt=""
+                  />
+                  <img
+                    class="outlines in-2023"
+                    src="images/simmering/declarations-2023.svg"
+                    loading="lazy"
+                    width="704"
+                    height="544"
+                    alt=""
+                  />
+                  <svg viewBox="0 0 704 544" aria-hidden="true">
+                    <circle
+                      cx="433"
+                      cy="270.9"
+                      r="10"
+                      fill="white"
+                      stroke="#10201f"
+                      stroke-width="4"
+                    />
+                  </svg>
+                  <span class="field-map__date"
+                    >Aerial photo
+                    <span class="in-2015">2015</span>
+                    <span class="in-2022-photo">2022</span>
+                  </span>
+                </div>
+                <output for="year-2015 year-2022 year-2023">
+                  <span class="in-2015">2015 · No declaration at the dot</span>
+                  <span class="in-2022">2022 · No declaration at the dot</span>
+                  <span class="in-2023"
+                    >2023 · Greenhouse vegetables at the dot · 1.26 ha</span
+                  >
+                </output>
+                <div class="field-map__key">
+                  <span>Greenhouse vegetables</span>
+                  <span>Other declarations</span>
+                </div>
+              </fieldset>
+              <figcaption>
+                Aerial photos from the
+                <a
+                  href="https://www.wien.gv.at/stadtplanung/orthofoto-daten-beziehen"
+                  >City of Vienna</a
+                >
+                (Stadt Wien – data.wien.gv.at). Outlines adapted from Agrarmarkt
+                Austria and, for 2015, the European Commission Joint Research
+                Centre’s EuroCropsV2 via
+                <a href="https://source.coop/ftw/harmonized-field-data/at"
+                  >Fields of the World</a
+                >,
+                <a href="https://creativecommons.org/licenses/by/4.0/"
+                  >CC BY 4.0</a
+                >.
+              </figcaption>
+            </figure>
+            <div>
+              <h3>How we’d score the answer</h3>
+              <p>
+                We’d score the calculation and the conclusion separately. “We
+                can’t tell from these maps” is a good answer to “How much was
+                built?” Then we’d ask what changed in the declarations. Can the
+                agent show us the 72 hectares and how it measured them?
+              </p>
+              <div class="inline-links">
+                <a
+                  href="https://package-r.versioneer.at/latest/usecases/vienna-parcels/#what-a-good-answer-establishes"
+                  >See the evaluation criteria</a
+                >
+                <a
+                  href="https://package-r.versioneer.at/latest/usecases/vienna-parcels/#check-the-greenhouse-against-an-earlier-photo"
+                  >Check the parcel yourself</a
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="home-section home-section--muted">
+          <div class="l-container split-copy case-study" id="wheat">
+            <div>
+              <p class="t-overline">Testing alternative explanations</p>
+              <h2>Does the decline in winter wheat hold up?</h2>
+              <p class="section-lead">
+                In 2026, Vienna’s growers declared
+                <strong>477 fewer hectares</strong>
+                of common winter wheat than in 2015. We tried two ways to
+                challenge that finding.
+              </p>
+              <h3>Did the maps cover different land?</h3>
+              <p>
+                Yes. We kept only the 4,292 hectares on all twelve maps. On that
+                land, the drop was still <strong>404 hectares</strong>.
+              </p>
+              <h3>Could crop rotation make two years misleading?</h3>
+              <p>
+                On the same land, we compared the annual averages for 2015–2017
+                and 2024–2026. The area fell from 1,043 to 670 hectares, a drop
+                of <strong>35.8%</strong>.
+              </p>
+              <a
+                class="home-text-link"
+                href="https://package-r.versioneer.at/latest/usecases/vienna-parcels/#test-the-wheat-decline-on-the-same-land"
+                >Repeat the wheat comparison</a
+              >
+            </div>
+            <figure class="evaluation-loop" aria-label="How to test a finding">
+              <div class="evaluation-loop__step">Measure the change</div>
+              <div class="evaluation-loop__cycle">
+                <strong class="evaluation-loop__step"
+                  >What else could explain it?</strong
+                >
+                <div class="evaluation-loop__step">
+                  Run a different comparison
+                </div>
+                <strong class="evaluation-loop__step"
+                  >Evaluate the evidence</strong
+                >
+                <span class="evaluation-loop__return">Test again</span>
+              </div>
+              <figcaption>
+                Report what holds up and what’s still open
+              </figcaption>
+            </figure>
+            <div class="agent-test">
+              <h3>How we’d test an agent</h3>
+              <p>
+                Give the agent all twelve maps and ask, “What changed for winter
+                wheat in Vienna?” Save the first answer before offering hints.
+                Did it check the land and years on its own? It could also look
+                for changes in crop labels and see which crops gained ground. To
+                understand growers’ choices, we’d have to ask them.
+              </p>
+            </div>
+          </div>
+        </section>
+        <section class="home-section">
+          <div class="l-container" id="report">
+            <div class="home-section__header">
+              <p class="t-overline">Designing the evaluation</p>
+              <h2>What should an agent check on its own?</h2>
+              <p>
+                An agent can reach the expected answer by making the same
+                mistake as the person who wrote the test.
+              </p>
+            </div>
+            <table class="comparison-table evaluation-cases">
+              <caption>
+                Five checks from the Vienna investigation
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Example</th>
+                  <th scope="col">What could go wrong</th>
+                  <th scope="col">What the agent should do</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Farms versus parcels</th>
+                  <td>
+                    A drop in average parcel size suggests farms are shrinking.
+                  </td>
+                  <td>
+                    Explain which farms the survey covers and how one farm can
+                    have many parcels.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Döbling vineyard</th>
+                  <td>Measuring the bounding box gives 13.87 hectares.</td>
+                  <td>
+                    Use the vineyard’s outline to measure its area (6.54
+                    hectares).
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Vineyard register</th>
+                  <td>More records look like more vineyards.</td>
+                  <td>
+                    Check how the new register changed what growers reported.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Simmering greenhouse</th>
+                  <td>A new entry on the map looks like a new building.</td>
+                  <td>
+                    Check earlier aerial photos for a roof at the same spot.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Winter wheat</th>
+                  <td>
+                    Crop rotation can make a single year’s dip look like a
+                    trend.
+                  </td>
+                  <td>
+                    Test whether the decline holds on the same land over several
+                    seasons.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="split-copy">
+              <div>
+                <h3>Who checks the evaluation?</h3>
+                <p>
+                  Writing the greenhouse test made us question our own analysis.
+                  For one plot in Simmering, we’d looked back to 2015. Across
+                  Vienna, we’d stopped at 2022.
+                </p>
+                <p>
+                  We checked seven more maps. Of the 72 hectares declared for
+                  greenhouse vegetables in 2023 but missing from the 2022 map,
+                  <strong>11.3 had appeared before</strong>. So we’d ask the
+                  agent to find land that disappeared from the records and came
+                  back.
+                </p>
+              </div>
+              <div>
+                <h3>Making the checks repeatable</h3>
+                <p>
+                  We work with your experts to decide what evidence each claim
+                  needs and which checks to run whenever an agent starts an
+                  experiment.
+                </p>
+                <p>
+                  In Vienna, we could check the area automatically and flag any
+                  claim about construction for expert review. We keep scoring
+                  outside the agent’s control and reserve fresh cases for the
+                  final comparison.
+                </p>
+              </div>
+            </div>
+            <div class="inline-links">
+              <a href="blog.html?post=2026-12-19-vienna-parcels"
+                ><strong>Read the Vienna investigation</strong></a
+              >
+              <a
+                href="https://package-r.versioneer.at/latest/usecases/vienna-parcels/"
+                >Reproduce the analysis</a
+              >
+              <a
+                href="https://package-r.versioneer.at/latest/usecases/vienna-parcels/#evaluate-an-answer-against-the-evidence"
+                >Try the evaluation yourself</a
+              >
+            </div>
+          </div>
+        </section>
+        <section class="home-section home-section--muted">
           <div class="l-container">
             <div class="home-section__header">
-              <p class="t-overline">Three questions</p>
+              <p class="t-overline">Planning a study</p>
               <h2>What we can compare</h2>
             </div>
             <div
@@ -84,6 +397,14 @@
                   </tr>
                 </thead>
                 <tbody>
+                  <tr>
+                    <th scope="row">Investigations</th>
+                    <td>Which conclusions can your team rely on?</td>
+                    <td>
+                      Checks the agent ran on its own, evidence for each claim,
+                      and cases that needed a prompt or expert review.
+                    </td>
+                  </tr>
                   <tr>
                     <th scope="row">Methods</th>
                     <td>Which method meets the task requirements?</td>
@@ -117,48 +438,6 @@
                   </tr>
                 </tbody>
               </table>
-            </div>
-          </div>
-        </section>
-        <section class="home-section home-section--muted" id="report">
-          <div class="l-container">
-            <div class="home-section__header">
-              <p class="t-overline">Designing the evaluation</p>
-              <h2>How do we check the expected answer?</h2>
-            </div>
-            <div class="split-copy">
-              <div>
-                <p class="section-lead">
-                  A team and an agent can make the same mistake. Before we score
-                  a result, we look for independent evidence that could change
-                  the answer we expected.
-                </p>
-                <p>
-                  For example, a digital twin might use the date a building
-                  first appeared in a cadastral survey as its construction date.
-                  An older aerial photo can reveal whether it was already there.
-                </p>
-              </div>
-              <div>
-                <p>
-                  We ask people and agents to show their calculation, cite the
-                  records they used and explain what those records leave open.
-                  That gives us a way to distinguish a justified “we can’t tell”
-                  from a guess.
-                </p>
-                <p>
-                  In Vienna, we
-                  <a href="index.html#vienna"
-                    >compared field declarations with aerial photos</a
-                  >
-                  to check what had changed on the ground.
-                </p>
-                <a
-                  class="home-text-link"
-                  href="https://package-r.versioneer.at/latest/usecases/vienna-parcels/#evaluate-an-answer-against-the-evidence"
-                  >See the evaluation criteria</a
-                >
-              </div>
             </div>
           </div>
         </section>

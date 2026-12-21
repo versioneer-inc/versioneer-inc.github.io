@@ -68,15 +68,21 @@ This is where sprawl returns. Not infrastructure sprawl this time, but governanc
 
 A Kubernetes-native model avoids much of this by changing the action surface. The agent does not call every backend directly. It declares a small number of platform resources.
 
-For example:
+Take the first exchange from the sea-ice example. The ocean modelling team has requested access to `bucket-sea-ice` in its own `Storage` resource. Both teams use MinIO in the `workspace` namespace. The bucket owner proposes this grant for review.
 
 ```yaml
-apiVersion: pkg.internal/v1beta1
+apiVersion: versioneer.at/v1
 kind: Storage
 metadata:
   name: team-sea-ice
-  namespace: research
+  namespace: workspace
+  labels:
+    storages.versioneer.at/discoverable: "true"
 spec:
+  crossplane:
+    compositionSelector:
+      matchLabels:
+        provider: minio
   principal: team-sea-ice
   buckets:
     - bucketName: bucket-sea-ice
@@ -84,44 +90,42 @@ spec:
   bucketAccessGrants:
     - bucketName: bucket-sea-ice
       grantee: team-ocean-model
-      permission: Read
-      grantedAt: "2025-10-01T12:17:00Z"
+      permission: ReadOnly
+      grantedAt: "2025-10-01T12:08:00Z"
 ```
 
-This is not just a YAML version of an API call. It is a **platform contract**.
+The reviewer can see which principal gets access, which bucket it covers and whether the modellers can change the data. Here, `ReadOnly` allows them to list and read objects. The [request and grant](https://provider-storage.versioneer.at/latest/how-to-guides/permissions/#request-and-grant-access) name the same bucket.
 
-The resource can be reviewed before it is applied. RBAC can decide who may create it. A policy engine can validate the fields. Crossplane can compose it into backend-specific resources. Controllers can reconcile it over time. Status can show whether the bucket, credentials, and grants are actually ready.
+RBAC controls who may change the resource. A policy engine can validate the fields. Crossplane reconciles the request with the backend. The team can then test whether the modellers can read a file and whether MinIO rejects a write.
 
-The same idea applies to a cloud workspace, what we call a Data Lab. This example illustrates the contract. For a working manifest, see [Create a workspace](https://provider-datalab.versioneer.at/latest/how-to-guides/create-workspace/).
+The same idea applies to the team's workspace. The operator [connects the workspace to object storage](https://provider-datalab.versioneer.at/latest/how-to-guides/create-workspace/). Alice and Bob also need a virtual cluster, a volume for intermediate files and a PostgreSQL database for their results.
 
 ```yaml
-apiVersion: pkg.internal/v1beta2
+apiVersion: versioneer.at/v1
 kind: Datalab
 metadata:
   name: team-sea-ice
+  namespace: workspace
 spec:
-  users:
-    - alice
-    - bob
-  sessions:
-    - name: default
-      state: started
-  data:
-    readOnlyMount: true
-  databases:
+  users: [alice, bob]
+  volumes:
+    analysis:
+      storage: 2Gi
+  vclusters:
+    vc0:
+      volumeBindings:
+        - name: analysis
+          target:
+            namespace: demo
+            name: analysis
+  stores:
     pg0:
-      names:
-        - analysis
+      type: postgres
+      names: [analysis]
       storage: 20Gi
-  registry:
-    enabled: true
-  security:
-    policy: baseline
 ```
 
-Again, the agent is not manually wiring every component. It is asking for a governed workspace. The platform decides how that request becomes namespaces, storage mounts, credentials, database instances, quotas, security defaults, and runtime access.
-
-This is the difference between giving an agent a toolbox and giving it a platform contract.
+The [volume binding](https://provider-datalab.versioneer.at/latest/how-to-guides/volumes/#bind-to-a-virtual-cluster) makes the volume available in the virtual cluster. A workload must mount the claim to use it. Access to the [database connection](https://provider-datalab.versioneer.at/latest/how-to-guides/connections/#bind-a-connection) is a separate decision. A job that only prepares files can run without the database credentials.
 
 ## Crossplane is the composition layer, not the whole story
 
@@ -162,48 +166,34 @@ Real operational workflows are not one clean pipeline. They involve pauses, retr
 
 Agents will need to operate in that messy reality. They cannot rely on "the workflow ran" as proof that the system is ready. They need a way to inspect what the platform actually observed.
 
-That is what status can provide.
+Suppose the agent wants to restart a processing job. It can [check the volume status](https://provider-datalab.versioneer.at/latest/how-to-guides/volumes/#check-status) on the Datalab. Here is an example of what it might see.
 
 ```yaml
 status:
-  storage:
-    mountedBuckets:
-      - name: bucket-sea-ice
-        quota: 500Gi
-        used: 137Gi
-  services:
-    postgres:
-      ready: true
-      backup:
-        lastRun: "2026-05-17T02:00:00Z"
-        status: "Succeeded"
-      slo:
-        availability: "99.72% / 99.9%"
-        latency: "97.8% < 100ms / 95% < 100ms"
+  volumes:
+    - name: analysis
+      pvcRef:
+        namespace: team-sea-ice
+        name: volume-analysis
+      phase: Bound
 ```
 
-This is not a metrics database. Metrics, logs, traces, and large datasets belong in systems designed for those purposes.
+`Bound` tells us that the host claim has storage. The next check is whether the replacement Pod can mount it and read the file the previous job wrote.
 
 > But status can summarize operational meaning. A human can read it. A controller can react to it. A GitOps system can wait on it. An agent can reason over it.
 
 This is why status is not decoration. It is the memory of the platform object.
 
-## The practical middle ground: governed sessions
+## Running code in a governed workspace
 
-Governance should not become a loose collection of rules spread across scripts, prompts, APIs, gateways, dashboards, and human memory. Composable governance does not mean building one giant control plane that owns everything. It means exposing important platform capabilities as clear, reusable resource contracts. Behind these contracts, the platform can still use object storage, Kubernetes, Crossplane, Kyverno, GitOps, registries, databases, caches, vector stores, observability systems, and external identity providers. But users and agents should not have to wire all of that together themselves.
+Alice wants to check a sea-ice index in a notebook. Bob wants an agent to run the same check on twelve monthly files. Who decides where the code runs, what it can read and what it leaves behind?
 
-The practical middle ground is the Data Lab session. A session is an always-available or on-demand cloud sandbox for a team, a user, or a project. Humans can use it directly through terminals, VS Code, notebooks, dashboards, and APIs. They can also start agents inside the same session. These agents do not need a separate special environment. They work in the same sandbox as the user or team that started them, with the same identity boundaries, storage access, network limits, and platform rules.
+The platform team manages the Datalab through the host Kubernetes API. It sets quotas and network policies for the workspace. Alice can start a notebook through the virtual cluster’s API. Bob can submit a Job through that same API or have an agent prepare the Job for review.
 
-The session gives humans and agents a ready-made working environment. It provides compute, memory, file and object storage, and access to higher-level services such as Postgres, Redis, MongoDB, Qdrant, registries, catalogs, or other data services. But the important part is that this environment can also include its own Kubernetes API interface, through a dedicated namespace or a separate vcluster.
+Both workloads can use the `analysis` volume. Alice can save a result, stop the notebook and let Bob’s Job [read the file from a new Pod](https://provider-datalab.versioneer.at/latest/tutorials/first-workload/). The team can replace its compute while keeping the files it needs.
 
-> This Kuberntes cluster is where new processes are started. When a human submits a processing job, deploys a temporary service, runs a validation task, or starts a workflow engine, it leverages the Kubernetes API. When an agent does the same, it acts through the same API interface. This is a key simplification: agents do not need a new platform-specific execution model. They already know how to interact with Kubernetes concepts such as resources, namespaces, jobs, services, status, and logs. The platform can therefore expose a familiar Kubernetes interface, while still keeping the real host cluster protected.
+The platform can use RBAC to limit who may submit Jobs, admission policies to constrain which images they run, and resource quotas to bound consumption. The team still needs to check what each workload can reach. For example, can code that reads the monthly files also read the database credentials?
 
-This creates a simple split: the team gets freedom inside the session, while the platform keeps control around it. The outer platform governs the session before it even starts. Operators can define which teams may create sessions, which session types they may use, how long sessions may live, how much CPU, memory, GPU, and storage they may consume, whether internet access is allowed, which datasets may be mounted, which managed services may be added.
-
-The same Kubernetes-native controls still apply around the sandbox. RBAC controls who may create or change sessions. ResourceQuotas and LimitRanges bound consumption. NetworkPolicies limit communication. Admission control and Kyverno can enforce allowed images, security settings, labels, service accounts, and other rules. GitOps can add review, history, and rollback. That is the useful middle ground:**self-service for the team, but governance for the platform**.
-
-For agents, this is especially important. An agent should not be trusted just because it is useful. But it should also not be blocked from useful work because direct backend access would be too risky. A governed session gives it a bounded place to act. The agent can use the workspace, data access, services, network paths, and additional Kubernetes capabilities like a vcluster that the platform has explicitly made available.
-
-> Side note: this also makes it easier to introduce your own customized agents. These agents do not need to learn a completely new platform model. They can build on concepts that already exist and are well documented: Kubernetes resources, namespaces, RBAC, vclusters, Kyverno policies, quotas, services, jobs, logs, and status. The platform does not create a new world for agents. It lets agents work in the existing cloud-native world, but inside a governed boundary. More on that in a follow-up post.
+That question is worth testing before handing a task to an agent. In a later [experiment with delegated access](blog.html?post=2026-12-20-on-your-behalf), a five-minute token for setting up a notebook also allowed access to an unrelated database Secret. We stopped at the permission check.
 
 MCP gateways are useful when agents need governed access to external tools and APIs. But for platform capabilities we own, the stronger pattern is to model the capability as a resource, controlled from the outside by the same Kubernetes-native governance model that already protects the human team.

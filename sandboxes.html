@@ -88,25 +88,30 @@
           <div class="l-container">
             <div class="home-section__header">
               <p class="t-overline">Datalab foundation</p>
-              <h2>Declare team resources with Datalab</h2>
+              <h2>What happens to your files when you replace a sandbox?</h2>
             </div>
             <div class="split-copy">
               <div>
                 <p class="section-lead">
-                  Datalab is a Kubernetes custom resource that declares a team’s
-                  virtual clusters, services, and session storage. Platform
-                  settings control the allowed images, networks, and resources.
+                  Jane saves a map to a workspace volume and stops her sandbox.
+                  She can open the map in a new sandbox that mounts the same
+                  volume.
                 </p>
                 <p>
-                  This example declares a virtual cluster and an analysis
-                  volume. A client starts the sandbox separately through the
-                  cluster’s Kubernetes API and mounts the volume for workspace
-                  files.
+                  The team’s Datalab requests a virtual Kubernetes cluster and a
+                  2&nbsp;GiB volume named <code>analysis</code>. The binding
+                  makes that volume available as a persistent volume claim (PVC)
+                  in the <code>demo</code> namespace of <code>vc0</code>.
+                </p>
+                <p>
+                  Jane’s client starts each sandbox separately through the
+                  virtual cluster’s API. The new Pod mounts the
+                  <code>analysis</code> claim and reads the saved file.
                 </p>
                 <a
                   class="home-text-link"
-                  href="https://github.com/versioneer-tech/provider-datalab/blob/main/docs/how-to-guides/sandboxes.md"
-                  >Read the Provider Datalab documentation</a
+                  href="https://provider-datalab.versioneer.at/latest/tutorials/first-workload/"
+                  >Save a file and replace the Pod</a
                 >
               </div>
               <div class="code-panel">
@@ -118,24 +123,30 @@ metadata:
   namespace: workspace
 spec:
   users: [jane, jim]
+  volumes:
+    analysis:
+      storage: 2Gi
   vclusters:
-    vc0: {}
-  sessions:
-    - name: analysis
-      vcluster: vc0
-      namespace: demo
-      pvcSize: 2Gi</code></pre>
+    vc0:
+      volumeBindings:
+        - name: analysis
+          target:
+            namespace: demo
+            name: analysis</code></pre>
                 <a
-                  href="https://github.com/versioneer-tech/provider-datalab/blob/main/examples/base/003-lab.yaml"
-                  >Source: Provider Datalab example</a
+                  href="https://github.com/versioneer-tech/provider-datalab/blob/1.0.0/examples/base/003-lab.yaml#L20-L31"
+                  >Adapted from the Provider Datalab 1.0 example</a
                 >
               </div>
             </div>
             <p class="section-note">
-              A session creates a persistent volume claim (PVC), a request for
-              storage. A sandbox must mount it to use it. Removing the session
-              or its parent resources can also remove storage; plan retention
-              before deletion.
+              The workspace keeps the volume when you remove a Pod or the volume
+              binding. Removing the volume from the Datalab deletes the host
+              claim. Back up files you need before
+              <a
+                href="https://provider-datalab.versioneer.at/latest/how-to-guides/volumes/#remove-storage"
+                >removing storage</a
+              >.
             </p>
           </div>
         </section>

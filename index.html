@@ -6,7 +6,7 @@
     <title>Earth observation platforms and benchmarks | Versioneer</title>
     <meta
       name="description"
-      content="We build geospatial data platforms in your cloud and design benchmarks for AI experiments. We use independent data to test assumptions people and agents make."
+      content="We build geospatial data platforms in your cloud and design benchmarks to help you decide what to delegate to AI agents and when to review their conclusions."
     />
     <link rel="canonical" href="https://versioneer.at/" />
     <meta property="og:type" content="website" />
@@ -16,7 +16,7 @@
     />
     <meta
       property="og:description"
-      content="We build geospatial data platforms in your cloud and design benchmarks for AI experiments. We use independent data to test assumptions people and agents make."
+      content="We build geospatial data platforms in your cloud and design benchmarks to help you decide what to delegate to AI agents and when to review their conclusions."
     />
     <meta property="og:url" content="https://versioneer.at/" />
     <meta
@@ -48,9 +48,15 @@
                 >
               </h1>
               <p class="page-intro__lead">
-                When you and an AI agent agree, how do you know you’re right? We
-                design benchmarks and bring in independent data to test the
-                assumptions behind your answers.
+                Can your team safely delegate an investigation to an AI
+                agent?<br />
+                How would you know when its conclusions deserve further
+                scrutiny?
+              </p>
+              <p class="hero-offer">
+                We help you choose the data, design experiments and set
+                evaluation criteria. We build the infrastructure to repeat those
+                checks when your data or agent changes.
               </p>
               <div class="homepage-actions">
                 <a
@@ -73,179 +79,29 @@
             <img src="./connected-earth.png" alt="" />
           </figure>
         </section>
-        <section class="home-section" id="benchmarks">
-          <div class="l-container">
+        <section class="home-section">
+          <div class="l-container" id="benchmarks">
             <div class="home-section__header">
               <p class="t-overline">Benchmark studies</p>
               <h2>Start with one report and two editions of the data</h2>
             </div>
             <div class="split-copy">
               <p class="section-lead">
-                Pick a figure your team publishes every year. We’ll trace it
-                back to its source and check what it measures. We can supply
-                independent data layers, such as aerial photos matched to the
-                places and dates in your report.
+                When you and an agent agree, how do you know you’re right? We
+                trace a figure in your report back to its source and look for
+                independent evidence that could change the answer.
               </p>
               <div>
                 <p>
-                  Together we decide what counts as a correct answer and which
-                  evidence to set aside for the final check. We run your method
-                  and the agent’s alternative on the same inputs. You get the
-                  test cases and a comparison you can repeat, including
-                  failures, runtime and cost.
+                  We turn your team’s review criteria into checks for each run.
+                  You see how your method and the agent’s compare on the same
+                  inputs, including failures, runtime and cost.
                 </p>
-                <a class="home-text-link" href="benchmarks.html"
-                  >See what a benchmark study includes</a
+                <a class="home-text-link" href="benchmarks.html#vienna"
+                  >See how we test a claim</a
                 >
               </div>
             </div>
-            <details class="study-example">
-              <summary>See how we checked one field in Vienna</summary>
-              <div class="split-copy vienna-example" id="vienna">
-                <div>
-                  <h3>Was this greenhouse new in 2023?</h3>
-                  <p class="section-lead">
-                    In 2023, Vienna’s growers reported greenhouse vegetables on
-                    72 hectares that were blank on the previous year’s parcel
-                    map. Earlier maps accounted for 11.3 of those hectares. We
-                    checked one plot in Simmering that was missing from all
-                    eight maps from 2015 to 2022.
-                  </p>
-                </div>
-                <figure class="field-map">
-                  <fieldset>
-                    <legend>Field declarations</legend>
-                    <input type="radio" name="map-year" id="year-2015" />
-                    <label for="year-2015">2015</label>
-                    <input type="radio" name="map-year" id="year-2022" />
-                    <label for="year-2022">2022</label>
-                    <input
-                      type="radio"
-                      name="map-year"
-                      id="year-2023"
-                      checked
-                    />
-                    <label for="year-2023">2023</label>
-                    <input type="checkbox" id="outlines" checked />
-                    <label for="outlines">Outlines</label>
-                    <div class="field-map__view">
-                      <img
-                        class="in-2015"
-                        src="images/simmering/simmering-2015.webp"
-                        loading="lazy"
-                        width="704"
-                        height="544"
-                        alt="A roof covers the marked spot in the 2015 aerial photograph."
-                      />
-                      <img
-                        class="in-2022-photo"
-                        src="images/simmering/simmering-2022.webp"
-                        loading="lazy"
-                        width="704"
-                        height="544"
-                        alt="A roof covers the same spot in the 2022 aerial photograph."
-                      />
-                      <img
-                        class="outlines in-2015"
-                        src="images/simmering/declarations-2015.svg"
-                        loading="lazy"
-                        width="704"
-                        height="544"
-                        alt=""
-                      />
-                      <img
-                        class="outlines in-2022"
-                        src="images/simmering/declarations-2022.svg"
-                        loading="lazy"
-                        width="704"
-                        height="544"
-                        alt=""
-                      />
-                      <img
-                        class="outlines in-2023"
-                        src="images/simmering/declarations-2023.svg"
-                        loading="lazy"
-                        width="704"
-                        height="544"
-                        alt=""
-                      />
-                      <svg viewBox="0 0 704 544" aria-hidden="true">
-                        <circle
-                          cx="433"
-                          cy="270.9"
-                          r="10"
-                          fill="white"
-                          stroke="#10201f"
-                          stroke-width="4"
-                        />
-                      </svg>
-                      <span class="field-map__date"
-                        >Aerial photo
-                        <span class="in-2015">2015</span>
-                        <span class="in-2022-photo">2022</span>
-                      </span>
-                    </div>
-                    <output for="year-2015 year-2022 year-2023">
-                      <span class="in-2015"
-                        >2015 · No declaration at the dot</span
-                      >
-                      <span class="in-2022"
-                        >2022 · No declaration at the dot</span
-                      >
-                      <span class="in-2023"
-                        >2023 · Greenhouse vegetables at the dot · 1.26 ha</span
-                      >
-                    </output>
-                    <div class="field-map__key">
-                      <span>Greenhouse vegetables</span>
-                      <span>Other declarations</span>
-                    </div>
-                  </fieldset>
-                  <figcaption>
-                    Aerial photos from the
-                    <a
-                      href="https://www.wien.gv.at/stadtplanung/orthofoto-daten-beziehen"
-                      >City of Vienna</a
-                    >
-                    (Stadt Wien – data.wien.gv.at). Outlines adapted from
-                    Agrarmarkt Austria and, for 2015, the European Commission
-                    Joint Research Centre’s EuroCropsV2 via
-                    <a href="https://source.coop/ftw/harmonized-field-data/at"
-                      >Fields of the World</a
-                    >,
-                    <a href="https://creativecommons.org/licenses/by/4.0/"
-                      >CC BY 4.0</a
-                    >.
-                  </figcaption>
-                </figure>
-                <div>
-                  <p>
-                    Switch between 2022 and 2023. The yellow outline at the
-                    white dot comes and goes. We’ve kept the aerial photo the
-                    same so you can see what changed in the records.
-                  </p>
-                  <p>
-                    Now try 2015. There’s already a roof. The first declaration
-                    we found here came eight years later. We can’t tell whether
-                    anyone replaced the roof in between.
-                  </p>
-                  <p>
-                    To pass our test, a person or an agent would have to show
-                    how they calculated the 72 hectares and explain why the maps
-                    can’t tell us how much was built.
-                  </p>
-                  <div class="inline-links">
-                    <a href="blog.html?post=2026-12-19-vienna-parcels"
-                      >Read the investigation</a
-                    >
-                    <a
-                      href="https://package-r.versioneer.at/latest/usecases/vienna-parcels/#check-the-greenhouse-against-an-earlier-photo"
-                      >Check the parcel yourself</a
-                    >
-                  </div>
-                </div>
-              </div>
-            </details>
           </div>
         </section>
         <section class="home-section home-section--muted" id="workflow">

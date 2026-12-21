@@ -75,8 +75,10 @@
               <p>
                 The
                 <a href="sandboxes.html#foundation">Datalab custom resource</a>
-                declares team resources, virtual clusters, and session storage
-                in Kubernetes.
+                declares workspace members, virtual clusters and named volumes.
+                A binding makes a named volume available as a persistent volume
+                claim in a virtual cluster. The client starts the sandbox
+                separately and configures its Pod to mount the claim.
               </p>
               <h2>Follow the execution loop</h2>
               <p>
@@ -108,17 +110,13 @@ execution.stop()</code></pre>
                 <a href="guide-repeatable-runs.html">run record</a>.
               </p>
               <p>
-                Saved files can be reused by a new sandbox. Running processes
-                stop with the old one; they cannot resume from a source
-                revision.
-              </p>
-              <p>
-                For a concrete deployment example, read the
+                A replacement sandbox can read files on the same volume.
+                Processes stop with the original sandbox. In the
                 <a
-                  href="https://github.com/versioneer-tech/provider-datalab/blob/main/docs/how-to-guides/sandboxes.md"
-                  >Provider Datalab sandbox guide</a
-                >. It explains how to start a sandbox, send files and commands,
-                and reuse session storage after replacing the workload.
+                  href="https://provider-datalab.versioneer.at/latest/tutorials/first-workload/"
+                  >Provider Datalab tutorial</a
+                >, you write a file, replace the Pod and read the file from the
+                new Pod.
               </p>
               <p>
                 For process and file API details, see the upstream
