@@ -50,10 +50,11 @@
               <p class="t-overline">Earth observation and geospatial data</p>
               <h1>We test changes to <span>your data pipeline</span></h1>
               <p class="page-intro__lead">
-                We compare new code from your team or an AI agent with the
-                version you run today. We check both on your data, including the
-                cases you can’t afford to get wrong. You get a report on what
-                changed and tests you can run again.
+                We use your data to compare new code from your team or an AI
+                agent with the version you run today. Both versions can make the
+                same mistake, so together we choose an independent check for the
+                cases that matter most. You get a report on what changed and
+                tests you can run again.
               </p>
               <p class="hero-offer">
                 We also
@@ -68,7 +69,7 @@
                   >Discuss a benchmark</a
                 ><a
                   class="c-button c-button--secondary c-button--negative"
-                  href="benchmarks.html"
+                  href="benchmarks.html#study"
                   >What a study includes</a
                 >
               </div>
@@ -109,10 +110,10 @@
               </table>
               <p>
                 We ran each method locally six times. The fastest one missed all
-                68 readings for one parcel.
+                68 readings for one parcel and one of six for another.
               </p>
               <a class="home-text-link" href="benchmarks.html#processing"
-                >Why one pixel belongs to two fields →</a
+                >How one field lost its sixth reading →</a
               >
             </figure>
           </div>
@@ -139,14 +140,14 @@
             <div>
               <p>
                 We’re building a workspace where you choose which data and
-                results to share. Your team agrees on a budget and checks. Each
-                of you can bring your own AI agent and try a different method in
-                a separate environment.
+                results to share. You set a budget for each experiment and
+                decide which checks it must pass. Each of you can bring your own
+                AI agent and try a different method in a separate environment.
               </p>
               <p>
                 After those environments are gone, your colleague should still
-                be able to open the failed run, see why one field got five
-                readings instead of six and test their code on that same field.
+                be able to open the failed run, see why that field got five
+                readings instead of six and test their code on the same field.
               </p>
               <p>
                 Our Model Context Protocol (MCP) server will connect those
@@ -264,9 +265,9 @@
                 <h2>The infrastructure we build in public</h2>
                 <p>
                   A partner needs three satellite images to repeat your test.
-                  How do you share them without opening the whole archive? We
-                  build these tools in public so you can inspect how they handle
-                  access and use them on your own platform.
+                  How do you share them without opening the whole archive? You
+                  can inspect how our open source tools handle access and use
+                  them on your own platform.
                 </p>
                 <p>
                   <a
@@ -302,16 +303,12 @@
                 aria-label="Practical guides"
               >
                 <h3>Practical guides</h3>
-                <p>
-                  Keep the code and configuration in Git, including changes from
-                  an agent. Record the data version or save a snapshot. Link
-                  both versions to the command, environment, results and checks
-                  for each run.
-                </p>
                 <a href="guide-remote-execution.html">Run code remotely</a>
                 <a href="guide-worktrees.html">Use separate Git worktrees</a>
                 <a href="guide-benchmarks.html">Design a benchmark</a>
-                <a href="guide-repeatable-runs.html">Repeat a recorded run</a>
+                <a href="guide-repeatable-runs.html"
+                  >Repeat a run with the same code and data</a
+                >
                 <a href="knowledge.html">All guides and background →</a>
               </nav>
             </div>
@@ -340,17 +337,17 @@
                 </p>
                 <a
                   class="home-text-link"
-                  href="blog/2026-05-19-from-object-uploads-to-product-transactions-in-eo-data.html"
+                  href="blog/2026-05-19-from-object-uploads-to-product-transactions-in-eo-data.html#12-versions-should-reuse-unchanged-content"
                   >See the comparison and our proposal</a
                 >
               </div>
               <div>
                 <h3>Sharing the results with one partner</h3>
                 <p>
-                  On the
+                  In the
                   <a
-                    href="https://eoepca.readthedocs.io/projects/workspace/en/latest/"
-                    >EOEPCA workspace demo</a
+                    href="https://eoepca.readthedocs.io/projects/workspace/en/latest/getting-started/02-share-enhanced-vienna-rgb/"
+                    >EOEPCA sharing example</a
                   >, we tested who could find and download three processed
                   satellite images. We tried the same link with two accounts.
                   Bob got the image. The server denied Eric’s request.

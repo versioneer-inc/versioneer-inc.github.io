@@ -9414,7 +9414,12 @@ versioneer-header:has(+ versioneer-navbar:defined) {
   width: 100%;
 }
 
-/* Keep the linked run instructions in place while the parcel diagram loads. */
+/* Keep linked sections in place while the figures above them load. */
+.blog-figure
+  img[src^="/blog/images/2026-05-19-from-object-uploads-to-product-transactions-in-eo-data-slide-"] {
+  aspect-ratio: auto 1225 / 646;
+}
+
 .blog-figure img[src="/blog/images/2026-12-21-parcel-overlap.svg"] {
   aspect-ratio: auto 1200 / 630;
 }
