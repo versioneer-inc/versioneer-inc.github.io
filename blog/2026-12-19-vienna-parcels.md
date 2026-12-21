@@ -301,6 +301,14 @@ That’s what the [Cloud-Native Geospatial community](https://cloudnativegeo.org
 has made possible. The archive stays where it is. You can take what
 you need, check it locally and publish your own slice.
 
+Think we picked the wrong years for wheat? Ask an agent to try
+three different years on the same 4,292 hectares and show you how
+much the answer changes. It can do that without fetching another
+byte from the Austrian archive.
+
+When it costs so little to try another comparison, we can afford
+to question more of our assumptions.
+
 ## What travels with the file?
 
 Our vineyard in the 2019 catalogue carries a date in July 2018.
