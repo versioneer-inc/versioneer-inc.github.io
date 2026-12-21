@@ -199,6 +199,9 @@ from **2.62 hectares** in 2015 to **2.58** in 2026. What changed
 was how many parcels carried wheat. There were 450 at the start
 and 271 at the end.
 
+**Vienna appears to be losing its wheat fields. But is it losing
+agricultural land, or are farmers simply growing something else?**
+
 ## Two walks in Donaustadt
 
 On a walk through Donaustadt in 2015 you pass a long, narrow field
@@ -210,13 +213,16 @@ Now look at the ten years you missed.
 
 ![Both visits show winter wheat. At the same spot in Donaustadt, seven of the ten intervening maps show other crops, including every year from 2021 through 2025.](blog/images/2026-12-19-vienna-parcels-donaustadt.svg)
 
-“They’re growing wheat _again_” would be closer. At the same spot,
-only five of the twelve maps say common winter wheat. Before it came
-back in 2026, five years went by with other crops.
+“They’re growing wheat _again_” would be closer. Only five of the
+twelve maps show common winter wheat at that spot.
 
-Was this an unusual field? Across Vienna we found **277 hectares**
-marked for common winter wheat in both 2015 and 2026. We couldn’t
-find a single patch that carried that exact label **every year**.
+That’s no surprise if you’re familiar with crop rotation. In 2024,
+for instance, the map shows soybeans here. The field still counts
+as farmland.
+
+Across Vienna we found **277 hectares** marked for common winter
+wheat in both 2015 and 2026. We couldn’t find a single patch that
+carried that exact label **every year**.
 
 For vines the picture was almost the reverse. Of the 503 hectares on
 the 2015 map, 481 carried the same label in 2026. A full 449 hectares
@@ -226,9 +232,9 @@ changed.
 ## Less wheat on the same ground
 
 Common winter wheat covered more ground than any other single crop on
-all twelve maps. Even so, it fell from 1,177 hectares in 2015 to 700
-in 2026. That’s a shift from nearly one hectare in four to one in
-seven. We counted durum wheat separately.
+all twelve maps. Even so, its area fell from 1,177 hectares in 2015
+to 700 in 2026, a drop of **477 hectares**. That’s a shift from nearly
+one hectare in four to one in seven. We counted durum wheat separately.
 
 ![Hectares for six crops from 2015 through 2026. Common winter wheat, winter rye and sugar beet declined. Winter barley and soybeans gained ground. Vineyard area levelled off after 2020.](blog/images/2026-12-19-vienna-parcels-crop-areas.svg)
 
@@ -236,21 +242,23 @@ Winter barley more than doubled its area. So did soybeans, although
 they peaked in 2021 at 310 hectares and ended at 202. Sugar beet fell
 from 230 hectares to 76.
 
-If a whole greenhouse can be missing from a map, couldn’t wheat fields
-disappear from the records too?
+Remember the greenhouse in Simmering? A whole plot can be missing
+from a map. How much of the drop in wheat would we still see if we
+compared exactly the same land every year?
 
 We laid the twelve maps on top of one another and kept only the land
 that appeared on **every single map**. That left 4,292 hectares. A field
 could change its crop, its name or the lines drawn through it. As long
 as someone reported that ground every year, it stayed in the comparison.
 
-On that same ground, common winter wheat went from **1,078 to 674
-hectares**. That accounts for 404 of the 477 hectares in the citywide
-decline, about **85%**. Most of the change happened in places we
-could follow all the way through.
+On that same ground, common winter wheat fell from **1,078 to 674
+hectares**. That’s 404 of the 477 hectares in the citywide decline.
+So about **85% of the drop** happened on land that growers still
+reported as farmland every year.
 
-To see how much depended on those two particular seasons, we
-averaged the first three years and the last three.
+With crops rotating, could we have picked two unusual years? We
+averaged the wheat area over the first three years and again over
+the last three, still on the same 4,292 hectares.
 
 ![On the same 4,292 hectares in Vienna, the area declared for common winter wheat averaged 1,043 hectares in 2015–2017 and 670 in 2024–2026, down 36%. Even the highest of the last three bars is below the lowest of the first three.](blog/images/2026-12-19-vienna-parcels-wheat.svg)
 
@@ -400,8 +408,11 @@ was our own story.
 [Try the evaluation on the Vienna data](https://package-r.versioneer.at/latest/usecases/vienna-parcels/#evaluate-an-answer-against-the-evidence).
 If your team publishes a similar figure every year,
 [bring Versioneer one report and two editions of the data](benchmarks.html).
-We can trace the figure back to its sources, agree what should stop
-publication and test an agent against the evidence your team uses.
+We can trace the figure back to its sources and agree what should
+stop publication. Then we can test whether an AI agent would spot
+what our editor saw in that first headline.
+
+The 37% is right. It answers the wrong question.
 
 ## Sources
 
