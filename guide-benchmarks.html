@@ -9,6 +9,12 @@
       content="Decide what would count as an improvement. Compare methods using the same inputs, clear output checks, and stated resource limits."
     />
     <link rel="canonical" href="https://versioneer.at/guide-benchmarks.html" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Versioneer blog"
+      href="/feed.xml"
+    />
     <meta property="og:type" content="website" />
     <meta
       property="og:title"
@@ -46,8 +52,9 @@
             <p class="t-overline">Knowledge / Practical guide</p>
             <h1>Design a useful benchmark</h1>
             <p class="page-intro__lead">
-              Decide what would count as an improvement. Compare methods using
-              the same inputs, clear output checks, and stated resource limits.
+              We wanted to process a satellite image faster. Our quickest
+              attempt lost a pixel from a six-pixel parcel. Here’s how to catch
+              that error before you choose a reader.
             </p>
             <a class="home-text-link" href="knowledge.html">All guides</a>
           </div>
@@ -57,71 +64,63 @@
             <article class="guide-content">
               <h2>Choose the comparison</h2>
               <p>
-                State the question, such as whether a new method can reduce
-                processing cost while preserving output quality. Choose a
-                baseline, the reference method for comparison. Define the result
-                that would justify selecting a different approach.
+                Start with the decision. For the
+                <a href="blog/2026-12-21-parcel-reads.html">Vienna experiment</a
+                >, we wanted to know which reader to try on a weekly job. Our
+                baseline read a rectangle for each parcel, then used the outline
+                to select pixels inside it. The alternatives read a block once
+                for several parcels.
               </p>
               <p>
-                Measure output quality, development effort, and execution
-                reliability separately. For example, lower startup time reduces
-                waiting but says nothing about output quality. Parallel trials
-                may finish sooner while using more compute.
+                For a change to qualify, it had to use less CPU time. The pixel
+                count and the sum of the readings had to match a separate
+                calculation for every parcel. Checking only the citywide sum
+                would let a reader put a pixel in the wrong field.
               </p>
               <h2>Record inputs and budget</h2>
               <p>
-                Record the code and configuration revision for the baseline and
-                each candidate. Use fixed input data versions or snapshots, with
-                the same selection and preprocessing. Record the version of the
-                evaluator, the code that checks the outputs, and its reference
-                data.
+                We used the same red band from 19 May 2026 and all 4,336 parcels
+                that fit inside the image. Each run used one GDAL thread, a 16
+                MiB block cache and the same local files. We timed six runs per
+                method, changing the order each round.
               </p>
               <p>
-                Keep inputs and preprocessing the same when testing code
-                changes. If data is the variable under test, state that. The
-                <a href="guide-repeatable-runs.html">run record guide</a>
-                connects these versions.
-              </p>
-              <p>
-                Set limits before development starts. Record elapsed time,
-                compute use, model calls, and the number of trials, including
-                trials that run at the same time. Count failed attempts against
-                the budget too.
+                If your team pays per request, count requests at the storage
+                service. One call to the reader can fetch several blocks or find
+                them all in memory. If agent development is part of the cost,
+                set a budget for trials, compute and model calls. Include failed
+                and parallel attempts.
               </p>
               <h2>Select and check candidates</h2>
               <p>
-                Use validation results to improve candidates during development.
-                Then save the selected source revisions and run the final
-                evaluation without further edits. Keep final scoring and any
-                withheld answers outside the environment the agent can change.
+                The readers draw the parcels onto a pixel grid. To check them,
+                we tested the centre of each pixel against each relevant
+                outline. Open the list of
+                <a href="experiments/vienna/differences.csv">35 discrepancies</a
+                >. For the first parcel the expected count is six. A reader that
+                gives each pixel just one label returns five.
               </p>
               <p>
-                For methods learned from data, keep related observations
-                together when splitting development and final test data. Fit
-                preprocessing and choose thresholds using development data only.
-              </p>
-              <p>
-                Decide in advance what makes a run failed or invalid. If final
-                test results guide further edits, that test has become part of
-                development and no longer gives an independent check.
+                We used that finding to change the grouping. The same image can
+                now catch a repeat of that error. To find out whether the change
+                works elsewhere, reserve other scenes for a final test. Keep the
+                scoring code and withheld answers outside the agent’s control.
+                If you tune a method on those scenes, choose fresh ones for the
+                final test.
               </p>
               <h2>Report results and limits</h2>
               <p>
-                Include baseline results, valid candidates, failed attempts,
-                selected methods, resource use, uncertainty, and known limits.
-                Repeat measured runs where variation matters. State whether
-                input preparation, transfers, cold starts, and caches are
-                included.
+                Inspect the
+                <a href="experiments/vienna/runs.csv">run records</a> and the
+                <a href="experiments/vienna/replay.csv">second set of timings</a
+                >. The original reader’s median time nearly doubled. Report the
+                range as well as the median. Include failures, cancellations,
+                missing inputs and any cases you couldn’t resolve.
               </p>
               <p>
-                Include cases with missing inputs, cancelled runs, and
-                unresolved results in the totals. A comparison based only on
-                completed cases can hide where a method or service fails to
-                help.
-              </p>
-              <p>
-                Keep a separate record for each execution, including any changes
-                to input versions, random seeds, or resource settings.
+                The timer started after we downloaded the files and projected
+                the outlines. For a delivery deadline, start the clock when the
+                image arrives and stop when the report reaches its destination.
               </p>
               <h3>When comparing execution services</h3>
               <p>
@@ -135,7 +134,7 @@
                 <a href="guide-repeatable-runs.html">run record checklist</a>
                 and
                 <a
-                  href="blog.html?post=2026-05-19-from-object-uploads-to-product-transactions-in-eo-data"
+                  href="blog/2026-05-19-from-object-uploads-to-product-transactions-in-eo-data.html"
                   >data product versions and publication states</a
                 >
                 to keep the comparison repeatable and its inputs consistent.

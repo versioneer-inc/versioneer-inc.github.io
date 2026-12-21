@@ -11,7 +11,9 @@ preview = "versioneer_site.preview:main"
 
 [dependency-groups]
 dev = [
+  "markdown-it-py>=4.0.0",
   "pre-commit>=4.2.0",
+  "pyyaml>=6.0.2",
 ]
 
 [build-system]

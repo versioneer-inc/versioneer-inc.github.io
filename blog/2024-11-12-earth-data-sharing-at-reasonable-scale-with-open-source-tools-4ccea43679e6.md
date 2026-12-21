@@ -1,7 +1,8 @@
 ---
 date: 2024-11-12
 title: "Earth Data Sharing at Reasonable Scale with Open Source Tools"
-description: "TL;DR: Efficiently sharing earth data products at a reasonable scale should be possible relying on familiar concepts and open-source tools - not another complex platform."
+description: "Browse remote folders, select a subset and share an Earth observation collection using open source tools."
+image: blog/images/2024-11-12-earth-cover.png
 tags: "data-management, data-versioning, earth-observation"
 origin_url: https://medium.com/@stefan.achtsnit_41940/earth-data-sharing-at-reasonable-scale-with-open-source-tools-4ccea43679e6
 origin_title: Medium

@@ -1,7 +1,7 @@
 ---
 date: 2025-10-01
 title: "Building Data Supply Chains with Lego Bricks: Why Earth Observation Needs Composable Infrastructure"
-description: "Earth Observation has always been about scale. Petabytes of satellite imagery, countless sensor streams, and the ever-growing demand to turn raw data into actionable products...."
+description: "One team owns a bucket. Another needs to read it. Follow the request and the owner’s grant through a Crossplane configuration."
 tags: "supply-chain-data, crossplane, composable-infrastructure"
 image: blog/images/2025-10-01-building-data-supply-chains-with-lego-bricks-why-earth-observation-needs-composable-infrastructure-38600b920bb6-1.png
 origin_url: https://medium.com/@stefan.achtsnit_41940/building-data-supply-chains-with-lego-bricks-why-earth-observation-needs-composable-infrastructure-38600b920bb6
@@ -10,7 +10,7 @@ origin_title: Medium
 
 # Building Data Supply Chains with Lego Bricks: Why Earth Observation Needs Composable Infrastructure
 
-![](blog/images/2025-10-01-building-data-supply-chains-with-lego-bricks-why-earth-observation-needs-composable-infrastructure-38600b920bb6-1.png)
+![](/blog/images/2025-10-01-building-data-supply-chains-with-lego-bricks-why-earth-observation-needs-composable-infrastructure-38600b920bb6-1.png)
 
 Earth Observation has always been about scale. Petabytes of satellite imagery, countless sensor streams, and the ever-growing demand to turn raw data into actionable products. But for many teams, the real bottleneck isn't access to the satellites or sensors. It's the **plumbing**-how data is stored, shared, governed, and reused across groups.
 
@@ -150,7 +150,7 @@ How would you check the result? With the ocean team's credentials, reading a sea
 
 This approach means Earth Observation platforms such as [EOxHub Workspaces](https://hub.eox.at), developed by our colleagues at EOX, can scale effectively. Every new project, every new team doesn't start from zero. They inherit a reliable, declarative system that lets them focus on science and data, not infrastructure.
 
-![](blog/images/2025-10-01-building-data-supply-chains-with-lego-bricks-why-earth-observation-needs-composable-infrastructure-38600b920bb6-2.png)
+![](/blog/images/2025-10-01-building-data-supply-chains-with-lego-bricks-why-earth-observation-needs-composable-infrastructure-38600b920bb6-2.png)
 
 ## Building the Future of EO Collaboration
 

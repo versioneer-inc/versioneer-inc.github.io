@@ -1,7 +1,7 @@
 ---
 date: 2026-01-28
 title: "Earth Observation Has a Processing Problem-But Not the One We Think"
-description: "Compute is no Longer the Limiting Factor. Coordination Is. For a long time, I was convinced that the main bottleneck in Earth Observation was simply compute. If only we had..."
+description: "What slows a satellite processing job down when there is plenty of compute? Follow the handoffs between data, tasks and teams."
 tags: "data-processing, data-mesh, earth-observation, data-orchestration"
 image: blog/images/2026-01-28-earth-observation-has-a-processing-problem-but-not-the-one-we-think-5deefe3ae47e-1.png
 origin_url: https://medium.com/@stefan.achtsnit_41940/earth-observation-has-a-processing-problem-but-not-the-one-we-think-5deefe3ae47e
@@ -10,7 +10,7 @@ origin_title: Medium
 
 # Earth Observation Has a Processing Problem-But Not the One We Think
 
-![](blog/images/2026-01-28-earth-observation-has-a-processing-problem-but-not-the-one-we-think-5deefe3ae47e-1.png)
+![](/blog/images/2026-01-28-earth-observation-has-a-processing-problem-but-not-the-one-we-think-5deefe3ae47e-1.png)
 _Compute is no Longer the Limiting Factor. Coordination Is._
 
 For a long time, I was convinced that the main bottleneck in Earth Observation was simply compute. If only we had bigger clusters, more storage, and easier access to the cloud, everything else would fall into place. That belief shaped an entire generation of EO engineering. Without the luxury of an always-available HPC system, I gradually moved in the cloud from carefully curated machines and shared clusters to elastic cloud infrastructure-from pets to cattle, from local NFS shares to virtually unlimited object storage, from hand-written bash scripts to distributed frameworks.
@@ -45,7 +45,7 @@ There is another layer that often goes unnoticed. In structured data engineering
 
 This idea has proven so valuable that the industry is now pushing it even further. Beyond versioned tables, there are significant investments into making [full database forking and cloning](https://neon.com/blog/practical-guide-to-database-branching) a first-class primitive as well. Modern data platforms increasingly support instant copies of entire databases or environments for testing, experimentation, or customer-specific variants. Instead of exporting and re-importing data, teams simply branch the whole system state and work in isolation.
 
-EO workflows rarely have that luxury. We still tend to treat object storage as a pile of files. Intermediate results are overwritten, derived products drift silently, and reproducing last quarter's output often means hoping nothing changed in the meantime. For science this is [inconvenient](blog.html?post=2025-10-31-towards-a-pragmatic-storage-ecosystem-for-earth-sciences-71f9bbeda5b8). For operations it is unacceptable. This is why concepts such as content-addressed storage, deduplication, bucket versioning, and data forking are becoming more relevant. Systems like LakeFS or DVC bring Git-like semantics to large binary assets, allowing raster cubes and derived products to be snapshotted and branched just like code or tables. Once you have that, experimentation stops being risky and trust increases dramatically.
+EO workflows rarely have that luxury. We still tend to treat object storage as a pile of files. Intermediate results are overwritten, derived products drift silently, and reproducing last quarter's output often means hoping nothing changed in the meantime. For science this is [inconvenient](/blog/2025-10-31-towards-a-pragmatic-storage-ecosystem-for-earth-sciences-71f9bbeda5b8.html). For operations it is unacceptable. This is why concepts such as content-addressed storage, deduplication, bucket versioning, and data forking are becoming more relevant. Systems like LakeFS or DVC bring Git-like semantics to large binary assets, allowing raster cubes and derived products to be snapshotted and branched just like code or tables. Once you have that, experimentation stops being risky and trust increases dramatically.
 
 ## Where EO often gets stuck
 

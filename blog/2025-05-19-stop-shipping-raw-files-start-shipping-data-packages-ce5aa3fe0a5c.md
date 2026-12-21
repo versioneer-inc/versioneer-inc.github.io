@@ -1,7 +1,7 @@
 ---
 date: 2025-05-19
 title: "Stop shipping raw files. Start shipping data packages."
-description: "Ever struggled to grant fine-grained access to your data lake or S3 bucket? Data supply chains need more than downloads. Move beyond credentials-data distribution shouldn't be a..."
+description: "Can the tools that distribute container images also deliver a versioned dataset to a processing job?"
 tags: "layered-data-storage, supply-chain-data, oci-artifacts"
 image: blog/images/2025-05-19-stop-shipping-raw-files-start-shipping-data-packages-ce5aa3fe0a5c-1.png
 origin_url: https://medium.com/@stefan.achtsnit_41940/stop-shipping-raw-files-start-shipping-data-packages-ce5aa3fe0a5c
@@ -10,7 +10,7 @@ origin_title: Medium
 
 # Stop shipping raw files. Start shipping data packages.
 
-![](blog/images/2025-05-19-stop-shipping-raw-files-start-shipping-data-packages-ce5aa3fe0a5c-1.png)
+![](/blog/images/2025-05-19-stop-shipping-raw-files-start-shipping-data-packages-ce5aa3fe0a5c-1.png)
 
 Ever struggled to grant fine-grained access to your data lake or S3 bucket?
 **Data supply chains need more than downloads.** Move beyond credentials-data distribution shouldn't be a permission problem.

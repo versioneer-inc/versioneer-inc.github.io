@@ -2,7 +2,7 @@
 date: 2026-12-19
 title: "Are Vienna’s fields getting smaller?"
 description: "Twelve years of Vienna’s farm maps show how parcel records change and where common winter wheat lost ground."
-image: "blog/images/2026-12-19-vienna-parcels-headlines.svg"
+image: "blog/images/2026-12-19-vienna-parcels-simmering.jpg"
 tags: "earth-observation, geospatial, agriculture"
 origin_title: LinkedIn
 origin_url: https://www.linkedin.com/pulse/viennas-fields-getting-smaller-stefan-achtsnit-8lqse
@@ -10,7 +10,7 @@ origin_url: https://www.linkedin.com/pulse/viennas-fields-getting-smaller-stefan
 
 # Are Vienna’s fields getting smaller?
 
-![Vienna’s parcel maps span 2015–2026. Both drafts compare the farm survey years 2016 and 2023. “Vienna’s fields shrink by 37%.” The figure measures area per parcel record. “Vienna’s farms grow by 48%.” The average covers only farms specialising in field crops.](blog/images/2026-12-19-vienna-parcels-headlines.svg)
+![Vienna’s parcel maps span 2015–2026. Both drafts compare the farm survey years 2016 and 2023. “Vienna’s fields shrink by 37%.” The figure measures area per parcel record. “Vienna’s farms grow by 48%.” The average covers only farms specialising in field crops.](/blog/images/2026-12-19-vienna-parcels-headlines.svg)
 
 Vienna is famous for its music and museums. If you picture farming
 here, you might think of the vineyards and the city’s
@@ -71,7 +71,7 @@ You can try this with a pencil. Trace the purple vineyard on the
 left, in Döbling in the north of Vienna. Give the narrow strip on
 the right an outline of its own. Draw two more lines through the vines.
 
-![One parcel in 2019 became four in 2020. Together the purple shapes cover the same 6.54 hectares in Döbling.](blog/images/2026-12-19-vienna-parcels-dobling.svg)
+![One parcel in 2019 became four in 2020. Together the purple shapes cover the same 6.54 hectares in Döbling.](/blog/images/2026-12-19-vienna-parcels-dobling.svg)
 
 You’ve just cut the average parcel size by **75%**, from 6.54 hectares
 to 1.64. You could still walk the same path around the vines.
@@ -82,7 +82,7 @@ One outline became four. Together they still enclosed **6.54 hectares**.
 When we measured that same vineyard in the catalogue, we got
 **13.87 hectares**. How could we be out by so much?
 
-![The blue rectangle around the vineyard covers 13.87 hectares. The actual purple parcel inside it covers 6.54.](blog/images/2026-12-19-vienna-parcels-vineyard-area.svg)
+![The blue rectangle around the vineyard covers 13.87 hectares. The actual purple parcel inside it covers 6.54.](/blog/images/2026-12-19-vienna-parcels-vineyard-area.svg)
 
 For this entry the catalogue draws a box around the vineyard.
 Measure that box and you take in all the white space as well. The
@@ -100,7 +100,7 @@ and you can spot the mistake.
 From 2015 to 2026, Vienna’s map went from 3,797 records to 5,817.
 Two years account for more than the entire increase.
 
-![Parcel counts rose 53.2% from 2015 to 2026, mostly in two jumps. The area they covered fell by 3.7%.](blog/images/2026-12-19-vienna-parcels-parcels-and-area.svg)
+![Parcel counts rose 53.2% from 2015 to 2026, mostly in two jumps. The area they covered fell by 3.7%.](/blog/images/2026-12-19-vienna-parcels-parcels-and-area.svg)
 
 For five years the count barely moved. It jumped in 2020 and again
 in 2023. In both years the area on the map **grew**.
@@ -152,7 +152,7 @@ The white dot marks the same spot in all three views. The first
 photograph is from 2015. The other two views use **the same 2022
 photograph**, with the 2023 parcel outline added on the right.
 
-![Simmering from above. A roof covers the marked spot in both 2015 and 2022. On the same 2022 photo, a yellow line shows the parcel recorded for greenhouse vegetables in 2023.](blog/images/2026-12-19-vienna-parcels-simmering.jpg)
+![Simmering from above. A roof covers the marked spot in both 2015 and 2022. On the same 2022 photo, a yellow line shows the parcel recorded for greenhouse vegetables in 2023.](/blog/images/2026-12-19-vienna-parcels-simmering.jpg)
 
 The first entry for this spot, in 2023, covers 1.26 hectares and
 says “greenhouse vegetables”. A roof stood there by 2015.
@@ -178,7 +178,7 @@ that dropped off the map.
 
 ## Where Vienna grows its food
 
-![Vienna’s 2026 parcels. Purple vineyards cluster in the north, gold wheat fields in the east and south, and green parcels for greenhouse vegetables in Simmering.](blog/images/2026-12-19-vienna-parcels-vienna.svg)
+![Vienna’s 2026 parcels. Purple vineyards cluster in the north, gold wheat fields in the east and south, and green parcels for greenhouse vegetables in Simmering.](/blog/images/2026-12-19-vienna-parcels-vienna.svg)
 
 The dots mark the three places we followed. Nearly half the purple
 vineyard area is in Döbling. Across Vienna the area marked for vines
@@ -211,7 +211,7 @@ the outline on the map has barely moved. You might tell a friend,
 
 Now look at the ten years you missed.
 
-![Both visits show winter wheat. At the same spot in Donaustadt, seven of the ten intervening maps show other crops, including every year from 2021 through 2025.](blog/images/2026-12-19-vienna-parcels-donaustadt.svg)
+![Both visits show winter wheat. At the same spot in Donaustadt, seven of the ten intervening maps show other crops, including every year from 2021 through 2025.](/blog/images/2026-12-19-vienna-parcels-donaustadt.svg)
 
 “They’re growing wheat _again_” would be closer. Only five of the
 twelve maps show common winter wheat at that spot.
@@ -236,7 +236,7 @@ all twelve maps. Even so, its area fell from 1,177 hectares in 2015
 to 700 in 2026, a drop of **477 hectares**. That’s a shift from nearly
 one hectare in four to one in seven. We counted durum wheat separately.
 
-![Hectares for six crops from 2015 through 2026. Common winter wheat, winter rye and sugar beet declined. Winter barley and soybeans gained ground. Vineyard area levelled off after 2020.](blog/images/2026-12-19-vienna-parcels-crop-areas.svg)
+![Hectares for six crops from 2015 through 2026. Common winter wheat, winter rye and sugar beet declined. Winter barley and soybeans gained ground. Vineyard area levelled off after 2020.](/blog/images/2026-12-19-vienna-parcels-crop-areas.svg)
 
 Winter barley more than doubled its area. So did soybeans, although
 they peaked in 2021 at 310 hectares and ended at 202. Sugar beet fell
@@ -260,7 +260,7 @@ With crops rotating, could we have picked two unusual years? We
 averaged the wheat area over the first three years and again over
 the last three, still on the same 4,292 hectares.
 
-![On the same 4,292 hectares in Vienna, the area declared for common winter wheat averaged 1,043 hectares in 2015–2017 and 670 in 2024–2026, down 36%. Even the highest of the last three bars is below the lowest of the first three.](blog/images/2026-12-19-vienna-parcels-wheat.svg)
+![On the same 4,292 hectares in Vienna, the area declared for common winter wheat averaged 1,043 hectares in 2015–2017 and 670 in 2024–2026, down 36%. Even the highest of the last three bars is below the lowest of the first three.](/blog/images/2026-12-19-vienna-parcels-wheat.svg)
 
 Even the highest of the last three bars falls well short of the
 lowest of the first three. The average fell from 1,043 hectares
@@ -290,7 +290,7 @@ part of Austria each section might cover. If a whole section lies west
 of Vienna, we can skip it. The server lets us [read parts of a file](https://guide.cloudnativegeo.org/glossary.html#http-range-request)
 over an ordinary web connection.
 
-![We read about two bytes in every hundred from the Austrian files. The national maps total 8.48 GB. We read 172 MB to create a 15.7 MB file for Vienna.](blog/images/2026-12-19-vienna-parcels-download.svg)
+![We read about two bytes in every hundred from the Austrian files. The national maps total 8.48 GB. We read 172 MB to create a 15.7 MB file for Vienna.](/blog/images/2026-12-19-vienna-parcels-download.svg)
 
 For **all of Vienna** we read 172 MB. We cut the shapes at the city
 boundary and kept the crop names and links to the sources. The result
@@ -345,7 +345,7 @@ We used five satellite views of the Donaustadt field in 2026.
 We measured greenness with the normalised difference vegetation index
 (NDVI), which compares reflected red and near-infrared light.
 
-![Five satellite readings for the same Donaustadt field in 2026. Greenness rose from 0.34 in March to 0.90 in April and May, then fell to 0.18 in June and 0.13 in July.](blog/images/2026-12-19-vienna-parcels-season.svg)
+![Five satellite readings for the same Donaustadt field in 2026. Greenness rose from 0.34 in March to 0.90 in April and May, then fell to 0.18 in June and 0.13 in July.](/blog/images/2026-12-19-vienna-parcels-season.svg)
 
 Remember the blue rectangle around the vineyard? Here a rectangle
 told us which part of each image to fetch, just 26 pixels wide and 68
@@ -415,7 +415,7 @@ was our own story.
 
 [Try the evaluation on the Vienna data](https://package-r.versioneer.at/latest/usecases/vienna-parcels/#evaluate-an-answer-against-the-evidence).
 If your team publishes a similar figure every year,
-[bring Versioneer one report and two editions of the data](benchmarks.html).
+[bring Versioneer one report and two editions of the data](/benchmarks.html).
 We can trace the figure back to its sources and agree what should
 stop publication. Then we can test whether an AI agent would spot
 what our editor saw in that first headline.

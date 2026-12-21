@@ -7161,14 +7161,6 @@ textarea {
     padding-bottom: 1.6rem;
   }
 }
-.c-menu__close {
-  position: absolute;
-  top: 2.4rem;
-  right: 3.2rem;
-  font-size: 2.4rem;
-  line-height: 0;
-  z-index: 2;
-}
 .c-menu__bubble {
   position: absolute;
   top: -50vmin;
@@ -7524,22 +7516,24 @@ b {
   transition-timing-function: ease;
   transition-delay: 0s;
   background-color: #3a5a40;
+  padding: 0.8rem 1.6rem;
+}
+.c-menu .l-list {
+  margin-block: auto;
+  overflow-y: auto;
+  padding: 0.8rem;
 }
 .c-menu .c-nav-link {
   display: block;
   font-size: 2rem;
-  padding-top: 1.6rem;
-  padding-bottom: 1.6rem;
+  padding-block: clamp(0.8rem, 3vh, 1.6rem);
 }
 .c-menu__close {
-  position: absolute;
-  top: auto;
-  bottom: 6.4rem;
-  left: 50%;
-  right: auto;
-  transform: translateX(-50%);
-  width: 6.4rem;
-  height: 6.4rem;
+  align-self: flex-end;
+  flex-shrink: 0;
+  width: 4.8rem;
+  height: 4.8rem;
+  padding: 0;
   border-radius: 100rem;
   display: flex;
   align-items: center;
@@ -7548,6 +7542,7 @@ b {
   background-color: #344e41;
 }
 #site-header {
+  background-color: #344e41;
   transition-property: all;
   transition-duration: 0.25s;
   transition-timing-function: ease;
@@ -7557,7 +7552,6 @@ b {
   left: 0;
   right: 0;
   z-index: 99999;
-  transform: translateY(64px);
 }
 #site-header.is-gone {
   transition-property: all;
@@ -7574,16 +7568,6 @@ b {
   position: fixed;
   transform: translateY(0);
   background-color: #344e41;
-}
-#site-header.is-sticky .c-header {
-  padding-top: 2.4rem;
-  padding-bottom: 2.4rem;
-}
-@media (min-width: 45em) {
-  #site-header.is-sticky .c-header {
-    padding-top: 3.2rem;
-    padding-bottom: 3.2rem;
-  }
 }
 body.logged-in #site-header.is-sticky {
   transform: translateY(46px);
@@ -8489,14 +8473,12 @@ p,
   letter-spacing: 0;
 }
 
-.versioneer-header {
-  background-color: #344e41;
-  border-color: #588157;
+versioneer-header:has(+ versioneer-navbar:defined) {
+  display: none;
 }
 
 #site-header .c-header {
-  padding-top: 3.2rem;
-  padding-bottom: 3.2rem;
+  padding-block: 1.6rem;
 }
 
 #site-header.is-sticky {
@@ -8504,9 +8486,12 @@ p,
   border-bottom: 0.1rem solid rgba(218, 215, 205, 0.14);
 }
 
-#site-header.is-sticky .c-header {
-  padding-top: 2.4rem;
-  padding-bottom: 2.4rem;
+.c-header .c-nav {
+  margin-right: 0;
+}
+
+.c-header .c-nav-link {
+  font-size: 1.6rem;
 }
 
 .c-header .c-brand a {
@@ -8515,22 +8500,17 @@ p,
 }
 
 .c-header .c-brand__logo {
-  display: none;
-  height: 3.8rem;
+  display: block;
+  height: 4.8rem;
   object-fit: contain;
   object-position: left center;
   width: auto;
 }
 
-#site-header.is-sticky .c-brand__title {
+.c-header .c-brand__title {
   display: none;
 }
 
-#site-header.is-sticky .c-brand__logo {
-  display: block;
-}
-
-.c-header .c-brand__title,
 .c-header .l-list__item.current-menu-item .c-nav-link {
   color: #f5f1e7 !important;
 }
@@ -8691,7 +8671,6 @@ p,
   background: #10201f;
   padding-bottom: 7.2rem;
   padding-top: 7.2rem;
-  scroll-margin-top: 11rem;
 }
 
 .home-section--intro {
@@ -9139,90 +9118,80 @@ p,
   min-height: 100vh;
 }
 
-.blog-hero {
-  background:
-    linear-gradient(90deg, rgba(16, 32, 31, 0.98), rgba(16, 32, 31, 0.76)),
-    url("../working-with-earth-data.png") center / cover;
-  padding-bottom: 5.6rem;
-  padding-top: 16rem;
+.blog-shell.l-container {
+  max-width: 92rem;
+  padding-block: 12.8rem 7rem;
 }
 
-.blog-hero h1 {
-  font-size: 4rem;
-  line-height: 1.08;
-  max-width: 82rem;
-}
-
-.blog-hero__lead {
-  color: #dce6d7 !important;
-  font-size: 1.9rem;
-  line-height: 1.55;
-  max-width: 76rem;
-}
-
-.blog-shell {
-  background: #10201f;
-  padding-bottom: 9.6rem;
-  padding-top: 6.4rem;
-}
-
-.blog-layout {
-  align-items: start;
-  display: grid;
-  gap: 3.2rem;
-  grid-template-columns: 1fr;
-}
-
-.blog-index {
-  background: rgba(245, 241, 231, 0.045);
-  border: 0.1rem solid rgba(200, 215, 195, 0.18);
-  border-radius: 0.8rem;
-  padding: 2rem;
-}
-
-.blog-post-list {
-  display: grid;
-  gap: 0.8rem;
-}
-
-.blog-post-list a {
-  border: 0.1rem solid rgba(200, 215, 195, 0.16);
-  border-radius: 0.6rem;
-  color: #dce6d7;
-  display: block;
-  font-size: 1.35rem;
-  font-weight: 700;
-  line-height: 1.35;
-  padding: 1.1rem 1.2rem;
-}
-
-.blog-post-list__date {
-  color: #e7b75f;
-  display: block;
-  font-size: 1.05rem;
-  font-weight: 800;
-  line-height: 1.3;
-  margin-bottom: 0.35rem;
-}
-
-.blog-post-list__title {
-  display: block;
-}
-
-.blog-post-list a:hover,
-.blog-post-list a.is-active {
-  border-color: rgba(231, 183, 95, 0.55);
-  color: #e7b75f;
-}
-
-.blog-post {
-  min-width: 0;
-}
-
-.blog-post h2 {
-  font-size: 3.8rem;
+.blog-shell h1 {
+  font-size: clamp(3rem, 4vw, 4.6rem);
   line-height: 1.12;
-  margin-bottom: 1.6rem;
+  margin: 0 0 1.6rem;
+  text-wrap: balance;
+}
+
+.blog-back {
+  color: #e7b75f;
+  display: inline-block;
+  font-size: 1.6rem;
+  margin-bottom: 2rem;
+  padding-block: 0.6rem;
+}
+
+.blog-shell a:focus-visible {
+  outline: 2px solid #e7b75f;
+  outline-offset: 4px;
+}
+
+.blog-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.8rem 2rem;
+}
+
+.blog-heading h1,
+.blog-heading .blog-back {
+  margin: 0;
+}
+
+.blog-archive {
+  margin: 3.2rem 0;
+}
+
+.blog-archive h2 {
+  font-size: 2.8rem;
+  margin: 5.6rem 0 2.4rem;
+}
+
+.blog-archive a {
+  border-top: 1px solid #49604f;
+  color: #c8d7c3;
+  display: grid;
+  font-size: 1.7rem;
+  gap: 0.8rem 2rem;
+  line-height: 1.55;
+  padding: 2.4rem 0;
+  text-decoration: none;
+}
+
+.blog-archive time {
+  color: #e7b75f;
+  font-size: 1.4rem;
+}
+
+.blog-archive strong {
+  color: #f5f1e7;
+  font-size: 2.2rem;
+  line-height: 1.25;
+}
+
+.blog-archive a:hover strong,
+.blog-archive a:focus strong,
+.blog-back:hover {
+  color: #e7b75f;
+  text-decoration: underline;
 }
 
 .blog-post__meta,
@@ -9244,14 +9213,10 @@ p,
   color: #f0c979;
 }
 
-.blog-post__divider {
-  border-top: 0.1rem solid rgba(200, 215, 195, 0.2);
-  margin: 3.2rem 0;
-}
-
 .blog-content {
   color: #c8d7c3;
-  max-width: 82rem;
+  margin: 3.2rem 0;
+  overflow-wrap: anywhere;
 }
 
 .blog-content > p:first-child em {
@@ -9449,6 +9414,11 @@ p,
   width: 100%;
 }
 
+/* Keep the linked run instructions in place while the parcel diagram loads. */
+.blog-figure img[src="/blog/images/2026-12-21-parcel-overlap.svg"] {
+  aspect-ratio: auto 1200 / 630;
+}
+
 .blog-figure figcaption {
   border-top: 0.1rem solid rgba(200, 215, 195, 0.14);
   color: #9fb6a2;
@@ -9458,13 +9428,13 @@ p,
   padding-top: 1rem;
 }
 
-.blog-figure:has(> img[src="blog/images/2026-12-20-vienna-may.jpg"]) {
+.blog-figure:has(> img[src="/blog/images/2026-12-20-vienna-may.jpg"]) {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   position: relative;
 }
 
-.blog-figure:has(> img[src="blog/images/2026-12-20-vienna-may.jpg"])
+.blog-figure:has(> img[src="/blog/images/2026-12-20-vienna-may.jpg"])
   figcaption
   > strong:first-child {
   background: #173436;
@@ -9479,16 +9449,11 @@ p,
   position: absolute;
 }
 
-.blog-figure:has(> img[src="blog/images/2026-12-20-vienna-may.jpg"])
+.blog-figure:has(> img[src="/blog/images/2026-12-20-vienna-may.jpg"])
   figcaption
   > strong:first-child::before {
   content: "☑︎" / "";
   margin-inline-end: 0.35em;
-}
-
-.blog-error {
-  color: #f0c979 !important;
-  font-size: 1.6rem;
 }
 
 @media (min-width: 45em) {
@@ -9516,8 +9481,12 @@ p,
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .blog-hero h1 {
-    font-size: 5.2rem;
+  .blog-archive a {
+    grid-template-columns: 12rem 1fr;
+  }
+
+  .blog-archive time {
+    grid-row: 1 / 3;
   }
 
   .home-lifecycle {
@@ -9553,15 +9522,6 @@ p,
 
   .home-audience {
     flex-direction: column;
-  }
-
-  .blog-layout {
-    grid-template-columns: minmax(22rem, 30rem) minmax(0, 1fr);
-  }
-
-  .blog-index {
-    position: sticky;
-    top: 12rem;
   }
 
   .home-capability-map {
@@ -9616,11 +9576,6 @@ p,
 }
 
 @media (max-width: 44.99em) {
-  #site-header .c-header {
-    padding-top: 2.4rem;
-    padding-bottom: 2.4rem;
-  }
-
   .homepage-hero {
     min-height: 0;
     padding-bottom: 4.8rem;
@@ -9666,24 +9621,6 @@ p,
   .home-yaml__code {
     font-size: 1.14rem;
     max-height: 42rem;
-    padding: 1.6rem;
-  }
-
-  .blog-hero {
-    padding-top: 12rem;
-  }
-
-  .blog-hero h1,
-  .blog-post h2 {
-    font-size: 3.2rem;
-  }
-
-  .blog-shell {
-    padding-bottom: 5.6rem;
-    padding-top: 4.8rem;
-  }
-
-  .blog-index {
     padding: 1.6rem;
   }
 

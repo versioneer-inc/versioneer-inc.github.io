@@ -1,7 +1,8 @@
 ---
 date: 2026-09-04
 title: "Platform Reliability and Remediation Operations: From Alert to Recovery"
-description: "A practical operating model for Kubernetes service health, incident investigation, controlled remediation, recovery verification, and learning."
+description: "How to investigate an alert, choose a recovery action and check that users can reach the service again."
+image: blog/images/2026-09-04-reliability-cover.png
 tags: "kubernetes, platform-operations, reliability, incident-response, gitops"
 ---
 
@@ -19,7 +20,7 @@ keeps the trigger, context, action result, and verification together.
 
 This guide is for platform operators who respond to service degradation and
 restore service. The
-[platform operations overview](blog.html?post=2026-09-03-platform-operations)
+[platform operations overview](/blog/2026-09-03-platform-operations.html)
 explains how this discipline relates to Security Operations and Lifecycle and
 Continuity Operations. This guide describes a realistic starting point built
 from deployed monitoring, alerting, dashboards, logs, synthetic checks, and
@@ -353,11 +354,11 @@ resolved alert without user-facing recovery evidence does not pass.
 ## Continue the Series
 
 - Start with the
-  [platform operations overview](blog.html?post=2026-09-03-platform-operations).
+  [platform operations overview](/blog/2026-09-03-platform-operations.html).
 - Review
-  [Platform Security Operations](blog.html?post=2026-09-03-security-operations).
+  [Platform Security Operations](/blog/2026-09-03-security-operations.html).
 - Continue with
-  [Platform Lifecycle and Continuity Operations](blog.html?post=2026-09-05-platform-lifecycle-and-continuity-operations).
+  [Platform Lifecycle and Continuity Operations](/blog/2026-09-05-platform-lifecycle-and-continuity-operations.html).
 
 ## About Versioneer's Platform Operations
 

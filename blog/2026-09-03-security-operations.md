@@ -1,9 +1,9 @@
 ---
 date: 2026-09-03
 title: "Platform Security Operations: From Controls to Evidence"
-description: "A practical Kubernetes security operations blueprint connecting CIS Level 1, Kyverno, Trivy, Falco, identity, observability, and evidence."
+description: "Follow a Kubernetes workload from admission to runtime and see what Kyverno, Trivy and Falco can each tell the operator."
 tags: "kubernetes, platform-operations, security, kspm, gitops"
-image: blog/images/2026-09-03-security-control-paths.svg
+image: blog/images/2026-09-03-security-cover.png
 ---
 
 # Platform Security Operations: From Controls to Evidence
@@ -22,7 +22,7 @@ This guide is for platform operators who own security posture, prevention,
 detection, evidence, and response for Kubernetes. Security engineers can review
 the control design. Release reviewers can use the final section for sign-off.
 A short
-[platform operations overview](blog.html?post=2026-09-03-platform-operations)
+[platform operations overview](/blog/2026-09-03-platform-operations.html)
 explains how this discipline relates to Reliability and Remediation Operations
 and Lifecycle and Continuity Operations.
 
@@ -44,7 +44,7 @@ is difficult to configure, monitor, or justify.
 | How does a secret or certificate reach a workload?     | Sealed Secrets, External Secrets Operator (ESO), and cert-manager                                                            | During secret synchronization and certificate issue or renewal  | Controller state, Kubernetes resources, and error records                                              |
 | What needs a response?                                 | Grafana Alloy, Loki, Prometheus, Grafana, Alertmanager, and Keep                                                             | During normal operation and incidents                           | Detailed records, health metrics, dashboards, alerts, and response state                               |
 
-![Security control paths](blog/images/2026-09-03-security-control-paths.svg "Workload, runtime, request, and operator evidence paths in the platform security model.")
+![Security control paths](/blog/images/2026-09-03-security-control-paths.svg "Workload, runtime, request, and operator evidence paths in the platform security model.")
 
 The important difference is when each control works. Admission controls act
 before a workload change is accepted. Scanners inspect what is deployed.
@@ -437,11 +437,11 @@ green total without a current detailed record does not pass.
 ## Continue the Series
 
 - Start with the
-  [platform operations overview](blog.html?post=2026-09-03-platform-operations).
+  [platform operations overview](/blog/2026-09-03-platform-operations.html).
 - Continue with
-  [Platform Reliability and Remediation Operations](blog.html?post=2026-09-04-reliability-and-remediation-operations).
+  [Platform Reliability and Remediation Operations](/blog/2026-09-04-reliability-and-remediation-operations.html).
 - Explore
-  [Platform Lifecycle and Continuity Operations](blog.html?post=2026-09-05-platform-lifecycle-and-continuity-operations).
+  [Platform Lifecycle and Continuity Operations](/blog/2026-09-05-platform-lifecycle-and-continuity-operations.html).
 
 ## About Versioneer's Platform Operations
 

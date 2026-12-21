@@ -12,3 +12,12 @@ repos:
       - id: prettier
         files: "\\.(html|css|js|json|md|yaml|yml)$"
         args: [--write]
+
+  - repo: local
+    hooks:
+      - id: check-blog
+        name: Check generated blog pages and RSS feed
+        entry: uv run --locked python -m versioneer_site.blog --check
+        language: system
+        pass_filenames: false
+        files: '^(blog/|blog\.html$|feed\.xml$|versioneer_site/blog\.py$|pyproject\.toml$|uv\.lock$)'

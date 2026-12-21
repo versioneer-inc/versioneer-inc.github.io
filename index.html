@@ -3,20 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Earth observation platforms and benchmarks | Versioneer</title>
+    <title>Earth observation benchmarks and cloud platforms | Versioneer</title>
     <meta
       name="description"
-      content="We build geospatial data platforms in your cloud and design benchmarks to help you decide what to delegate to AI agents and when to review their conclusions."
+      content="We test changes to geospatial data pipelines, including code written by AI agents. We also build and run data platforms in your cloud."
     />
     <link rel="canonical" href="https://versioneer.at/" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Versioneer blog"
+      href="/feed.xml"
+    />
     <meta property="og:type" content="website" />
     <meta
       property="og:title"
-      content="Earth observation platforms and benchmarks | Versioneer"
+      content="Earth observation benchmarks and cloud platforms | Versioneer"
     />
     <meta
       property="og:description"
-      content="We build geospatial data platforms in your cloud and design benchmarks to help you decide what to delegate to AI agents and when to review their conclusions."
+      content="We test changes to geospatial data pipelines, including code written by AI agents. We also build and run data platforms in your cloud."
     />
     <meta property="og:url" content="https://versioneer.at/" />
     <meta
@@ -42,63 +48,140 @@
           <div class="l-container hero-content">
             <div>
               <p class="t-overline">Earth observation and geospatial data</p>
-              <h1>
-                We build and run<br />data platforms<br /><span
-                  >in your cloud</span
-                >
-              </h1>
+              <h1>We test changes to <span>your data pipeline</span></h1>
               <p class="page-intro__lead">
-                Can your team safely delegate an investigation to an AI
-                agent?<br />
-                How would you know when its conclusions deserve further
-                scrutiny?
+                We compare new code from your team or an AI agent with the
+                version you run today. We check both on your data, including the
+                cases you can’t afford to get wrong. You get a report on what
+                changed and tests you can run again.
               </p>
               <p class="hero-offer">
-                We help you choose the data, design experiments and set
-                evaluation criteria. We build the infrastructure to repeat those
-                checks when your data or agent changes.
+                We also
+                <a href="sandboxes.html"
+                  >build and run data platforms in your cloud</a
+                >.
               </p>
               <div class="homepage-actions">
                 <a
                   class="c-button c-button--primary"
-                  href="mailto:info@versioneer.at?subject=Platform%20engineering"
-                  >Discuss your project</a
+                  href="mailto:info@versioneer.at?subject=Benchmark%20study"
+                  >Discuss a benchmark</a
                 ><a
                   class="c-button c-button--secondary c-button--negative"
-                  href="#benchmarks"
-                  >How we test results</a
+                  href="benchmarks.html"
+                  >What a study includes</a
                 >
               </div>
-              <div class="hero-services" aria-label="Services">
-                <a href="sandboxes.html">Sandbox setup and operation</a>
-                <a href="benchmarks.html">Benchmark studies</a>
-              </div>
             </div>
+            <figure class="vienna-result">
+              <figcaption>
+                <span class="t-overline">Vienna · 4,336 parcels</span>
+                The fastest code missed pixels in 35 parcels
+              </figcaption>
+              <table>
+                <caption>
+                  Three ways to read the same satellite image
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Method</th>
+                    <th scope="col">Parcels with errors</th>
+                    <th scope="col">Median time</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">One window per parcel</th>
+                    <td>0</td>
+                    <td>4.20 s</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">One label per pixel</th>
+                    <td><strong>35</strong></td>
+                    <td>0.28 s</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Separate overlap layers</th>
+                    <td>0</td>
+                    <td>0.39 s</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>
+                We ran each method locally six times. The fastest one missed all
+                68 readings for one parcel.
+              </p>
+              <a class="home-text-link" href="benchmarks.html#processing"
+                >Why one pixel belongs to two fields →</a
+              >
+            </figure>
           </div>
           <figure class="homepage-hero__background" aria-hidden="true">
             <img src="./connected-earth.png" alt="" />
           </figure>
         </section>
+        <section class="home-section home-section--muted" id="reproducibility">
+          <div class="l-container split-copy">
+            <div>
+              <p class="t-overline">Product in development</p>
+              <h2>A shared workspace for investigations</h2>
+              <p class="section-lead">
+                You can
+                <a
+                  href="blog/2026-12-21-parcel-reads.html#try-it-on-the-same-parcels"
+                  >repeat the Vienna test</a
+                >
+                on a laptop. Now a colleague wants to try a fourth method on a
+                year of private satellite images. How do you give them the same
+                test and access to just the images they need?
+              </p>
+            </div>
+            <div>
+              <p>
+                We’re building a workspace where you choose which data and
+                results to share. Your team agrees on a budget and checks. Each
+                of you can bring your own AI agent and try a different method in
+                a separate environment.
+              </p>
+              <p>
+                After those environments are gone, your colleague should still
+                be able to open the failed run, see why one field got five
+                readings instead of six and test their code on that same field.
+              </p>
+              <p>
+                Our Model Context Protocol (MCP) server will connect those
+                agents to a team workspace in your cloud, called a
+                <a href="#datalab">Datalab</a>.
+              </p>
+            </div>
+          </div>
+        </section>
         <section class="home-section">
           <div class="l-container" id="benchmarks">
             <div class="home-section__header">
-              <p class="t-overline">Benchmark studies</p>
-              <h2>Start with one report and two editions of the data</h2>
+              <p class="t-overline">Checking a report before publication</p>
+              <h2>Did Vienna build 72 hectares of greenhouses?</h2>
             </div>
             <div class="split-copy">
               <p class="section-lead">
-                When you and an agent agree, how do you know you’re right? We
-                trace a figure in your report back to its source and look for
-                independent evidence that could change the answer.
+                In 2023, Vienna’s growers reported greenhouse vegetables on 72
+                hectares that were blank on the previous year’s map. A 2015
+                aerial photo already shows a roof on one of those plots in
+                Simmering.
               </p>
               <div>
                 <p>
-                  We turn your team’s review criteria into checks for each run.
-                  You see how your method and the agent’s compare on the same
-                  inputs, including failures, runtime and cost.
+                  When we sat down to write a test for an AI agent, we spotted a
+                  gap in
+                  <a href="blog/2026-12-19-vienna-parcels.html"
+                    >our own investigation</a
+                  >. We’d only looked that far back for one plot. We checked
+                  seven more maps for the whole city and found that
+                  <strong>11.3 of those 72 hectares</strong> had appeared in the
+                  records before. We still don’t know how much was built.
                 </p>
                 <a class="home-text-link" href="benchmarks.html#vienna"
-                  >See how we test a claim</a
+                  >Compare the maps in Simmering</a
                 >
               </div>
             </div>
@@ -107,25 +190,29 @@
         <section class="home-section home-section--muted" id="workflow">
           <div class="l-container">
             <div class="home-section__header">
-              <p class="t-overline">Remote execution</p>
+              <p class="t-overline">Platform engineering and operation</p>
               <h2>Run the code where the data lives</h2>
             </div>
             <div class="execution-grid">
               <div>
                 <p class="section-lead">
-                  We set up and operate sandboxes in your cloud so your team can
-                  test code against a satellite archive without copying the data
-                  to a laptop.
+                  In Simmering we needed more evidence. For a vineyard in
+                  Döbling, our agent needed less access than we’d planned.
                 </p>
                 <p>
-                  Your agent sends code to a sandbox and gets the results back.
-                  Before the first run, we check which files and services the
-                  code could reach. In our
-                  <a href="blog.html?post=2026-12-20-on-your-behalf"
-                    >five-minute access test</a
-                  >, a token for setting up a notebook would have let an agent
-                  read an unrelated database password. We kept the token to
-                  ourselves.
+                  The
+                  <a href="blog/2026-12-20-on-your-behalf.html"
+                    >five-minute token we tested</a
+                  >
+                  would have let the agent read an unrelated database password.
+                  To write a notebook comparing the vineyard outlines with a
+                  satellite image, it only needed two public links.
+                </p>
+                <p>
+                  For a private archive, we set up and run temporary
+                  environments called sandboxes in your cloud. Your application
+                  or agent sends code to a sandbox. Together we check which
+                  files it can read and what it can send back.
                 </p>
                 <a class="home-text-link" href="sandboxes.html"
                   >Sandbox setup and operation</a
@@ -158,82 +245,36 @@
                     <div>
                       <span class="diagram-label">Save ↓</span>
                       <strong>Results and run record</strong>
-                      <span>Storage with the retention you need</span>
+                      <span>Files saved outside the sandbox</span>
                     </div>
                   </div>
                 </div>
                 <figcaption>
-                  The sandbox reads large inputs from storage. Keep source
-                  revisions, data versions, and saved results for later runs.
+                  When the sandbox stops, your team can still inspect the files
+                  you saved.
                 </figcaption>
               </figure>
             </div>
           </div>
         </section>
-        <section class="home-section" id="reproducibility">
-          <div class="l-container">
-            <div class="home-section__header">
-              <p class="t-overline">What we’re building</p>
-              <h2>A benchmark your team can share</h2>
-              <p>
-                We’re building a Model Context Protocol (MCP) server to connect
-                your own AI agent to a Datalab, a workspace in your cloud. The
-                goal is for colleagues to share the same test, run their
-                experiments separately and repeat the comparison when next
-                year’s data arrives.
-              </p>
-            </div>
-            <div class="repro-grid">
-              <article>
-                <span class="step-number">01 / Source</span>
-                <h3>Keep the code behind each result</h3>
-                <p>
-                  Save the code, configuration and dependency files for each run
-                  in Git. Separate worktrees let you try one change while a
-                  colleague works on another.
-                </p>
-                <a class="home-text-link" href="guide-worktrees.html"
-                  >Track separate approaches</a
-                >
-              </article>
-              <article>
-                <span class="step-number">02 / Data</span>
-                <h3>Keep the maps that went into it</h3>
-                <p>
-                  Record the dataset version or take a snapshot. When a
-                  publisher corrects a map, you can rerun the same code on both
-                  editions and see what changed.
-                </p>
-                <a
-                  class="home-text-link"
-                  href="blog.html?post=2026-05-19-from-object-uploads-to-product-transactions-in-eo-data"
-                  >Keep data and catalogue versions consistent</a
-                >
-              </article>
-            </div>
-            <p class="section-note">
-              The run record adds the command, environment, outputs, and checks.
-              <a href="guide-repeatable-runs.html">See the record checklist</a>.
-            </p>
-          </div>
-        </section>
-        <section class="home-section home-section--muted" id="datalab">
+        <section class="home-section" id="datalab">
           <div class="l-container">
             <div class="split-copy">
               <div>
-                <h2>Our open source software</h2>
+                <h2>The infrastructure we build in public</h2>
                 <p>
-                  A partner who needs three satellite images can have read
-                  access to one folder. You keep your storage keys. You can set
-                  this up yourself with the tools we maintain.
+                  A partner needs three satellite images to repeat your test.
+                  How do you share them without opening the whole archive? We
+                  build these tools in public so you can inspect how they handle
+                  access and use them on your own platform.
                 </p>
                 <p>
                   <a
                     href="https://provider-datalab.versioneer.at/latest/overview/"
                     >Provider Datalab</a
                   >
-                  sets up team workspaces with storage, databases and virtual
-                  Kubernetes clusters.
+                  sets up the storage, databases and virtual Kubernetes clusters
+                  for a Datalab.
                   <a
                     href="https://workspace-r.versioneer.at/latest/workspace-management/"
                     >workspaceR</a
@@ -241,15 +282,13 @@
                   lets teams manage those resources through a dashboard and API.
                 </p>
                 <p>
-                  With
+                  Share just the folder your partner needs through
                   <a
                     href="https://package-r.versioneer.at/latest/how-to-guides/share-and-preview-data/"
                     >packageR</a
-                  >
-                  you can inspect the files in object storage and share the
-                  folder. A catalogue should also
+                  >. You keep your storage keys. The catalogue should
                   <a
-                    href="blog.html?post=2026-09-09-stac-should-explain-data-access-without-guesswork"
+                    href="blog/2026-09-09-stac-should-explain-data-access-without-guesswork.html"
                     >tell readers how to access the images</a
                   >.
                 </p>
@@ -263,6 +302,12 @@
                 aria-label="Practical guides"
               >
                 <h3>Practical guides</h3>
+                <p>
+                  Keep the code and configuration in Git, including changes from
+                  an agent. Record the data version or save a snapshot. Link
+                  both versions to the command, environment, results and checks
+                  for each run.
+                </p>
                 <a href="guide-remote-execution.html">Run code remotely</a>
                 <a href="guide-worktrees.html">Use separate Git worktrees</a>
                 <a href="guide-benchmarks.html">Design a benchmark</a>
@@ -275,51 +320,51 @@
         <section class="home-section home-section--muted" id="about">
           <div class="l-container">
             <div class="home-section__header">
-              <p class="t-overline">Working with Versioneer</p>
-              <h2>From setup to daily operation</h2>
+              <p class="t-overline">About Versioneer</p>
+              <h2>Publishing data and sharing results</h2>
             </div>
             <div class="split-copy">
               <div>
-                <p class="section-lead">
-                  We configure storage and identity connections, set up
-                  execution environments, and operate the platform services that
-                  manage them. We use open source tools and your existing
-                  infrastructure.
+                <h3>Keeping two editions available</h3>
+                <p>
+                  In our work on
+                  <a href="https://earthcode.esa.int/">EarthCODE</a>, we
+                  compared two editions of an Earth System Data Cube. Each
+                  listed 83,172 objects in storage. Only 19 of the 42 variables
+                  had changed.
                 </p>
                 <p>
-                  Your team keeps control of its infrastructure, data, and
-                  access decisions.
+                  We proposed a way for publishers to keep both editions
+                  available without copying the unchanged data. We presented the
+                  design to the European Space Agency.
                 </p>
-              </div>
-              <div>
-                <h3>Experience with Earth Observation data</h3>
-                <p>
-                  Our work with EOX, EarthCODE, and EOEPCA covers data
-                  processing, metadata, validation, and publication.
-                </p>
-                <div class="inline-links">
-                  <a href="https://eox.at">EOX</a
-                  ><a href="https://earthcode.esa.int/">EarthCODE</a
-                  ><a href="https://eoepca.org/">EOEPCA</a>
-                </div>
                 <a
                   class="home-text-link"
-                  href="blog.html?post=2026-09-03-platform-operations"
-                  >Read about platform operations</a
+                  href="blog/2026-05-19-from-object-uploads-to-product-transactions-in-eo-data.html"
+                  >See the comparison and our proposal</a
                 >
               </div>
-            </div>
-            <div class="engagement-row">
-              <p>
-                <strong>What would you like to improve?</strong><br />
-                Tell us how you do it today and what a better result would look
-                like.
-              </p>
-              <a
-                class="c-button c-button--primary"
-                href="mailto:info@versioneer.at?subject=Platform%20engineering"
-                >Discuss your project</a
-              >
+              <div>
+                <h3>Sharing the results with one partner</h3>
+                <p>
+                  On the
+                  <a
+                    href="https://eoepca.readthedocs.io/projects/workspace/en/latest/"
+                    >EOEPCA workspace demo</a
+                  >, we tested who could find and download three processed
+                  satellite images. We tried the same link with two accounts.
+                  Bob got the image. The server denied Eric’s request.
+                </p>
+                <p>
+                  The original scenes were public. With the processing script,
+                  Eric could reproduce all three images byte for byte.
+                </p>
+                <a
+                  class="home-text-link"
+                  href="blog/2026-12-20-on-your-behalf.html#what-bob-gets-when-alice-shares-an-image"
+                  >See what the access check protected</a
+                >
+              </div>
             </div>
           </div>
         </section>

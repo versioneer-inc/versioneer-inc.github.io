@@ -1,7 +1,7 @@
 ---
 date: 2026-05-17
 title: "From Lego Bricks to Composable Governance: Why Agentic Data Platforms Need a Resource Model"
-description: "In the earlier post on building data supply chains with Lego bricks, we argued that Earth Observation does not only have a scale problem. It has a plumbing problem. Petabytes of..."
+description: "An agent asks for a workspace. Who approves it, limits its access and removes it when the task ends?"
 tags: "crossplane, composable-infrastructure, data-governance"
 image: blog/images/2026-05-17-from-lego-bricks-to-composable-governance-why-agentic-data-platforms-need-a-resource-model-8871e7b1f036-1.png
 origin_url: https://medium.com/@stefan.achtsnit_41940/from-lego-bricks-to-composable-governance-why-agentic-data-platforms-need-a-resource-model-8871e7b1f036
@@ -10,9 +10,9 @@ origin_title: Medium
 
 # From Lego Bricks to Composable Governance: Why Agentic Data Platforms Need a Resource Model
 
-![](blog/images/2026-05-17-from-lego-bricks-to-composable-governance-why-agentic-data-platforms-need-a-resource-model-8871e7b1f036-1.png)
+![](/blog/images/2026-05-17-from-lego-bricks-to-composable-governance-why-agentic-data-platforms-need-a-resource-model-8871e7b1f036-1.png)
 
-In the [earlier post](blog.html?post=2025-10-01-building-data-supply-chains-with-lego-bricks-why-earth-observation-needs-composable-infrastructure-38600b920bb6) on building data supply chains with Lego bricks, we argued that Earth Observation does not only have a scale problem. It has a plumbing problem. Petabytes of data, countless sensor streams, and increasingly capable processing environments are already available. The hard part is how data is stored, shared, governed, reused, and turned into dependable products across teams. The proposal was simple: stop rebuilding the same infrastructure patterns again and again, and start composing reusable building blocks instead. Storage, Data Labs, registries, providers, controllers, and compositions become the Lego bricks of a modern EO data supply chain.
+In the [earlier post](/blog/2025-10-01-building-data-supply-chains-with-lego-bricks-why-earth-observation-needs-composable-infrastructure-38600b920bb6.html) on building data supply chains with Lego bricks, we argued that Earth Observation does not only have a scale problem. It has a plumbing problem. Petabytes of data, countless sensor streams, and increasingly capable processing environments are already available. The hard part is how data is stored, shared, governed, reused, and turned into dependable products across teams. The proposal was simple: stop rebuilding the same infrastructure patterns again and again, and start composing reusable building blocks instead. Storage, Data Labs, registries, providers, controllers, and compositions become the Lego bricks of a modern EO data supply chain.
 
 That argument still stands. But something has changed since then. The next users of these building blocks will not only be researchers, engineers, data stewards, and platform teams. Increasingly, they will also be agents.
 
@@ -194,6 +194,6 @@ Both workloads can use the `analysis` volume. Alice can save a result, stop the 
 
 The platform can use RBAC to limit who may submit Jobs, admission policies to constrain which images they run, and resource quotas to bound consumption. The team still needs to check what each workload can reach. For example, can code that reads the monthly files also read the database credentials?
 
-That question is worth testing before handing a task to an agent. In a later [experiment with delegated access](blog.html?post=2026-12-20-on-your-behalf), a five-minute token for setting up a notebook also allowed access to an unrelated database Secret. We stopped at the permission check.
+That question is worth testing before handing a task to an agent. In a later [experiment with delegated access](/blog/2026-12-20-on-your-behalf.html), a five-minute token for setting up a notebook also allowed access to an unrelated database Secret. We stopped at the permission check.
 
 MCP gateways are useful when agents need governed access to external tools and APIs. But for platform capabilities we own, the stronger pattern is to model the capability as a resource, controlled from the outside by the same Kubernetes-native governance model that already protects the human team.

@@ -1,7 +1,7 @@
 ---
 date: 2024-12-30
 title: "Minimize ROT Data on All Levels"
-description: "The rapid growth of datasets often leads to unnecessary redundancy, which drains storage resources. While traditional deduplication methods are typically applied at the server..."
+description: "How Git LFS and DVC help teams avoid copying the same large files between laptops and remote storage."
 tags: "data-management, data-versioning"
 image: blog/images/2024-12-30-rot-all-levels-1.png
 origin_url: https://medium.com/@stefan.achtsnit_41940/minimize-rot-data-on-all-levels-9795eb1d98ef
@@ -10,7 +10,7 @@ origin_title: Medium
 
 # Minimize ROT Data on All Levels
 
-![](blog/images/2024-12-30-rot-all-levels-1.png)
+![](/blog/images/2024-12-30-rot-all-levels-1.png)
 
 **Note**: This blog post is part 2 of a 3-part series on practices to minimize ROT data in data-intensive domains like Earth Sciences.
 

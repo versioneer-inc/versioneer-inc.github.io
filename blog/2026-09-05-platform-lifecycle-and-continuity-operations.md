@@ -1,7 +1,8 @@
 ---
 date: 2026-09-05
 title: "Platform Lifecycle and Continuity Operations: From Release to Recovery"
-description: "How GitOps, immutable artifacts, support tracking, tested recovery, and complete decommissioning keep Kubernetes platforms supportable."
+description: "Track the software a cluster runs, test recovery from a backup and check what remains when you retire the service."
+image: blog/images/2026-09-05-platform-cover.png
 tags: "kubernetes, platform-operations, lifecycle-management, disaster-recovery, gitops"
 ---
 
@@ -20,7 +21,7 @@ reproducibility, audit, and configuration recovery.
 GitOps does not prove that a service works, restore application data, track all
 support dates, or make an incompatible data change reversible. Lifecycle and
 continuity operations add these missing controls. The
-[platform operations overview](blog.html?post=2026-09-03-platform-operations)
+[platform operations overview](/blog/2026-09-03-platform-operations.html)
 explains the boundary with Security Operations and Reliability and Remediation
 Operations.
 
@@ -178,11 +179,11 @@ deployment or backup job without a tested service outcome does not pass.
 ## Continue the Series
 
 - Start with the
-  [platform operations overview](blog.html?post=2026-09-03-platform-operations).
+  [platform operations overview](/blog/2026-09-03-platform-operations.html).
 - Review
-  [Platform Security Operations](blog.html?post=2026-09-03-security-operations).
+  [Platform Security Operations](/blog/2026-09-03-security-operations.html).
 - Review
-  [Platform Reliability and Remediation Operations](blog.html?post=2026-09-04-reliability-and-remediation-operations).
+  [Platform Reliability and Remediation Operations](/blog/2026-09-04-reliability-and-remediation-operations.html).
 
 ## About Versioneer's Platform Operations
 

@@ -1,7 +1,7 @@
 ---
 date: 2025-10-31
 title: "The Cost of Redundancy"
-description: "In the previous blog post, we explored how building a data ecosystem-rather than a single monolithic data platform-creates flexibility, scalability, and resilience. We argued..."
+description: "A second copy can protect against a failed disk or an accidental deletion. Which failures does each storage layer actually cover?"
 tags: "data-storage, data-redundancy"
 image: blog/images/2025-10-31-the-cost-of-redundancy-522874a985da-1.png
 origin_url: https://medium.com/@stefan.achtsnit_41940/the-cost-of-redundancy-522874a985da
@@ -10,13 +10,13 @@ origin_title: Medium
 
 # The Cost of Redundancy
 
-In the [previous blog post](blog.html?post=2025-10-31-towards-a-pragmatic-storage-ecosystem-for-earth-sciences-71f9bbeda5b8), we explored how building a data ecosystem-rather than a single monolithic data platform-creates flexibility, scalability, and resilience. We argued that storage design should start from how data assets are consumed, not merely how they are written. The proposed model consists of distinct layers, each optimized for its specific role within the data lifecycle. We also noted that different usage patterns-from long-term preservation to real-time analysis-demand varying levels of performance, accessibility, and durability guarantees.
+In the [previous blog post](/blog/2025-10-31-towards-a-pragmatic-storage-ecosystem-for-earth-sciences-71f9bbeda5b8.html), we explored how building a data ecosystem-rather than a single monolithic data platform-creates flexibility, scalability, and resilience. We argued that storage design should start from how data assets are consumed, not merely how they are written. The proposed model consists of distinct layers, each optimized for its specific role within the data lifecycle. We also noted that different usage patterns-from long-term preservation to real-time analysis-demand varying levels of performance, accessibility, and durability guarantees.
 
 Naturally, this raises a pragmatic question:
 
 > If data exists across multiple layers, does that mean we're paying for the same storage several times?
 
-![](blog/images/2025-10-31-the-cost-of-redundancy-522874a985da-1.png)
+![](/blog/images/2025-10-31-the-cost-of-redundancy-522874a985da-1.png)
 
 At first glance, this may seem inefficient. But in reality, **redundancy is not duplication-it's design**. Each layer provides a distinct set of guarantees, and what may appear to be the same data twice-or simply stored in a different format, such as losslessly compressed for archival-in fact reflects different responsibilities within the broader ecosystem.
 

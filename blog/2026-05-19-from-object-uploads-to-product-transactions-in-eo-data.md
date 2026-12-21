@@ -1,7 +1,7 @@
 ---
 date: 2026-05-19
 title: "From Object Uploads to Product Transactions in EO Data"
-description: "A narrative summary of our recent ESA and project initiative presentation on product-level transactions, EarthCODE publication gates, lakeFS-style Write-Audit-Publish workflows, and an EOEPCA Data Product Orchestrator building block."
+description: "Two versions of an Earth System Data Cube each exposed 83,172 objects. We proposed a way to publish changes while keeping both editions available."
 tags: "earth-observation, earthcode, eoepca, lakefs, composable-infrastructure"
 image: blog/images/2026-05-19-from-object-uploads-to-product-transactions-in-eo-data-slide-02.png
 ---
@@ -20,7 +20,7 @@ A product state is the moment where assets, metadata, indexes, validation output
 
 ## 1. The core problem
 
-![](blog/images/2026-05-19-from-object-uploads-to-product-transactions-in-eo-data-slide-02.png)
+![](/blog/images/2026-05-19-from-object-uploads-to-product-transactions-in-eo-data-slide-02.png)
 
 The first real slide put the issue plainly: **EO object storage needs product-level commits**.
 
@@ -42,7 +42,7 @@ Without that boundary, publication remains a sequence of object uploads with goo
 
 ## 2. S3 got better, but commits are still missing
 
-![](blog/images/2026-05-19-from-object-uploads-to-product-transactions-in-eo-data-slide-03.png)
+![](/blog/images/2026-05-19-from-object-uploads-to-product-transactions-in-eo-data-slide-03.png)
 
 The next slide was deliberately historical. S3 consistency has improved a lot. Strong read-after-write and list consistency removed many old surprises from cloud-native data work.
 
@@ -54,7 +54,7 @@ So the problem moved. It is no longer primarily "will the object appear?" It is 
 
 ## 3. COG and STAC already use a soft transaction
 
-![](blog/images/2026-05-19-from-object-uploads-to-product-transactions-in-eo-data-slide-04.png)
+![](/blog/images/2026-05-19-from-object-uploads-to-product-transactions-in-eo-data-slide-04.png)
 
 COG and STAC workflows already show how producers solve this informally.
 
@@ -73,7 +73,7 @@ That discipline works until the workflow becomes federated, automated, or repeat
 
 ## 4. Zarr makes the contract visible
 
-![](blog/images/2026-05-19-from-object-uploads-to-product-transactions-in-eo-data-slide-05.png)
+![](/blog/images/2026-05-19-from-object-uploads-to-product-transactions-in-eo-data-slide-05.png)
 
 Zarr makes the multi-object nature of EO products impossible to ignore.
 
@@ -85,7 +85,7 @@ The slide used monthly vegetation signals as the example, but the point is gener
 
 ## 5. Rechunking is not just copying
 
-![](blog/images/2026-05-19-from-object-uploads-to-product-transactions-in-eo-data-slide-06.png)
+![](/blog/images/2026-05-19-from-object-uploads-to-product-transactions-in-eo-data-slide-06.png)
 
 Rechunking makes the version problem sharper.
 
@@ -103,7 +103,7 @@ So rechunking is a product version event. It changes the published state of the 
 
 ## 6. EarthCODE adds governance to publication
 
-![](blog/images/2026-05-19-from-object-uploads-to-product-transactions-in-eo-data-slide-07.png)
+![](/blog/images/2026-05-19-from-object-uploads-to-product-transactions-in-eo-data-slide-07.png)
 
 The EarthCODE part of the presentation changed the language from storage mechanics to governance.
 
@@ -117,7 +117,7 @@ In other words: publication is a governance step, not merely the moment when byt
 
 ## 7. The operating pattern is Write-Audit-Publish
 
-![](blog/images/2026-05-19-from-object-uploads-to-product-transactions-in-eo-data-slide-08.png)
+![](/blog/images/2026-05-19-from-object-uploads-to-product-transactions-in-eo-data-slide-08.png)
 
 For this, an already established operating pattern is useful:
 
@@ -131,7 +131,7 @@ The important thing is that Write-Audit-Publish is not a new ceremony. It is the
 
 ## 8. lakeFS gives us a generic WAP substrate
 
-![](blog/images/2026-05-19-from-object-uploads-to-product-transactions-in-eo-data-slide-09.png)
+![](/blog/images/2026-05-19-from-object-uploads-to-product-transactions-in-eo-data-slide-09.png)
 
 The next slide introduced lakeFS as a concrete way to implement Write-Audit-Publish on top of object storage.
 
@@ -148,7 +148,7 @@ This matters because it avoids a false choice. We do not have to abandon object 
 
 ## 9. Choose the abstraction at the product boundary
 
-![](blog/images/2026-05-19-from-object-uploads-to-product-transactions-in-eo-data-slide-10.png)
+![](/blog/images/2026-05-19-from-object-uploads-to-product-transactions-in-eo-data-slide-10.png)
 
 The architecture slide made a short excursus into Icechunk, because it has become popular in the more heavily Earth-science-oriented expert community.
 
@@ -172,7 +172,7 @@ For heterogeneous EO products, lakeFS is a useful generic substrate. For deeply 
 
 ## 10. The EO profile sits on top
 
-![](blog/images/2026-05-19-from-object-uploads-to-product-transactions-in-eo-data-slide-11.png)
+![](/blog/images/2026-05-19-from-object-uploads-to-product-transactions-in-eo-data-slide-11.png)
 
 lakeFS gives generic transactions. EOEPCA and EarthCODE still need EO semantics.
 
@@ -193,7 +193,7 @@ This is where Versioneer's composable infrastructure work matters. We already ca
 
 ## 11. A product needs a concrete shape
 
-![](blog/images/2026-05-19-from-object-uploads-to-product-transactions-in-eo-data-slide-12.png)
+![](/blog/images/2026-05-19-from-object-uploads-to-product-transactions-in-eo-data-slide-12.png)
 
 The concrete product slide made the proposal tangible. The exact paths are less important than the contract: assets, metadata, indexes, QA, OSC-facing material, and product state all live inside one transaction boundary.
 
@@ -210,7 +210,7 @@ That is the difference between a bucket layout and a product model. The bucket l
 
 ## 12. Versions should reuse unchanged content
 
-![](blog/images/2026-05-19-from-object-uploads-to-product-transactions-in-eo-data-slide-13.png)
+![](/blog/images/2026-05-19-from-object-uploads-to-product-transactions-in-eo-data-slide-13.png)
 
 The versioning slide addressed the practical fear behind any product-versioning conversation: copies.
 
@@ -220,7 +220,7 @@ But many product changes are small compared to the full product volume. A licens
 
 As a supporting example from a related EarthCODE discussion, we looked at the DeepESDL platform, where multiple versions of ESDC ([Earth System Data Cubes](https://earthsystemdatalab.net/)) were produced. The concrete case was the ESDC v3.0.0 to v3.0.1 update: two published Zarr views, each exposed as 83,172 objects, with almost identical total size, 71.746 GiB for v3.0.0 and 71.754 GiB for v3.0.1.
 
-![](blog/images/2026-05-19-from-object-uploads-to-product-transactions-in-eo-data-esdc-version-comparison.png)
+![](/blog/images/2026-05-19-from-object-uploads-to-product-transactions-in-eo-data-esdc-version-comparison.png)
 
 The interesting part is that only 19 of 42 ESDC variables changed between the two versions. A full copy would treat the whole product as new. A product transaction can instead publish a new product state while reusing the unchanged content. That is exactly where object-level reuse and product-level versioning belong together.
 
@@ -228,7 +228,7 @@ A version should not be a folder name. It should be a committed product state th
 
 ## 13. The technical argument in one view
 
-![](blog/images/2026-05-19-from-object-uploads-to-product-transactions-in-eo-data-slide-14.png)
+![](/blog/images/2026-05-19-from-object-uploads-to-product-transactions-in-eo-data-slide-14.png)
 
 The summary slide is where the argument stops being about individual formats and becomes an architectural statement.
 
@@ -240,15 +240,15 @@ The point is not to make storage more complicated. The point is to make publicat
 
 ## 14. The strategy behind this
 
-![](blog/images/2026-05-19-from-object-uploads-to-product-transactions-in-eo-data-slide-15.png)
+![](/blog/images/2026-05-19-from-object-uploads-to-product-transactions-in-eo-data-slide-15.png)
 
 Our broader strategy at Versioneer is the same one we have been circling from different angles in recent posts.
 
-In [EO's real processing problem](blog.html?post=2026-01-28-earth-observation-has-a-processing-problem-but-not-the-one-we-think-5deefe3ae47e), the argument was that compute is no longer the main bottleneck. The hard part is coordination, state, reproducibility, and productization. Faster processing helps, but operational trust comes from knowing which inputs, workflow, validation, and product state produced a result.
+In [EO's real processing problem](/blog/2026-01-28-earth-observation-has-a-processing-problem-but-not-the-one-we-think-5deefe3ae47e.html), the argument was that compute is no longer the main bottleneck. The hard part is coordination, state, reproducibility, and productization. Faster processing helps, but operational trust comes from knowing which inputs, workflow, validation, and product state produced a result.
 
-In [the composable infrastructure post](blog.html?post=2025-10-01-building-data-supply-chains-with-lego-bricks-why-earth-observation-needs-composable-infrastructure-38600b920bb6), the argument was that EO teams should not rebuild storage, credentials, policies, registries, and workspaces for every project. Those capabilities should become reusable building blocks with clear contracts.
+In [the composable infrastructure post](/blog/2025-10-01-building-data-supply-chains-with-lego-bricks-why-earth-observation-needs-composable-infrastructure-38600b920bb6.html), the argument was that EO teams should not rebuild storage, credentials, policies, registries, and workspaces for every project. Those capabilities should become reusable building blocks with clear contracts.
 
-In the newer [composable governance post](blog.html?post=2026-05-17-from-lego-bricks-to-composable-governance-why-agentic-data-platforms-need-a-resource-model-8871e7b1f036), that idea moved one level higher: a platform capability should not only be an API call. It should have desired state, observed state, policy, status, audit, and reconciliation around it. Governance becomes something the platform can reason about, not something hidden in scripts and exception lists.
+In the newer [composable governance post](/blog/2026-05-17-from-lego-bricks-to-composable-governance-why-agentic-data-platforms-need-a-resource-model-8871e7b1f036.html), that idea moved one level higher: a platform capability should not only be an API call. It should have desired state, observed state, policy, status, audit, and reconciliation around it. Governance becomes something the platform can reason about, not something hidden in scripts and exception lists.
 
 The Data Product Orchestrator is the same strategy applied to publication. A data product should become a governed lifecycle object, not just a directory convention. It should have a state, a transaction boundary, validation rules, access policy, history, and a path to preservation. Data can stay at a trusted origin, be indexed in place, or be copied when needed, but the publication decision should be explicit and inspectable.
 

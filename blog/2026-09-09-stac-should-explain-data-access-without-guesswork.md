@@ -10,7 +10,7 @@ origin_url: https://medium.com/@stefan.achtsnit_41940/stac-should-explain-data-a
 
 # STAC Should Explain Data Access Without Guesswork
 
-![STAC finds an asset; access metadata guides the credential handoff so GDAL workers can read COG data through S3.](blog/images/2026-09-09-stac-access-hero.svg)
+![STAC finds an asset; access metadata guides the credential handoff so GDAL workers can read COG data through S3.](/blog/images/2026-09-09-stac-access-hero.svg)
 
 You query a STAC API, filter by area and cloud cover, and find the scene you
 want. The metadata looks right. You pass the asset URL to rasterio or
@@ -215,7 +215,7 @@ for example, exchanges identity-provider tokens for temporary access
 credentials. The client receives `AccessKeyId`, `SecretAccessKey`, and
 `SessionToken`, together with an expiry time.
 
-![STS flow: get a token, exchange it for temporary S3 credentials, sign a request, and read the data.](blog/images/2026-09-09-stac-sts-flow.svg)
+![STS flow: get a token, exchange it for temporary S3 credentials, sign a request, and read the data.](/blog/images/2026-09-09-stac-sts-flow.svg)
 
 The S3 client uses those temporary credentials to sign requests with SigV4.
 
@@ -264,7 +264,7 @@ can verify them. Our credential profile is:
 | `SecretAccessKey`   | Agreed fixed value for the tenant | Supply the HMAC key input required by SigV4         |
 | `SessionToken`      | Short-lived JWT access token      | Carry identity and access claims for gateway checks |
 
-![Direct JWT flow: get an access token, set tenant values and the JWT session token, sign a request, and let the gateway validate access.](blog/images/2026-09-09-stac-direct-jwt-flow.svg)
+![Direct JWT flow: get an access token, set tenant values and the JWT session token, sign a request, and let the gateway validate access.](/blog/images/2026-09-09-stac-direct-jwt-flow.svg)
 
 The gateway can reject an unknown tenant or a mismatch between the access-key
 ID and the requested tenant before validating the JWT. It then verifies the

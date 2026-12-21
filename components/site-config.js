@@ -2,13 +2,13 @@
   const footer = {
     title: "Work with Versioneer",
     description:
-      'Platform engineering and operation in your cloud, using open source tools.<br/><br/>Former participant in <a href="https://www.sciencepark.at/de/p/versioneer/">ESA BIC</a> at Science Park Graz.',
+      'For a <a href="/benchmarks.html">benchmark study</a>, describe one job you run regularly, a case that’s easy to get wrong and the result you expect. For <a href="/sandboxes.html">platform engineering</a>, tell us where the data lives and who needs to work with it.<br/><br/>Former participant in <a href="https://www.sciencepark.at/de/p/versioneer/">ESA BIC</a> at Science Park Graz.',
   };
 
   const footerItems = [
     [
       {
-        href: "knowledge.html",
+        href: "/knowledge.html",
         title: "Knowledge",
       },
       {
@@ -20,43 +20,51 @@
         title: "Open Source",
       },
       {
-        href: "blog.html",
+        href: "/blog.html",
         title: "Blog",
+      },
+      {
+        href: "/feed.xml",
+        title: "RSS feed",
       },
     ],
     [
       {
-        href: "about-terms-1.0.pdf",
+        href: "/about-terms-1.0.pdf",
         title: "About & Terms",
       },
       {
-        href: "privacy-notice-1.0.pdf",
+        href: "/privacy-notice-1.0.pdf",
         title: "Privacy Notice",
       },
       {
-        href: "terms-conditions-1.0.pdf",
+        href: "/terms-conditions-1.0.pdf",
         title: "Terms & Conditions",
       },
       {
-        href: "disclaimer-1.0.pdf",
+        href: "/disclaimer-1.0.pdf",
         title: "Disclaimer",
       },
     ],
   ];
 
-  function createMenuItems(baseHref = "index.html") {
+  function createMenuItems(baseHref = "/index.html") {
     return [
       {
-        href: "sandboxes.html",
-        title: "Sandboxes",
+        href: "/benchmarks.html",
+        title: "Benchmark studies",
       },
       {
-        href: "benchmarks.html",
-        title: "Benchmarks",
+        href: "/sandboxes.html",
+        title: "Platform engineering",
       },
       {
-        href: "knowledge.html",
+        href: "/knowledge.html",
         title: "Knowledge",
+      },
+      {
+        href: "/blog.html",
+        title: "Blog",
       },
       {
         href: `${baseHref}#about`,
@@ -75,7 +83,7 @@
     });
   }
 
-  function applyVersioneerSiteConfig({ menuBase = "index.html" } = {}) {
+  function applyVersioneerSiteConfig({ menuBase = "/index.html" } = {}) {
     const menuItems = createMenuItems(menuBase);
     const navbar = document.querySelector("versioneer-navbar");
     const menu = document.querySelector("versioneer-menu");

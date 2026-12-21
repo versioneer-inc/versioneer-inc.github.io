@@ -1,7 +1,8 @@
 ---
 date: 2026-09-03
 title: "Platform Operations: Security, Reliability, and Lifecycle"
-description: "How Versioneer separates Kubernetes platform operations into security, reliability and remediation, and lifecycle and continuity disciplines."
+description: "Who takes the lead when a security fix interrupts a service? A guide to the roles in a Kubernetes incident."
+image: blog/images/2026-09-03-platform-cover.png
 tags: "kubernetes, platform-operations, security, reliability, gitops"
 ---
 
@@ -19,11 +20,11 @@ conditions.
 This overview is for platform operators and stakeholders who need to understand
 how the work is divided. The detailed guides are:
 
-- [Platform Security Operations](blog.html?post=2026-09-03-security-operations),
+- [Platform Security Operations](/blog/2026-09-03-security-operations.html),
   which covers security posture, prevention, detection, evidence, and response.
-- [Platform Reliability and Remediation Operations](blog.html?post=2026-09-04-reliability-and-remediation-operations),
+- [Platform Reliability and Remediation Operations](/blog/2026-09-04-reliability-and-remediation-operations.html),
   which covers service health, incident investigation, recovery, and learning.
-- [Platform Lifecycle and Continuity Operations](blog.html?post=2026-09-05-platform-lifecycle-and-continuity-operations),
+- [Platform Lifecycle and Continuity Operations](/blog/2026-09-05-platform-lifecycle-and-continuity-operations.html),
   which covers planned change, supportability, recovery readiness, and
   retirement.
 

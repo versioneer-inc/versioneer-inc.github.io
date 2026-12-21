@@ -1,7 +1,7 @@
 ---
 date: 2025-01-26
 title: "A Governance Strategy to Minimize ROT Data"
-description: "As data continues to grow in volume and complexity, managing metadata effectively becomes increasingly crucial for organizations. Metadata management not only involves tracking..."
+description: "Which copies of a dataset can you remove? Trace who uses each version, how it was made and which results depend on it."
 tags: "data-versioning, data-provenance"
 image: blog/images/2025-01-26-data-governance-rot-1.png
 origin_url: https://medium.com/@stefan.achtsnit_41940/a-governance-strategy-to-minimize-rot-data-b888d19d0b55
@@ -10,7 +10,7 @@ origin_title: Medium
 
 # A Governance Strategy to Minimize ROT Data
 
-![](blog/images/2025-01-26-data-governance-rot-1.png)
+![](/blog/images/2025-01-26-data-governance-rot-1.png)
 
 **Note**: This blog post is part 3 of a 3-part series on practices to minimize ROT data in data-intensive domains like Earth Sciences.
 

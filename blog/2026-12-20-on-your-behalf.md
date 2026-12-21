@@ -1,17 +1,18 @@
 ---
 date: 2026-12-20
-title: "On your behalf - What can an agent do with five minutes of access?"
+title: "What can an agent do with five minutes of access?"
 description: "Alice wants a notebook to study Vienna’s vineyards. The five-minute token we tested would also let the agent read the password for an unrelated database."
 image: "blog/images/2026-12-20-vienna-may.jpg"
 tags: "earth-observation, delegated-access, kubernetes, token-exchange"
 status: published
+previous: "2026-11-08-on-your-behalf"
 ---
 
-# On your behalf - What can an agent do with five minutes of access?
+# What can an agent do with five minutes of access?
 
 On Vienna’s 2019 map, a vineyard in Döbling occupies one parcel.
 The 2020 map splits it into four. Together they cover
-[the same 6.54 hectares](blog.html?post=2026-12-19-vienna-parcels).
+[the same 6.54 hectares](/blog/2026-12-19-vienna-parcels.html).
 
 Alice wants an agent to set up a notebook so she can compare eight
 years of maps and see how the parcel boundaries line up with the
@@ -54,7 +55,7 @@ first as Bob and then as Eric.
 
 Bob gets a GeoTIFF. Eric gets HTTP 403.
 
-![Two views of the same Sentinel-2 scene over Vienna on 19 May 2026. Bob’s public overview is on the left. The reproduction of Alice’s RGB export on the right is darker.](blog/images/2026-12-20-vienna-may.jpg "**Brightness and contrast adjusted.** Both views show the same scene. Bob’s catalogue supplies the preview on the left. To reproduce Alice’s RGB GeoTIFF on the right, we used gamma to brighten the midtones before adjusting contrast. [Compare the two views at full size](blog/images/2026-12-20-vienna-may.jpg).")
+![Two views of the same Sentinel-2 scene over Vienna on 19 May 2026. Bob’s public overview is on the left. The reproduction of Alice’s RGB export on the right is darker.](/blog/images/2026-12-20-vienna-may.jpg "**Brightness and contrast adjusted.** Both views show the same scene. Bob’s catalogue supplies the preview on the left. To reproduce Alice’s RGB GeoTIFF on the right, we used gamma to brighten the midtones before adjusting contrast. [Compare the two views at full size](/blog/images/2026-12-20-vienna-may.jpg).")
 
 We tested discovery and download separately. A [STAC record](https://stacspec.org/en/about/stac-spec/)
 contains metadata such as where and when the satellite took the
@@ -104,9 +105,9 @@ When S3 access is enabled, the same files and access rules apply
 over HTTP and S3. Alice exports `s3://ws-alice/vienna-enhanced/`. Bob sees it as
 `s3://vienna-imagery/` after he [signs in for export access](https://workspace-r.versioneer.at/latest/workspace-management/#private-export-login).
 
-![Alice sets the export name to vienna-imagery, the source prefix to vienna-enhanced/ and the catalogue to catalog.parquet. The Public switch is off.](blog/images/2026-12-20-vienna-export.png "In this workspaceR example, Alice selects the folder to share. The platform administrator grants access separately.")
+![Alice sets the export name to vienna-imagery, the source prefix to vienna-enhanced/ and the catalogue to catalog.parquet. The Public switch is off.](/blog/images/2026-12-20-vienna-export.png "In this workspaceR example, Alice selects the folder to share. The platform administrator grants access separately.")
 
-The [file link in the catalogue](blog.html?post=2026-09-09-stac-should-explain-data-access-without-guesswork)
+The [file link in the catalogue](/blog/2026-09-09-stac-should-explain-data-access-without-guesswork.html)
 matters here. When Bob opens it, packageR redirects him to a
 presigned URL.
 Had we sent Eric that temporary address, he might have been able
@@ -167,7 +168,7 @@ The [edit role can read every Secret in its namespace](https://kubernetes.io/doc
 When we asked Kubernetes if our token allowed that read, the answer
 was yes.
 
-![Kubernetes allowed Job creation and Secret reads in stac-fastapi-pgstac. It denied both in vienna-rgb and denied creating ClusterRoles.](blog/images/2026-12-20-stac-namespace-enforcement.svg "The token allowed access to Secrets in the catalogue’s namespace (stac-fastapi-pgstac). It couldn’t read the storage keys in the image processing namespace (vienna-rgb).")
+![Kubernetes allowed Job creation and Secret reads in stac-fastapi-pgstac. It denied both in vienna-rgb and denied creating ClusterRoles.](/blog/images/2026-12-20-stac-namespace-enforcement.svg "The token allowed access to Secrets in the catalogue’s namespace (stac-fastapi-pgstac). It couldn’t read the storage keys in the image processing namespace (vienna-rgb).")
 
 We wouldn’t hand over that token. Even with two databases, the
 agent could read both passwords if Alice put them in the same
@@ -183,7 +184,7 @@ isolation before running it.
 <details>
 <summary>How we checked the five-minute token</summary>
 
-![Alice’s dashboard shows two profiles for vc0. The cluster-admin profile covers all namespaces. The demo profile grants edit in stac-fastapi-pgstac.](blog/images/2026-12-20-workspace-credentials.png "Example dashboard. [View both profiles at full size](blog/images/2026-12-20-workspace-credentials.png).")
+![Alice’s dashboard shows two profiles for vc0. The cluster-admin profile covers all namespaces. The demo profile grants edit in stac-fastapi-pgstac.](/blog/images/2026-12-20-workspace-credentials.png "Example dashboard. [View both profiles at full size](/blog/images/2026-12-20-workspace-credentials.png).")
 
 The proposed notebook would use a service for editing the 42,434
 parcel records. The existing database connection, `pg0`, belongs
@@ -227,7 +228,7 @@ for Alice’s user ID.
 Both tokens identify Alice. The `sub` claim alone can’t tell you
 whether Alice or the agent sent a request.
 
-![Alice’s client checks the token before passing it to the agent. The workspace API and Kubernetes each check the token.](blog/images/2026-12-20-stac-token-downscoping.svg "The token lasted 300 seconds. [See how the two services check access](blog/images/2026-12-20-delegated-workspace-access.svg).")
+![Alice’s client checks the token before passing it to the agent. The workspace API and Kubernetes each check the token.](/blog/images/2026-12-20-stac-token-downscoping.svg "The token lasted 300 seconds. [See how the two services check access](/blog/images/2026-12-20-delegated-workspace-access.svg).")
 
 The agent would receive only the [connection file and token](https://workspace-r.versioneer.at/latest/workspace-tokens/#headless-kubectl).
 The file sets the cluster address and default namespace. It can’t
@@ -257,7 +258,7 @@ Yes, as long as Alice’s storage keys still allow the write. Kubernetes
 checked her token at 09:01. At 09:06 the storage service checks the
 keys Alice gave the Job.
 
-![Kubernetes checks Alice’s token when she submits the Job in vienna-rgb. The Job reads Bob’s public files and uses Alice’s bucket keys to write three GeoTIFFs and a catalogue.](blog/images/2026-12-20-stac-export-access.svg)
+![Kubernetes checks Alice’s token when she submits the Job in vienna-rgb. The Job reads Bob’s public files and uses Alice’s bucket keys to write three GeoTIFFs and a catalogue.](/blog/images/2026-12-20-stac-export-access.svg)
 
 Alice would need a fresh token to submit another Job. The one
 already running has its own 20-minute [deadline](https://kubernetes.io/docs/concepts/workloads/controllers/job/#job-termination-and-cleanup).
@@ -285,7 +286,7 @@ where the keys can write.
 <details>
 <summary>The February cloud mask</summary>
 
-![Three processed Sentinel-2 views of Vienna. Pale gaps cover much of February. The Danube and fields are clear in May. The August view extends farther west.](blog/images/2026-12-20-vienna-enhanced.jpg "We rendered these views from [Bob’s public scenes](https://ws-bob.lab.develop-v2.eoepca.org/api/public/catalog/vienna-s2l2a/items). February and May cover the same area. August covers a different tile. [View at full size](blog/images/2026-12-20-vienna-enhanced.jpg). Contains modified Copernicus Sentinel data 2026.")
+![Three processed Sentinel-2 views of Vienna. Pale gaps cover much of February. The Danube and fields are clear in May. The August view extends farther west.](/blog/images/2026-12-20-vienna-enhanced.jpg "We rendered these views from [Bob’s public scenes](https://ws-bob.lab.develop-v2.eoepca.org/api/public/catalog/vienna-s2l2a/items). February and May cover the same area. August covers a different tile. [View at full size](/blog/images/2026-12-20-vienna-enhanced.jpg). Contains modified Copernicus Sentinel data 2026.")
 
 A quarter of the February image is blank. We checked for incomplete
 downloads, but all four input files for each date were intact.
@@ -312,14 +313,14 @@ We merged the four 2020 parcels and compared the result with the
 Across 6.54 hectares, the two maps disagreed on less than one
 square metre.
 
-![The 2019 map shows a single vineyard in Döbling. In 2020 three internal lines split the same 6.54 hectares into four parcels.](blog/images/2026-12-19-vienna-parcels-dobling.svg "We adapted the parcel outlines in both figures from Agrarmarkt Austria’s data via [Fields of the World](https://source.coop/ftw/harmonized-field-data/at), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).")
+![The 2019 map shows a single vineyard in Döbling. In 2020 three internal lines split the same 6.54 hectares into four parcels.](/blog/images/2026-12-19-vienna-parcels-dobling.svg "We adapted the parcel outlines in both figures from Agrarmarkt Austria’s data via [Fields of the World](https://source.coop/ftw/harmonized-field-data/at), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).")
 
 The brown patch in the middle of this close-up from Bob’s
 14 August image is the same vineyard. The 2026 map still divides
 it into four parcels. Can you spot the dividing lines on the left
 before you look at the outlines on the right?
 
-![Two views of Döbling on 14 August 2026. The brown field in the centre of the left image appears as four parcels when the yellow vineyard outlines are added on the right.](blog/images/2026-12-20-dobling-vineyards.png "The yellow lines mark the 70 vineyard parcels that intersect this view. Each Sentinel-2 pixel spans 10 metres. [Compare both panels at full size](blog/images/2026-12-20-dobling-vineyards.png). Contains modified Copernicus Sentinel data (2026).")
+![Two views of Döbling on 14 August 2026. The brown field in the centre of the left image appears as four parcels when the yellow vineyard outlines are added on the right.](/blog/images/2026-12-20-dobling-vineyards.png "The yellow lines mark the 70 vineyard parcels that intersect this view. Each Sentinel-2 pixel spans 10 metres. [Compare both panels at full size](/blog/images/2026-12-20-dobling-vineyards.png). Contains modified Copernicus Sentinel data (2026).")
 
 Alice can review the notebook and try it on her laptop before
 deciding whether to install the editing service.

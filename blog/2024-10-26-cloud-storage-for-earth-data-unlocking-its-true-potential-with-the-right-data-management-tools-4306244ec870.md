@@ -1,7 +1,8 @@
 ---
 date: 2024-10-26
 title: "Cloud Storage for Earth Data - Unlocking Its True Potential with the Right Data Management Tools"
-description: "As data needs grow, organizations across industries are increasingly turning to cloud storage for scalability, flexibility, and cost-effectiveness. While cloud storage..."
+description: "What does a curator need to share a collection across cloud providers? Follow the files from the first upload to a collaborator’s update."
+image: blog/images/2024-10-26-cloud-cover.png
 tags: "data-management, data-versioning, cloud, reproducibility"
 origin_url: https://medium.com/@stefan.achtsnit_41940/cloud-storage-for-earth-data-unlocking-its-true-potential-with-the-right-data-management-tools-4306244ec870
 origin_title: Medium

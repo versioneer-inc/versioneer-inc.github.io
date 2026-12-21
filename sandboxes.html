@@ -3,20 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Managed sandbox execution | Versioneer</title>
+    <title>Platform engineering and managed sandboxes | Versioneer</title>
     <meta
       name="description"
-      content="Run code in remote environments in your cloud. Connect your tools and data, keep useful results, and stop temporary compute when the task ends."
+      content="We build and run geospatial data platforms in your cloud. Give each job a temporary sandbox near your data and keep the results after it stops."
     />
     <link rel="canonical" href="https://versioneer.at/sandboxes.html" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Versioneer blog"
+      href="/feed.xml"
+    />
     <meta property="og:type" content="website" />
     <meta
       property="og:title"
-      content="Managed sandbox execution | Versioneer"
+      content="Platform engineering and managed sandboxes | Versioneer"
     />
     <meta
       property="og:description"
-      content="Run code in remote environments in your cloud. Connect your tools and data, keep useful results, and stop temporary compute when the task ends."
+      content="We build and run geospatial data platforms in your cloud. Give each job a temporary sandbox near your data and keep the results after it stops."
     />
     <meta property="og:url" content="https://versioneer.at/sandboxes.html" />
     <meta
@@ -40,23 +46,23 @@
       <main id="main-content">
         <section class="page-intro">
           <div class="l-container">
-            <p class="t-overline">Managed sandboxes</p>
-            <h1>Remote execution<br />in your cloud</h1>
+            <p class="t-overline">Platform engineering</p>
+            <h1>We build and run data platforms in your cloud</h1>
             <p class="page-intro__lead">
-              We help your platform team set up and operate environments for
-              running code near your data. Each sandbox has the tools and
-              resource limits for its task, with access to your storage and
-              services.
+              Your team needs to process a private satellite archive. We set up
+              a workspace next to the data. Your analysts and their AI agents
+              can send code to temporary environments called sandboxes and keep
+              the results after each sandbox stops.
             </p>
             <div class="homepage-actions">
               <a
                 class="c-button c-button--primary"
-                href="guide-remote-execution.html"
-                >Follow the execution guide</a
+                href="mailto:info@versioneer.at?subject=Platform%20engineering"
+                >Discuss your setup</a
               ><a
                 class="c-button c-button--secondary c-button--negative"
-                href="mailto:info@versioneer.at?subject=Sandbox%20execution"
-                >Discuss your setup</a
+                href="guide-remote-execution.html"
+                >Follow a job from code to result</a
               >
             </div>
           </div>
@@ -66,20 +72,27 @@
             <div>
               <h2>What we set up and operate</h2>
               <p>
-                Execution environments, storage and identity connections,
-                resource limits, and a way to save results and run records. We
-                work with your team on integration and ongoing operation.
+                We operate the Kubernetes clusters that run your workloads. We
+                connect your sign-in system, storage and databases and configure
+                the tools and limits for each sandbox.
               </p>
+              <a
+                class="home-text-link"
+                href="blog/2026-09-03-platform-operations.html"
+                >How we operate a platform</a
+              >
             </div>
             <div>
               <h2>What your team controls</h2>
               <p>
-                Your cloud account, data, access decisions, and retention rules.
-                Your agent or application sends tasks from your computer or
-                server.
+                You control the cloud account. You decide who can run code,
+                which images each job can read, how much compute it can use and
+                who can download the results.
               </p>
-              <a class="home-text-link" href="guide-remote-execution.html"
-                >Follow a task from source to result</a
+              <a
+                class="home-text-link"
+                href="blog/2026-12-20-on-your-behalf.html#what-bob-gets-when-alice-shares-an-image"
+                >How we shared three images with one partner</a
               >
             </div>
           </div>
@@ -93,9 +106,9 @@
             <div class="split-copy">
               <div>
                 <p class="section-lead">
-                  Jane saves a map to a workspace volume and stops her sandbox.
-                  She can open the map in a new sandbox that mounts the same
-                  volume.
+                  Jane saves a map to a volume in her team’s workspace, called a
+                  Datalab. She stops her sandbox and opens the map in a new one
+                  that mounts the same volume.
                 </p>
                 <p>
                   The team’s Datalab requests a virtual Kubernetes cluster and a
@@ -153,32 +166,33 @@ spec:
         <section class="home-section">
           <div class="l-container">
             <div class="home-section__header">
-              <p class="t-overline">Access and persistence</p>
-              <h2>Access and saved work</h2>
+              <h2>Before you process the whole archive</h2>
             </div>
             <div class="topic-grid topic-grid--three">
               <article class="topic-card">
-                <p class="home-card__eyebrow">Runtime</p>
-                <h3>Tools and resources</h3>
+                <h3>Try one scene</h3>
                 <p>
-                  Choose the container image, tools, resource limits, and
-                  network access for the task.
+                  Choose the tools and resource limits for your job. Check that
+                  the code can read a selected scene and write a report. Test
+                  whether it could overwrite the original.
                 </p>
               </article>
               <article class="topic-card">
-                <p class="home-card__eyebrow">Data and services</p>
-                <h3>Storage and service access</h3>
+                <h3>Check what else is in reach</h3>
                 <p>
-                  Storage and service permissions determine what the workload
-                  can read or change.
+                  Check the network and service permissions. In our
+                  <a href="blog/2026-12-20-on-your-behalf.html">notebook test</a
+                  >, the proposed role also allowed access to an unrelated
+                  database password.
                 </p>
               </article>
               <article class="topic-card">
-                <p class="home-card__eyebrow">Retention</p>
-                <h3>Files and results to keep</h3>
+                <h3>Replace the sandbox</h3>
                 <p>
-                  Stopping a sandbox ends its processes. Keep source, outputs,
-                  and run records in storage with the retention you need.
+                  Save the code, output and
+                  <a href="guide-repeatable-runs.html">run record</a>. Stop the
+                  sandbox and check that a colleague can repeat the run in a
+                  fresh one.
                 </p>
               </article>
             </div>
@@ -187,8 +201,8 @@ spec:
                 >Provider Datalab source</a
               ><a href="guide-worktrees.html"
                 >Keep separate approaches with worktrees</a
-              ><a href="blog.html?post=2026-12-20-on-your-behalf"
-                >Delegated access example</a
+              ><a href="benchmarks.html#processing"
+                >Compare three methods on the same image</a
               >
             </div>
           </div>

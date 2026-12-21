@@ -9,6 +9,12 @@
       content="Learn how to run code remotely, use Git worktrees, compare methods, and repeat a run with recorded code and data versions."
     />
     <link rel="canonical" href="https://versioneer.at/knowledge.html" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Versioneer blog"
+      href="/feed.xml"
+    />
     <meta property="og:type" content="website" />
     <meta
       property="og:title"
@@ -43,61 +49,48 @@
             <p class="t-overline">Knowledge</p>
             <h1>Practical guides</h1>
             <p class="page-intro__lead">
-              Use remote execution, manage source changes, compare methods, and
-              keep the records needed to repeat a result.
+              In Vienna we tried three ways to read the same satellite image.
+              Start with the
+              <a href="blog/2026-12-21-parcel-reads.html">experiment</a>
+              or use these guides for your own processing job.
             </p>
           </div>
         </section>
         <section class="home-section">
           <div class="l-container">
-            <div class="home-section__header">
-              <h2>Choose a guide for your task</h2>
-            </div>
-            <div class="topic-grid">
-              <article class="topic-card">
-                <p class="home-card__eyebrow">01 / Execute</p>
-                <h3>Run an agent’s code remotely</h3>
+            <div class="split-copy">
+              <div>
+                <h2>Which result would you keep?</h2>
                 <p>
-                  Keep your agent on your computer or server. Send code to a
-                  remote environment and inspect the returned results.
+                  <a href="guide-benchmarks.html">Design a benchmark</a>
+                  that catches a missing pixel even when the totals look
+                  plausible. Use the Vienna timings and compare the 35 parcels
+                  where our fastest reader went wrong.
                 </p>
-                <a class="home-text-link" href="guide-remote-execution.html"
-                  >Start with remote execution</a
-                >
-              </article>
-              <article class="topic-card">
-                <p class="home-card__eyebrow">02 / Source</p>
-                <h3>Keep separate approaches with worktrees</h3>
                 <p>
-                  Give each approach its own working directory. Save and review
-                  changes to code and configuration.
+                  A colleague wants to check your figures next month.
+                  <a href="guide-repeatable-runs.html"
+                    >Save what they’ll need</a
+                  >
+                  while the files, code and commands are still at hand.
                 </p>
-                <a class="home-text-link" href="guide-worktrees.html"
-                  >Read about worktrees</a
-                >
-              </article>
-              <article class="topic-card">
-                <p class="home-card__eyebrow">03 / Compare</p>
-                <h3>Design a useful benchmark</h3>
+              </div>
+              <div>
+                <h2>Where will the code run?</h2>
                 <p>
-                  Choose a reference method, set resource limits, and decide how
-                  to check results before testing alternatives.
+                  Two developers can try different readers in
+                  <a href="guide-worktrees.html">separate Git worktrees</a>
+                  without changing each other’s files.
                 </p>
-                <a class="home-text-link" href="guide-benchmarks.html"
-                  >Design the comparison</a
-                >
-              </article>
-              <article class="topic-card">
-                <p class="home-card__eyebrow">04 / Repeat</p>
-                <h3>Repeat a recorded run</h3>
                 <p>
-                  Record the code revision, input data, environment, outputs,
-                  and checks needed for another run.
+                  Our Vienna sample fits on a laptop. For a job that needs a
+                  private archive,
+                  <a href="guide-remote-execution.html"
+                    >send code to a sandbox</a
+                  >
+                  with access to the files and save the results before it stops.
                 </p>
-                <a class="home-text-link" href="guide-repeatable-runs.html"
-                  >Build a repeatable run</a
-                >
-              </article>
+              </div>
             </div>
           </div>
         </section>
@@ -109,24 +102,21 @@
             </div>
             <div class="reading-list">
               <a
-                href="blog.html?post=2026-05-19-from-object-uploads-to-product-transactions-in-eo-data"
+                href="blog/2026-05-19-from-object-uploads-to-product-transactions-in-eo-data.html"
                 ><span>Data orchestration</span>
                 <h3>From Object Uploads to Product Transactions in EO Data</h3>
                 <p>
                   How to keep data files and catalogue records consistent
                   through validation and publication.
                 </p></a
-              ><a href="blog.html?post=2026-12-20-on-your-behalf"
+              ><a href="blog/2026-12-20-on-your-behalf.html"
                 ><span>Delegated access</span>
-                <h3>
-                  On your behalf - What can an agent do with five minutes of
-                  access?
-                </h3>
+                <h3>What can an agent do with five minutes of access?</h3>
                 <p>
                   A token for setting up a vineyard notebook also allowed access
                   to the password for a satellite imagery catalogue.
                 </p></a
-              ><a href="blog.html?post=2026-09-03-platform-operations"
+              ><a href="blog/2026-09-03-platform-operations.html"
                 ><span>Operation</span>
                 <h3>Platform operations</h3>
                 <p>How to secure, maintain, and recover a data platform.</p></a
@@ -140,7 +130,6 @@
         <section class="home-section">
           <div class="l-container">
             <div class="home-section__header">
-              <p class="t-overline">Source and references</p>
               <h2>Source and API references</h2>
             </div>
             <div class="split-copy">

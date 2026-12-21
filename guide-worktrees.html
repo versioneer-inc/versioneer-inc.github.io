@@ -9,6 +9,12 @@
       content="Try each approach in a separate working directory. Save and review code and configuration changes against the same starting point."
     />
     <link rel="canonical" href="https://versioneer.at/guide-worktrees.html" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Versioneer blog"
+      href="/feed.xml"
+    />
     <meta property="og:type" content="website" />
     <meta
       property="og:title"
@@ -46,8 +52,9 @@
             <p class="t-overline">Knowledge / Practical guide</p>
             <h1>Keep separate approaches with worktrees</h1>
             <p class="page-intro__lead">
-              Try each approach in a separate working directory. Save and review
-              code and configuration changes against the same starting point.
+              Keep your current image reader available while you try a faster
+              one. A Git worktree lets you run either version without switching
+              branches in the other directory.
             </p>
             <a class="home-text-link" href="knowledge.html">All guides</a>
           </div>
@@ -57,10 +64,17 @@
             <article class="guide-content">
               <h2>Start from the same source revision</h2>
               <p>
-                A Git worktree is another working directory for the same
-                repository. Give each approach its own worktree and branch so
-                changes to one approach’s files do not overwrite another’s.
-                Record the shared starting revision before editing.
+                Start from a clean checkout of your baseline. Record the
+                revision and create a branch for the experiment in a second
+                directory.
+              </p>
+              <pre><code>git rev-parse HEAD
+git worktree add -b batch-reader ../batch-reader HEAD
+git worktree list</code></pre>
+              <p>
+                Both directories now start at the same revision. Edit the new
+                reader in <code>../batch-reader</code>. Give each run its own
+                output directory so one report can’t overwrite the other.
               </p>
               <p>
                 Keep worktrees in persistent source storage. Copy the selected
@@ -74,16 +88,17 @@
                 outcome, whoever writes the code.
               </p>
               <p>
-                Before a run, save a commit or source checkpoint: a stored
-                revision of the selected code and configuration. Record its
-                identifier. A branch name alone can later point to different
-                code.
+                Before a run, save the code and configuration in a commit or
+                source checkpoint. Record its identifier. A branch name can
+                point to different code later.
               </p>
               <h2>Review before combining changes</h2>
               <p>
-                Compare the source changes and checked outputs before selecting
-                an approach. The same starting point and data snapshot make the
-                comparison easier to interpret.
+                In our
+                <a href="blog/2026-12-21-parcel-reads.html">Vienna experiment</a
+                >, grouping reads changed the result for 35 parcels. Compare the
+                code that assigns pixels to parcels as well as the code that
+                reads the image.
               </p>
               <p class="example-label">Conceptual pseudocode</p>
               <pre><code>baseline = source_revision(project)
@@ -104,13 +119,13 @@ review(diff(baseline, candidate), assessment)</code></pre>
               <h2>Version data separately</h2>
               <p>
                 The same code can produce different results if its input data
-                changes. Link each run to a data manifest: a list of input
-                versions or snapshots, selected files, and checksums.
+                changes. Link each run to a manifest that lists the input
+                versions or snapshots, selected files and checksums.
               </p>
               <p>
                 Versioneer’s
                 <a
-                  href="blog.html?post=2026-05-19-from-object-uploads-to-product-transactions-in-eo-data"
+                  href="blog/2026-05-19-from-object-uploads-to-product-transactions-in-eo-data.html"
                   >data orchestration work</a
                 >
                 explains how to keep data files and metadata consistent through

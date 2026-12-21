@@ -12,6 +12,12 @@
       rel="canonical"
       href="https://versioneer.at/guide-repeatable-runs.html"
     />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Versioneer blog"
+      href="/feed.xml"
+    />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Repeat a recorded run | Versioneer" />
     <meta
@@ -46,9 +52,9 @@
             <p class="t-overline">Knowledge / Practical guide</p>
             <h1>Repeat a recorded run</h1>
             <p class="page-intro__lead">
-              To repeat a result, you need the code, configuration, input data,
-              environment, and checks used in the original run. Keep them linked
-              in a run record.
+              When we ran the Vienna comparison twice, every parcel result
+              matched. The original reader’s median time almost doubled. Decide
+              which numbers must match before you repeat a run.
             </p>
             <a class="home-text-link" href="knowledge.html">All guides</a>
           </div>
@@ -58,24 +64,28 @@
             <article class="guide-content">
               <h2>Keep two version histories connected</h2>
               <p>
-                <strong>Source history:</strong> keep code and configuration in
-                Git, including changes written by agents. Record the exact
-                commit or source checkpoint used in the run.
+                Start with the
+                <a
+                  href="blog/2026-12-21-parcel-reads.html#try-it-on-the-same-parcels"
+                  >Vienna files and command</a
+                >. The script and dependency lockfile fix the method. Keep both
+                in Git and record the revision, including changes written by an
+                agent.
               </p>
               <p>
-                <strong>Data history:</strong> record the input dataset version
-                or snapshot, selected files, metadata, and checksums. Keep that
-                data available for as long as you need to repeat the run.
+                The script checks the parcel file and satellite image against
+                recorded checksums. If either file changes, it stops before the
+                first timing. Keep a copy of the exact inputs or a reference to
+                a snapshot you can retrieve.
               </p>
               <p>
                 Versioneer’s
                 <a
-                  href="blog.html?post=2026-05-19-from-object-uploads-to-product-transactions-in-eo-data"
+                  href="blog/2026-05-19-from-object-uploads-to-product-transactions-in-eo-data.html"
                   >work on data product orchestration</a
                 >
-                covers data versions, validation, and publication. Large files
-                stay in their storage; the run record identifies which versions
-                to read.
+                shows how a publisher can keep two editions available while
+                reusing unchanged files.
               </p>
               <h2>Record the execution conditions</h2>
               <div
@@ -188,7 +198,7 @@
               <p>
                 Save required outputs outside temporary sandbox storage before
                 replacing it. A saved source revision lets you start the code
-                again; resuming a process or restoring a database needs its own
+                again. Resuming a process or restoring a database needs its own
                 backup or application checkpoint.
               </p>
               <nav class="guide-next" aria-label="Continue learning">

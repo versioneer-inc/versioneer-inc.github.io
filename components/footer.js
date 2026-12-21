@@ -40,7 +40,7 @@ customElements.define(
                             ${this.getAttribute("description")}
                           </p>
                           <a class="c-button c-button--primary u-mt-1" href="mailto:info@versioneer.at">
-                            Contact us
+                            Email info@versioneer.at
                           </a>
                         </div>
                         <div class="c-footer__navigation">
@@ -82,15 +82,15 @@ customElements.define(
                         <span>Media Kit:</span>
                         <span class="c-footer__logo-group">
                           <span>White Logo</span>
-                          <a href="./logo_versioneer_white.png" download>PNG</a>
+                          <a href="/logo_versioneer_white.png" download>PNG</a>
                           <span aria-hidden="true">|</span>
-                          <a href="./logo_versioneer_white.svg" download>SVG</a>
+                          <a href="/logo_versioneer_white.svg" download>SVG</a>
                         </span>
                         <span class="c-footer__logo-group">
                           <span>Green Logo</span>
-                          <a href="./logo_versioneer_green.png" download>PNG</a>
+                          <a href="/logo_versioneer_green.png" download>PNG</a>
                           <span aria-hidden="true">|</span>
-                          <a href="./logo_versioneer_green.svg" download>SVG</a>
+                          <a href="/logo_versioneer_green.svg" download>SVG</a>
                         </span>
                       </nav>
                       `

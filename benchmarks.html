@@ -3,20 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Benchmark methods and agent workflows | Versioneer</title>
+    <title>Benchmark studies for geospatial teams | Versioneer</title>
     <meta
       name="description"
-      content="Test a new method against your current one. We design checks using independent data and report where people and AI agents make mistakes, what works and what it costs."
+      content="Compare new code with your current method or investigate a change in a report. Get the results, the cases that failed and tests you can run again."
     />
     <link rel="canonical" href="https://versioneer.at/benchmarks.html" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Versioneer blog"
+      href="/feed.xml"
+    />
     <meta property="og:type" content="website" />
     <meta
       property="og:title"
-      content="Benchmark methods and agent workflows | Versioneer"
+      content="Benchmark studies for geospatial teams | Versioneer"
     />
     <meta
       property="og:description"
-      content="Test a new method against your current one. We design checks using independent data and report where people and AI agents make mistakes, what works and what it costs."
+      content="Compare new code with your current method or investigate a change in a report. Get the results, the cases that failed and tests you can run again."
     />
     <meta property="og:url" content="https://versioneer.at/benchmarks.html" />
     <meta
@@ -40,28 +46,137 @@
       <main id="main-content">
         <section class="page-intro">
           <div class="l-container">
-            <p class="t-overline">Benchmarking</p>
-            <h1>Compare methods<br />on your task</h1>
+            <p class="t-overline">Benchmark studies</p>
+            <h1>Is the new method ready for production?</h1>
             <p class="page-intro__lead">
-              We compare your current method with an alternative on the same
-              inputs and budget. For an investigation, we also check what an AI
-              agent verifies on its own and where it needs help.
+              Start with a job you run regularly on your own infrastructure.
+              Your team tells us what would rule out a change. We turn those
+              cases into tests and run both methods on the same data.
+            </p>
+            <p class="hero-offer">
+              Our report shows which cases failed and which differences we
+              couldn’t explain. For methods that pass, we compare delivery times
+              and, if you have billing data, costs. You keep the tests so you
+              can run them again.
             </p>
             <div class="homepage-actions">
               <a
                 class="c-button c-button--primary"
-                href="mailto:info@versioneer.at?subject=Plan%20a%20benchmark"
-                >Plan a benchmark</a
+                href="mailto:info@versioneer.at?subject=Benchmark%20study"
+                >Discuss a benchmark</a
               ><a
                 class="c-button c-button--secondary c-button--negative"
-                href="#vienna"
-                >Explore the examples</a
+                href="#study"
+                >What you receive</a
               >
             </div>
-            <div class="hero-services">
-              <a href="#report">See what we check</a>
-              <a href="guide-benchmarks.html">Read the method</a>
+          </div>
+        </section>
+        <section class="home-section">
+          <div class="l-container split-copy">
+            <div>
+              <h2>Testing a change to the code</h2>
+              <p>
+                An AI agent rewrites part of your overnight processing to meet
+                an 8 a.m. deadline. Give us one run we can replay. We check the
+                fields that caused trouble in the past and reserve fresh cases
+                for the final comparison.
+              </p>
+              <a class="home-text-link" href="#processing"
+                >How we caught a missing pixel</a
+              >
             </div>
+            <div>
+              <h2>Checking a figure in a report</h2>
+              <p>
+                Bring one report and two editions of the data. Suppose your
+                field count went from 43,000 to 48,000. Did the landscape
+                change, did the reporting rules change or did your code change?
+                We trace the figure back to its source and test whether an agent
+                would spot the difference.
+              </p>
+              <a class="home-text-link" href="#vienna"
+                >Compare the greenhouse maps</a
+              >
+            </div>
+          </div>
+        </section>
+        <section class="home-section home-section--muted" id="processing">
+          <div class="l-container">
+            <div class="home-section__header">
+              <p class="t-overline">Vienna · Measuring accuracy and speed</p>
+              <h2 id="benchmark-map-title">
+                The fastest reader got 35 parcels wrong
+              </h2>
+              <p>
+                We used a coding agent to try three ways to process the same
+                satellite image. For each parcel we checked the pixel count and
+                the sum of the readings against an independent calculation.
+              </p>
+            </div>
+            <div class="split-copy">
+              <div>
+                <p>
+                  Reading a small window for each of 4,336 parcels took
+                  <strong>4.20 seconds</strong>. Reading whole image blocks and
+                  giving each pixel one parcel number took
+                  <strong>0.28 seconds</strong>.
+                </p>
+                <p>
+                  The circled dot falls inside two parcel outlines. To get an
+                  average for each plot, we need that reading in both. With only
+                  one label, the purple plot got five readings instead of six.
+                  We put overlapping parcels on separate layers and tried again.
+                </p>
+                <p>
+                  <strong
+                    >0.39 seconds. Both numbers matched for all 4,336
+                    parcels.</strong
+                  >
+                  These are medians from six local runs per method. We repeated
+                  the experiment. The times changed, but the same 35 parcels
+                  failed with a single label.
+                </p>
+                <p>
+                  We’d try the layered version on a full week of images. To see
+                  whether it saves money, we’d need to measure the whole job and
+                  check the cloud bill.
+                </p>
+                <div class="inline-links">
+                  <a href="blog/2026-12-21-parcel-reads.html"
+                    >Read the experiment and run the code</a
+                  >
+                  <a href="experiments/vienna/differences.csv"
+                    >Inspect the 35 errors (CSV)</a
+                  >
+                </div>
+              </div>
+              <figure class="parcel-figure">
+                <img
+                  src="blog/images/2026-12-21-parcel-overlap.svg"
+                  width="1200"
+                  height="630"
+                  loading="lazy"
+                  alt="Six pixel centres fall in the purple parcel. A close-up shows one also falls in the green parcel."
+                />
+                <figcaption>
+                  Vienna, 2026. Outlines adapted from Agrarmarkt Austria via
+                  <a href="https://source.coop/ftw/harmonized-field-data/at"
+                    >Fields of the World</a
+                  >,
+                  <a href="https://creativecommons.org/licenses/by/4.0/"
+                    >CC BY 4.0</a
+                  >.
+                </figcaption>
+              </figure>
+            </div>
+            <p class="section-note">
+              To test a change to your own code,
+              <a href="mailto:info@versioneer.at?subject=Benchmark%20study"
+                >tell us about a case that’s easy to get wrong</a
+              >
+              and the result you expect.
+            </p>
           </div>
         </section>
         <section class="home-section">
@@ -359,7 +474,7 @@
               </div>
             </div>
             <div class="inline-links">
-              <a href="blog.html?post=2026-12-19-vienna-parcels"
+              <a href="blog/2026-12-19-vienna-parcels.html"
                 ><strong>Read the Vienna investigation</strong></a
               >
               <a
@@ -377,7 +492,7 @@
           <div class="l-container">
             <div class="home-section__header">
               <p class="t-overline">Planning a study</p>
-              <h2>What we can compare</h2>
+              <h2>What would make you change your process?</h2>
             </div>
             <div
               class="table-scroll"
@@ -387,7 +502,7 @@
             >
               <table class="comparison-table">
                 <caption>
-                  Choose the comparison that answers your question
+                  Four decisions we can help you test
                 </caption>
                 <thead>
                   <tr>
@@ -399,7 +514,9 @@
                 <tbody>
                   <tr>
                     <th scope="row">Investigations</th>
-                    <td>Which conclusions can your team rely on?</td>
+                    <td>
+                      Can an agent flag a misleading figure before publication?
+                    </td>
                     <td>
                       Checks the agent ran on its own, evidence for each claim,
                       and cases that needed a prompt or expert review.
@@ -407,28 +524,31 @@
                   </tr>
                   <tr>
                     <th scope="row">Methods</th>
-                    <td>Which method meets the task requirements?</td>
                     <td>
-                      Output quality, inputs the method could not process,
-                      processing time, memory, and data requirements.
+                      Does the new reader cut the weekly bill without changing
+                      the report?
+                    </td>
+                    <td>
+                      Differences by parcel, missing results, processing time,
+                      memory, storage requests and transfer charges.
                     </td>
                   </tr>
                   <tr>
-                    <th scope="row">Agent development</th>
+                    <th scope="row">Development with agents</th>
                     <td>
-                      Does using an agent improve the result or reduce
-                      development effort?
+                      Does the time saved writing code outweigh the extra
+                      review?
                     </td>
                     <td>
-                      Changes that pass the agreed checks, development time,
-                      compute and model use, trials, and failed attempts.
+                      Changes that pass the checks, developer and reviewer time,
+                      model use and the cost of failed attempts.
                     </td>
                   </tr>
                   <tr>
                     <th scope="row">Execution service</th>
                     <td>
-                      Can the service handle the number and size of tasks you
-                      need to run?
+                      Can the team still deliver by 8 a.m. if twice as many
+                      images arrive overnight?
                     </td>
                     <td>
                       Waiting time, startup time with and without cached
@@ -442,104 +562,7 @@
           </div>
         </section>
         <section class="home-section">
-          <div class="l-container">
-            <div class="home-section__header">
-              <p class="t-overline">Example benchmark design</p>
-              <h2>Example: read less data<br />and check the output</h2>
-            </div>
-            <div class="example-panel">
-              <p class="example-label">
-                Illustrative design · no measured results
-              </p>
-              <p class="section-lead">
-                Compare the existing image reader with two alternatives. One
-                groups requests and the other reads only the regions needed. An
-                agent can develop both. A separate evaluator checks the outputs.
-              </p>
-              <figure
-                class="benchmark-map"
-                aria-labelledby="benchmark-map-title"
-              >
-                <div class="benchmark-map__conditions" id="benchmark-map-title">
-                  Same input snapshot · output requirements · resource limits
-                </div>
-                <ol class="benchmark-map__candidates">
-                  <li>
-                    <div>
-                      <span class="diagram-label">Saved source</span>
-                      <strong>Baseline</strong>
-                      <span>Existing reader</span>
-                    </div>
-                    <span class="diagram-arrow" aria-hidden="true">→</span>
-                    <div>
-                      <span class="diagram-label">Separate executions</span>
-                      <div class="run-marks">
-                        <span>Run 1</span><span>Run 2</span><span>…</span>
-                      </div>
-                      <span>Outputs + time + resources</span>
-                    </div>
-                  </li>
-                  <li>
-                    <div>
-                      <span class="diagram-label">Saved source</span>
-                      <strong>Candidate A</strong>
-                      <span>Read in batches</span>
-                    </div>
-                    <span class="diagram-arrow" aria-hidden="true">→</span>
-                    <div>
-                      <span class="diagram-label">Separate executions</span>
-                      <div class="run-marks">
-                        <span>Run 1</span><span>Run 2</span><span>…</span>
-                      </div>
-                      <span>Outputs + time + resources</span>
-                    </div>
-                  </li>
-                  <li>
-                    <div>
-                      <span class="diagram-label">Saved source</span>
-                      <strong>Candidate B</strong>
-                      <span>Read selected regions</span>
-                    </div>
-                    <span class="diagram-arrow" aria-hidden="true">→</span>
-                    <div>
-                      <span class="diagram-label">Separate executions</span>
-                      <div class="run-marks">
-                        <span>Run 1</span><span>Run 2</span><span>…</span>
-                      </div>
-                      <span>Outputs + time + resources</span>
-                    </div>
-                  </li>
-                </ol>
-                <div class="benchmark-map__handoff" aria-hidden="true">↓</div>
-                <div class="benchmark-map__assessment">
-                  <div>
-                    <span class="diagram-label">Saved outputs</span>
-                    <strong>Output check</strong>
-                    <span>Independent evaluator + expected results</span>
-                  </div>
-                  <div>
-                    <span class="diagram-label">Run records</span>
-                    <strong>Time and resources</strong>
-                    <span>Including failed attempts</span>
-                  </div>
-                </div>
-                <div class="benchmark-map__report">
-                  <span class="diagram-arrow" aria-hidden="true">↓</span>
-                  <strong>Comparison report</strong>
-                  <span>Output checks + run measurements</span>
-                </div>
-                <figcaption>
-                  A candidate is one saved code and configuration revision. Run
-                  it several times to measure variation. Keep the final
-                  evaluator and any withheld reference answers outside the
-                  agent’s control.
-                </figcaption>
-              </figure>
-            </div>
-          </div>
-        </section>
-        <section class="home-section home-section--muted">
-          <div class="l-container">
+          <div class="l-container" id="study">
             <div class="home-section__header">
               <p class="t-overline">What you receive</p>
               <h2>A comparison you can inspect and repeat</h2>
@@ -547,9 +570,14 @@
             <div class="split-copy">
               <div>
                 <p class="section-lead">
-                  The report shows which approach meets the agreed requirements,
-                  its costs, and where the evidence is inconclusive.
+                  In Vienna we’d keep the six-pixel parcel as a test for the
+                  next release. Which case would your team want to keep?
                 </p>
+                <a
+                  class="c-button c-button--primary"
+                  href="mailto:info@versioneer.at?subject=Benchmark%20study"
+                  >Discuss a benchmark</a
+                >
               </div>
               <div>
                 <ul class="plain-list">
@@ -557,23 +585,26 @@
                     Test cases with the evidence behind each expected answer,
                     including questions the available data can’t settle.
                   </li>
-                  <li>Results for the baseline and each candidate.</li>
+                  <li>Results for your current method and each alternative.</li>
                   <li>
                     Failed, cancelled, invalid, and unresolved cases, with
                     reasons.
                   </li>
                   <li>
-                    Quality, time, resource use, and cost under the stated
-                    conditions.
+                    Accuracy, runtime and resource use. If you have billing
+                    data, we can compare costs too.
                   </li>
                   <li>
                     Instructions and retained inputs needed to repeat the
                     selected run.
                   </li>
                 </ul>
-                <a class="home-text-link" href="guide-repeatable-runs.html"
-                  >See what a run record needs</a
-                >
+                <div class="inline-links">
+                  <a href="guide-benchmarks.html">Read the method</a>
+                  <a href="guide-repeatable-runs.html"
+                    >See what a run record needs</a
+                  >
+                </div>
               </div>
             </div>
           </div>

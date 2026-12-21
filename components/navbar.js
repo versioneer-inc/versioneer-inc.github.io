@@ -26,7 +26,7 @@ customElements.define(
                         <a href="/">
                             <img
                                 class="c-brand__logo"
-                                src="./logo_versioneer_green.png"
+                                src="/logo_versioneer_green.png"
                                 alt="Versioneer"
                             >
                             <h3 class="c-brand__title">

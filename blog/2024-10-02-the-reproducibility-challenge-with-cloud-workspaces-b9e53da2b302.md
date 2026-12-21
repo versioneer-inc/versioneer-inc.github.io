@@ -1,7 +1,8 @@
 ---
 date: 2024-10-02
 title: "The Reproducibility Challenge with Cloud Workspaces"
-description: "The rise of cloud computing has changed the way we develop software, conduct scientific research, and analyze data. As more organizations turn to cloud-based solutions, many..."
+description: "Can a colleague rerun your notebook in a fresh workspace? Track the code, isolate dependencies and check the order of the cells."
+image: blog/images/2024-10-02-cloud-workspaces-cover.png
 tags: "cloud-workspace, reproducibility, data-management"
 origin_url: https://medium.com/@stefan.achtsnit_41940/the-reproducibility-challenge-with-cloud-workspaces-b9e53da2b302
 origin_title: Medium

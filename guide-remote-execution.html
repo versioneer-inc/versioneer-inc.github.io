@@ -12,6 +12,12 @@
       rel="canonical"
       href="https://versioneer.at/guide-remote-execution.html"
     />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Versioneer blog"
+      href="/feed.xml"
+    />
     <meta property="og:type" content="website" />
     <meta
       property="og:title"
@@ -49,8 +55,8 @@
             <p class="t-overline">Knowledge / Practical guide</p>
             <h1>Run an agent’s code remotely</h1>
             <p class="page-intro__lead">
-              Keep your agent on your computer or server. Send code to a remote
-              sandbox with the tools and data access the task needs.
+              Your agent can stay on your laptop. When a job needs a private
+              archive, send the code to a sandbox that can read the files.
             </p>
             <a class="home-text-link" href="knowledge.html">All guides</a>
           </div>
@@ -60,10 +66,10 @@
             <article class="guide-content">
               <h2>Separate the client from execution</h2>
               <p>
-                The client is the program that sends commands: your agent or
-                another application. The sandbox runs those commands and returns
-                output, files, and status. The client can inspect the results
-                before sending the next command.
+                For a first check, ask the agent to read one satellite image and
+                return the pixel count for each field. The sandbox reads the
+                image. Your client receives a small table and the exit status.
+                Check both before you submit the rest of the archive.
               </p>
               <h2>Define the starting point</h2>
               <p>
@@ -82,8 +88,8 @@
               </p>
               <h2>Follow the execution loop</h2>
               <p>
-                This example describes the steps. Use your platform’s client to
-                carry them out:
+                Adapt these steps to your platform’s client. Save the outcome
+                even if a check fails.
               </p>
               <p class="example-label">Conceptual pseudocode</p>
               <pre><code>source = save_code_and_config(project)
@@ -98,9 +104,10 @@ assessment = evaluate(result, acceptance_checks)
 save_run(source, inputs, environment, task, result, assessment)
 execution.stop()</code></pre>
               <p>
-                Read large inputs from their existing storage using fixed data
-                references. Inspect the output before revising the approach or
-                saving the result.
+                Check for missing rows as well as errors. In the
+                <a href="blog/2026-12-21-parcel-reads.html">Vienna example</a>,
+                93 parcels contain no pixel centres. The report still needs a
+                row for each of them.
               </p>
               <h2>Save what the next run needs</h2>
               <p>

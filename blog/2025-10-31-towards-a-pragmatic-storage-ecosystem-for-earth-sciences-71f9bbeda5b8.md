@@ -1,7 +1,7 @@
 ---
 date: 2025-10-31
 title: "Towards a Pragmatic Storage Ecosystem for Earth Sciences"
-description: "At Versioneer, we share a single vision: to make it effortless for teams to publish, discover, and use each other's data. Such an ecosystem should feel like a true commodity:..."
+description: "When can researchers read the same underlying data in different ways without converting and storing another copy?"
 tags: "data-versioning, composable-infrastructure, cloud-workspace"
 image: blog/images/2025-10-31-towards-a-pragmatic-storage-ecosystem-for-earth-sciences-71f9bbeda5b8-1.png
 origin_url: https://medium.com/@stefan.achtsnit_41940/towards-a-pragmatic-storage-ecosystem-for-earth-sciences-71f9bbeda5b8
@@ -15,14 +15,14 @@ At [Versioneer](https://versioneer.at), we share a single vision: to make it eff
 Such an ecosystem should feel like a true commodity:
 
 - Provisioning follows platform policy. An administrator can [create a workspace](https://workspace-r.versioneer.at/latest/workspace-management/#create-a-workspace) with [object storage](https://provider-storage.versioneer.at/latest/). With a [virtual Kubernetes cluster](https://provider-datalab.versioneer.at/latest/how-to-guides/vcluster/), the team can deploy its own applications.
-- Producers can [ship](blog.html?post=2025-07-16-standardizing-the-eo-data-supply-chain-enabling-reproducible-data-collaboration-at-scale-78c83fe81c3d) well-described, versioned datasets; consumers can easily find, [preview](https://github.com/versioneer-tech/package-r), and integrate them-allowing everyone to focus on creating value rather than fighting infrastructure.
+- Producers can [ship](/blog/2025-07-16-standardizing-the-eo-data-supply-chain-enabling-reproducible-data-collaboration-at-scale-78c83fe81c3d.html) well-described, versioned datasets; consumers can easily find, [preview](https://github.com/versioneer-tech/package-r), and integrate them-allowing everyone to focus on creating value rather than fighting infrastructure.
 - Governance is built in, not bolted on, ensuring trust, traceability, and compliance by design.
 
-![](blog/images/2025-10-31-towards-a-pragmatic-storage-ecosystem-for-earth-sciences-71f9bbeda5b8-1.png)
+![](/blog/images/2025-10-31-towards-a-pragmatic-storage-ecosystem-for-earth-sciences-71f9bbeda5b8-1.png)
 
 The world's system and software engineers have already done a remarkable job delivering the low-level tooling for large-scale data access and transformation. Infrastructure can now be abstracted and automated like never before. What remains challenging, however, is the **plumbing**-how all these components are stitched together into something that feels cohesive, consistent, and easy to use.
 
-This is where Versioneer supports the journey-by building [composable infrastructure](blog.html?post=2025-10-01-building-data-supply-chains-with-lego-bricks-why-earth-observation-needs-composable-infrastructure-38600b920bb6) that blends data-engineering expertise with platform-engineering practices to enable what we call a **pragmatic data mesh**. We don't claim to have a silver-bullet solution, but through our [open-source tooling](https://github.com/versioneer-tech) and professional services, we try to help organizations of all kinds-from enterprise departments to cross-project collaborations and open research initiatives-create shared, governed environments where data can flow freely and meaningfully between teams working toward common goals.
+This is where Versioneer supports the journey-by building [composable infrastructure](/blog/2025-10-01-building-data-supply-chains-with-lego-bricks-why-earth-observation-needs-composable-infrastructure-38600b920bb6.html) that blends data-engineering expertise with platform-engineering practices to enable what we call a **pragmatic data mesh**. We don't claim to have a silver-bullet solution, but through our [open-source tooling](https://github.com/versioneer-tech) and professional services, we try to help organizations of all kinds-from enterprise departments to cross-project collaborations and open research initiatives-create shared, governed environments where data can flow freely and meaningfully between teams working toward common goals.
 
 ## The Context: Research Domains and Their Complexity
 
@@ -39,7 +39,7 @@ In such contexts, the goal is not to chase a mythical next-generation storage sy
 
 Across Earth observation and modelling domains, a few recurring usage patterns appear consistently:
 
-![](blog/images/2025-10-31-towards-a-pragmatic-storage-ecosystem-for-earth-sciences-71f9bbeda5b8-2.png)
+![](/blog/images/2025-10-31-towards-a-pragmatic-storage-ecosystem-for-earth-sciences-71f9bbeda5b8-2.png)
 
 1. Archival storage provides long-term durability and efficient push/pull access. It forms the immutable foundation for provenance, reproducibility, and reliable reprocessing.
 
@@ -108,9 +108,9 @@ The challenge thus shifts from performance contention to **cost awareness**-from
 
 The future of Earth science data handling will not be defined by a single new format or platform, but by the ability to combine the best of what already exists. To meet diverse consumption patterns, we at Versioneer believe in**building a storage ecosystem** rather than a monolith-one that can evolve alongside the community it serves.
 
-![](blog/images/2025-10-31-towards-a-pragmatic-storage-ecosystem-for-earth-sciences-71f9bbeda5b8-3.png)
+![](/blog/images/2025-10-31-towards-a-pragmatic-storage-ecosystem-for-earth-sciences-71f9bbeda5b8-3.png)
 
-**Update:** For a reflection on cost considerations within the storage ecosystem, see [this follow-up post](blog.html?post=2025-10-31-the-cost-of-redundancy-522874a985da).
+**Update:** For a reflection on cost considerations within the storage ecosystem, see [this follow-up post](/blog/2025-10-31-the-cost-of-redundancy-522874a985da.html).
 
 Within each format, optimization will continue, but real progress lies in connecting these approaches coherently: ensuring that archives remain trustworthy, visualizations stay responsive, analyses scale gracefully, and everyone-from students to researchers-can participate on equal terms.
 

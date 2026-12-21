@@ -46,7 +46,7 @@ This matters because EO outputs are rarely single files. A result can include CO
 
 Cloud-native formats make this more useful. A [Cloud Optimized GeoTIFF](https://www.cogeo.org/) is still a GeoTIFF, but it is organized so clients can request only the parts of the file they need. packageR supports that direction by keeping data in storage and using presigned access where configured, instead of forcing every byte through the browser application.
 
-![packageR image preview over aerial data](blog/images/2026-06-28-package-r-authenticated-image-preview.png "A supported image asset can be previewed in packageR before the user moves into heavier analysis tools. Source: packageR documentation.")
+![packageR image preview over aerial data](/blog/images/2026-06-28-package-r-authenticated-image-preview.png "A supported image asset can be previewed in packageR before the user moves into heavier analysis tools. Source: packageR documentation.")
 
 ## Use case 2: a no-code view inside DataLab
 
@@ -80,7 +80,7 @@ For users, the workflow is simple: put selected outputs into the publish area, a
 
 No local download. No separate upload into a portal. No broad bucket credentials for consumers. No shared write area where one user can accidentally overwrite another user's published files.
 
-![packageR public share directory listing](blog/images/2026-06-28-package-r-public-share-directory.png "A public share exposes a scoped directory listing without giving consumers access to the wider workspace. Source: packageR documentation.")
+![packageR public share directory listing](/blog/images/2026-06-28-package-r-public-share-directory.png "A public share exposes a scoped directory listing without giving consumers access to the wider workspace. Source: packageR documentation.")
 
 This is not the final governed publication gate. It is the useful middle ground between private workspace output and a formal published data product.
 
@@ -100,7 +100,7 @@ Authenticated file requests and public share requests can return S3-compatible p
 
 That means an eodash-based dashboard can point to a stable packageR public asset URL. At request time, packageR can generate a temporary object-store URL and redirect the browser to storage. The dashboard should keep the stable facade URL, not the temporary presigned target.
 
-![packageR public share with presigned URL metadata](blog/images/2026-06-28-package-r-public-share-presign.png "The stable public facade can expose presigned access metadata while the temporary object-store URL remains an implementation detail. Source: packageR documentation.")
+![packageR public share with presigned URL metadata](/blog/images/2026-06-28-package-r-public-share-presign.png "The stable public facade can expose presigned access metadata while the temporary object-store URL remains an implementation detail. Source: packageR documentation.")
 
 The EOxHub story makes this concrete. In EOxHub Workspaces, packageR is packaged as the web file browser around workspace storage. A workspace can expose a public path that maps to a path in an object storage bucket. When an application requests an asset under that public path with presigning and redirect enabled, packageR can generate the presigned object-store URL and return the redirect automatically.
 
@@ -108,7 +108,7 @@ An eodash-based dashboard can then access published outputs while the bucket its
 
 That is the friendly story: packageR is not only a backend component. It is already part of a real workspace pattern where users can place geospatial outputs in a public area, get stable URLs, and connect those assets to applications.
 
-![eodash dashboard endpoint integration visual](blog/images/2026-06-28-eodash-endpoint-integration.png "Browser dashboards need web-reachable geospatial assets and services. Static frame from the eodash endpoint-integration visual. Source: eodash.org.")
+![eodash dashboard endpoint integration visual](/blog/images/2026-06-28-eodash-endpoint-integration.png "Browser dashboards need web-reachable geospatial assets and services. Static frame from the eodash endpoint-integration visual. Source: eodash.org.")
 
 ## Use case 5: move from shared files to cataloged products
 

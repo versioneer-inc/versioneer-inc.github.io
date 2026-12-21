@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">The sixth pixel</title>
+  <desc id="description">Six pixel centres fall in the purple parcel. A close-up of the western edge shows one of them inside the green parcel too.</desc>
+  <defs>
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M60 0H0V60" fill="none" stroke="#a9b5b0" stroke-width="2"/>
+      <circle cx="30" cy="30" r="3" fill="#768884"/>
+    </pattern>
+    <g id="parcels" stroke-linejoin="round" fill-opacity=".72">
+      <polygon points="45.27,320.10 95.84,91.51 98.86,70.87 173.95,98.27 240.21,126.50 197.55,346.73 183.94,480 32.14,480" fill="#85baa0" stroke="#18634f" vector-effect="non-scaling-stroke" stroke-width="3"/>
+      <polygon points="201.64,306.55 238.29,120.51 316.97,159.93 285.67,371.17 197.90,341.82" fill="#d58bb1" stroke="#842d62" vector-effect="non-scaling-stroke" stroke-width="3"/>
+    </g>
+    <clipPath id="detail"><rect width="480" height="390"/></clipPath>
+  </defs>
+  <rect width="1200" height="630" fill="#faf9f4"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#172f3a">
+    <text x="60" y="71" font-size="46" font-weight="700">Six pixel centres</text>
+    <text x="655" y="71" font-size="46" font-weight="700">One lies in both plots</text>
+    <g transform="translate(60 110)">
+      <rect width="480" height="480" fill="url(#grid)" stroke="#a9b5b0"/>
+      <use href="#parcels"/>
+      <g fill="#842d62" stroke="#fff" stroke-width="3">
+        <circle cx="270" cy="150" r="10"/><circle cx="270" cy="210" r="10"/>
+        <circle cx="270" cy="270" r="10"/><circle cx="270" cy="330" r="10"/>
+        <circle cx="210" cy="330" r="10"/>
+      </g>
+      <circle cx="210" cy="270" r="10" stroke="#fff" stroke-width="3"/>
+      <circle cx="210" cy="270" r="26" fill="none" stroke="#172f3a" stroke-width="3"/>
+      <path d="M236 270H510" stroke="#172f3a" stroke-width="2" stroke-dasharray="6 6"/>
+      <path d="M360 445v10h60v-10" stroke="#172f3a" stroke-width="3" fill="none"/>
+      <text x="390" y="430" text-anchor="middle" font-size="28">10 m</text>
+    </g>
+    <g transform="translate(655 110)">
+      <g clip-path="url(#detail)">
+        <use href="#parcels" transform="translate(240 195) scale(40) translate(-210 -270)"/>
+      </g>
+      <circle cx="240" cy="195" r="12" stroke="#fff" stroke-width="3"/>
+      <path d="M28 331v10h120v-10" stroke="#172f3a" stroke-width="3" fill="none"/>
+      <text x="88" y="316" text-anchor="middle" font-size="28">50 cm</text>
+      <text x="0" y="449" font-size="31" font-weight="700">Same pixel, two parcel records</text>
+    </g>
+  </g>
+</svg>
