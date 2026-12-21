@@ -9458,6 +9458,34 @@ p,
   padding-top: 1rem;
 }
 
+.blog-figure:has(> img[src="blog/images/2026-12-20-vienna-may.jpg"]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  position: relative;
+}
+
+.blog-figure:has(> img[src="blog/images/2026-12-20-vienna-may.jpg"])
+  figcaption
+  > strong:first-child {
+  background: #173436;
+  border-radius: 0.3rem;
+  color: #b5df9a;
+  font-size: clamp(1.1rem, 2vw, 1.6rem);
+  grid-area: 1 / 1 / 2 / 2;
+  inset-block-end: 9.5%;
+  inset-inline-end: 2%;
+  max-inline-size: 46%;
+  padding: 0.3em 0.6em;
+  position: absolute;
+}
+
+.blog-figure:has(> img[src="blog/images/2026-12-20-vienna-may.jpg"])
+  figcaption
+  > strong:first-child::before {
+  content: "☑︎" / "";
+  margin-inline-end: 0.35em;
+}
+
 .blog-error {
   color: #f0c979 !important;
   font-size: 1.6rem;

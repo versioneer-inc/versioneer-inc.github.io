@@ -54,7 +54,7 @@ first as Bob and then as Eric.
 
 Bob gets a GeoTIFF. Eric gets HTTP 403.
 
-![The Danube crosses Vienna in two views of the same scene on 19 May 2026. Bob’s public overview is on the left. Alice’s processed image on the right is darker.](blog/images/2026-12-20-vienna-may.jpg "Bob’s public overview on the left and our reproduction of Alice’s image on the right. [Compare the two views at full size](blog/images/2026-12-20-vienna-may.jpg).")
+![Two views of the same Sentinel-2 scene over Vienna on 19 May 2026. Bob’s public overview is on the left. The reproduction of Alice’s RGB export on the right is darker.](blog/images/2026-12-20-vienna-may.jpg "**Brightness and contrast adjusted.** Both views show the same scene. Bob’s catalogue supplies the preview on the left. To reproduce Alice’s RGB GeoTIFF on the right, we used gamma to brighten the midtones before adjusting contrast. [Compare the two views at full size](blog/images/2026-12-20-vienna-may.jpg).")
 
 We tested discovery and download separately. A [STAC record](https://stacspec.org/en/about/stac-spec/)
 contains metadata such as where and when the satellite took the
